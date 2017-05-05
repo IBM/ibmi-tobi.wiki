@@ -3,7 +3,7 @@ This page documents how to configure RDi to work with IBMiMake.
 # Install Cygwin (only if running Windows)
 The scripts that connect RDi with the build system are Bash shell scripts, so Windows users need to install something to give them Bash.  As of the time of this writing, Windows 10 does have a Linux subsystem, but it doesn't yet support running a Bash command from a background process.  We have had good results with Cygwin, which is a free Linux implementation that runs on Windows.
 
-[Download](https://cygwin.com/install.html) Cygwin and perform just a basic install.  When selecting packages, add the _nano_, _openssh_, and _rsync_ packages.  There are several package options for each of these, but just select the actual package and not options that sound like "debug", "Devel", or "Libs".
+[Download Cygwin](https://cygwin.com/install.html) and perform just a basic install.  When selecting packages, add the _nano_, _openssh_, and _rsync_ packages.  There are several package options for each of these, but just select the actual package and not options that sound like "debug", "Devel", or "Libs".
 
 # Generate and install RSA keys
 RSA private/public key authentication is used by our scripts to connect to the IBM i without requiring a password every time they connect.  The ssh-keygen command will be used to generate the pair of keys; the private key will be used by the client-tools scripts, while the public key will be copied to the i.
