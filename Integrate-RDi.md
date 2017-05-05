@@ -26,3 +26,15 @@ RSA private/public key authentication is used by the scripts to connect to the I
       ```
 1. Restart the SSH server: `ENDTCPSVR SERVER(*SSHD)`, `STRTCPSVR SERVER(*SSHD)`
 1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.
+
+# Install IBMiMake client scripts
+The ibm-i-make project (https://github.com/s4isystems/ibm-i-make) contains a "Client-tools" directory that contains scripts for running on a PC or Mac.  Copy the "Client-tools" directory to somewhere on your computer (e.g., C:\Users\your_name\Develop\ibm-i-make\Client-tools).
+
+# Import the external tools definitions into RDi
+The mechanism we use in RDi to interface with our custom build system is an Eclipse feature called External Tools.  It looks like this:
+![](https://cloud.githubusercontent.com/assets/5559959/25728689/8933bb10-30e5-11e7-80f2-db5aa033f961.png)
+
+External tools allow us to create RDi menu items that call our own programs (the Client-tools scripts).  The external tools definitions have been created and exported to export files, which need only to be imported back into RDi.  The exported files are included in the Client-tools directory.
+To import the tool definitions, choose File→Import... in RDi, select "Launch Configurations" from the "Run/Debug" tree item, and click "Next":
+
+![](https://cloud.githubusercontent.com/assets/5559959/25734359/c2c0acfe-3116-11e7-92be-5e2fd9c4ddd7.PNG)
