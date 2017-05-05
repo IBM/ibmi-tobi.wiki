@@ -1,0 +1,28 @@
+This page documents how to configure RDi to work with IBMiMake.
+
+# Install Cygwin (only if running Windows)
+The scripts that connect RDi with the build system are Bash shell scripts, so Windows users need to install something to give them Bash.  As of the time of this writing, Windows 10 does have a Linux subsystem, but it doesn't yet support running a Bash command from a background process.  We have had good results with Cygwin, which is a free Linux implementation that runs on Windows.
+
+[Download](https://cygwin.com/install.html) Cygwin and perform just a basic install.  When selecting packages, add the _nano_, _openssh_, and _rsync_ packages.  There are several package options for each of these, but just select the actual package and not options that sound like "debug", "Devel", or "Libs".
+
+# Generate and install RSA keys
+RSA private/public key authentication is used by our scripts to connect to the IBM i without requiring a password every time they connect.  The ssh-keygen command will be used to generate the pair of keys; the private key will be used by the client-tools scripts, while the public key will be copied to the i.
+
+1. If you already have a pair of RSA keys and want to use them to connect to the i, skip ahead to step 4.
+1. Launch a Bash shell ("Terminal.app" on macOS or "Cygwin64 Terminal" on Windows).
+1. Type `ssh-keygen -t rsa -C "your_email@s4isystems.com"`. Press Enter to accept all the defaults (do not create a passphrase or you'll have to enter it each time the key is used).
+1. The command will tell you where your new keys have been stored (e.g., `/home/jberman/.ssh/`).  The public key needs to be copied to the i and you may wish to move the private key to somewhere more convenient, if, for example, it currently resides inside the Cygwin drive or if you already have a personal private key in the .ssh directory and you want this one to live elsewhere.
+   1. If you wish to relocate your _private_ key, simply move the id_rsa file that was just created to the desired location, via Windows Explorer or equivalent.  If you created a key solely to connect to the i, you may wish to place it in a directory called ".ssh" in your development folder on your PC (`\Users\your_name\Develop\.ssh\id_rsa`).
+   1. The _public key_, `id_rsa.pub`, needs to be copied into a file on the i called "authorized_keys".  If this is your only public key then it is as simple as placing the `id_rsa.pub` file onto the i in directory `/home/your_userid/.ssh`, and then renaming it to "authorized_keys".  If an `authorized_keys` file already exists at that location, simply copy the `id_rsa.pub` file to the i, start Qshell, and issue a command like the following to append the contents of the public key to the authorized_keys file:
+
+      `cat /home/your_userid/.ssh/id_rsa.pub >> /home/your_userid/.ssh/authorized_keys`
+
+      Note: According to [this document](http://www-01.ibm.com/support/docview.wss?uid=nas8N1012709), certain permissions need to be set on the .ssh directory and the authorized_keys file.  These commands are known to have worked:
+
+      ```
+      chmod go-w /home/jberman
+      chmod go-rwx /home/jberman/.ssh
+      chmod go-rwx /home/jberman/.ssh/authorized_keys
+      ```
+1. Restart the SSH server: `ENDTCPSVR SERVER(*SSHD)` / `STRTCPSVR SERVER(*SSHD)`
+1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.
