@@ -49,7 +49,7 @@ Make sure the `RDi external tools` checkbox is selected, and click `Finish`:
 
 The imported definitions will now appear in the `Run→External Tools` menu option and the External Tools toolbar menu.  You may wish to reorder them, via `Run→External Tools→Organize Favorites...`:
 
-<img src="https://cloud.githubusercontent.com/assets/5559959/25728716/a14af542-30e5-11e7-8251-180e99a8cac1.png" height="40%" width="40%">
+<img src="https://cloud.githubusercontent.com/assets/5559959/25728716/a14af542-30e5-11e7-8251-180e99a8cac1.png" height="50%" width="50%">
 
 # Define external tools variables
 Instead of hard-coding path names, the external tools definitions use Eclipse variables to give the developer greater flexibility.  These variables cannot be exported, so they need to be manually entered.
