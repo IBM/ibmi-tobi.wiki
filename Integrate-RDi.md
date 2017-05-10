@@ -71,7 +71,7 @@ Now exit out of the various External Tools windows, but make sure to exit the `S
 Once a project has been defined to RDi, a build settings file should be created to specify values specific to the project.  The values set in the build settings file will be used by the external tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
 
 Create the build settings file by selecting the project in RDi's Project Explorer view and choosing `Run → External Tools → Edit build settings`.  If no `.buildsettings` file exists in the project directory, one will be created and populated with some default values, and the file will open in a text editor:  
-<img src="https://cloud.githubusercontent.com/assets/5559959/25728724/ae1fa18c-30e5-11e7-81e4-09f5f5e2bf1f.png" height="80%" width="80%">
+<img src="https://cloud.githubusercontent.com/assets/5559959/25728724/ae1fa18c-30e5-11e7-81e4-09f5f5e2bf1f.png">
 
 Change the default values to fit your environment.  If you're using Windows, all paths should be from the context of the Bash shell.  For example, if using Cygwin then the path to your develop directory might be `/cygdrive/c/Users/username/Develop` instead of `C:\Users\username\Develop`.  When all values have been set, exit and save by typing control-x, 'y', Enter.
 
