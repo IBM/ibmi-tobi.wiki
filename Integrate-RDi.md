@@ -1,5 +1,21 @@
 This page documents how to configure RDi to work with IBMiMake.  When configured, an entire software product can be built by pressing one button in RDi.
 
+<!-- TOC START min:1 max:3 link:true update:true -->
+  - [Overview](#overview)
+  - [Install Cygwin (only if running Windows)](#install-cygwin-only-if-running-windows)
+  - [Generate and install RSA keys](#generate-and-install-rsa-keys)
+  - [Install IBMiMake client scripts](#install-ibmimake-client-scripts)
+  - [Import the external tools definitions into RDi](#import-the-external-tools-definitions-into-rdi)
+  - [Define external tools variables](#define-external-tools-variables)
+  - [Create and configure project build settings](#create-and-configure-project-build-settings)
+  - [Define, on the i, IBMiMake's location](#define-on-the-i-ibmimakes-location)
+  - [Align your PC's clock with the IBM i's clock](#align-your-pcs-clock-with-the-ibm-is-clock)
+
+<!-- TOC END -->
+
+## Overview
+By itself, the IBMiMake build system runs on the IBM i as a PASE command line tool, to build standard QSYS objects from source code residing in an IFS directory.  [[Client tools|Client-tools.md]] are provided, however, to allow source code to be edited on a local PC and pushed to the i for building.
+
 ## Install Cygwin (only if running Windows)
 The scripts that connect RDi with the build system are Bash shell scripts, so Windows users need to install something to give them Bash.  As of the time of this writing, Windows 10 does have a Linux subsystem, but it doesn't yet support running a Bash command from a background process.  We have had good results with Cygwin, which is a free Linux implementation that runs on Windows.
 
