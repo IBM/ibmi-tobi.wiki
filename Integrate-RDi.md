@@ -1,11 +1,11 @@
 This page documents how to configure RDi to work with IBMiMake.
 
-# Install Cygwin (only if running Windows)
+## Install Cygwin (only if running Windows)
 The scripts that connect RDi with the build system are Bash shell scripts, so Windows users need to install something to give them Bash.  As of the time of this writing, Windows 10 does have a Linux subsystem, but it doesn't yet support running a Bash command from a background process.  We have had good results with Cygwin, which is a free Linux implementation that runs on Windows.
 
 [Download Cygwin](https://cygwin.com/install.html) and perform just a basic install.  When selecting packages, add the _nano_, _openssh_, and _rsync_ packages.  There are several package options for each of these, but just select the actual package and not options that sound like "debug", "Devel", or "Libs".
 
-# Generate and install RSA keys
+## Generate and install RSA keys
 RSA private/public key authentication is used by the scripts to connect to the IBM i without requiring a password every time they connect.  The `ssh-keygen` command will be used to generate the pair of keys; the private key will be used by the client-tools scripts, while the public key will be copied to the i.
 
 1. If you already have a pair of RSA keys and want to use them to connect to the i, skip ahead to step 4.
@@ -18,7 +18,6 @@ RSA private/public key authentication is used by the scripts to connect to the I
       `cat /home/your_userid/.ssh/id_rsa.pub >> /home/your_userid/.ssh/authorized_keys`
 
       Note: According to [this document](http://www-01.ibm.com/support/docview.wss?uid=nas8N1012709), certain permissions need to be set on the .ssh directory and the authorized_keys file.  These commands are known to have worked (of course, substitute in your user profile name):
-
       ```
       chmod go-w /home/jberman
       chmod go-rwx /home/jberman/.ssh
@@ -27,30 +26,70 @@ RSA private/public key authentication is used by the scripts to connect to the I
 1. Restart the SSH server: `ENDTCPSVR SERVER(*SSHD)`, `STRTCPSVR SERVER(*SSHD)`
 1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.
 
-# Install IBMiMake client scripts
+## Install IBMiMake client scripts
 The ibm-i-make project (https://github.com/s4isystems/ibm-i-make) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\ibm-i-make\Client-tools` [PC] or `~/Develop/ibm-i-make/Client-tools` [Mac]).
 
-# Import the external tools definitions into RDi
-The mechanism we use in RDi to interface with the build system is an Eclipse feature called External Tools.  It looks like this:
+## Import the external tools definitions into RDi
+The mechanism we use in RDi to interface with the build system is an Eclipse feature called External Tools.  It looks like this:  
 ![](https://cloud.githubusercontent.com/assets/5559959/25728689/8933bb10-30e5-11e7-80f2-db5aa033f961.png)
 
 External tools allow us to create RDi menu items that call our own programs (the Client-tools scripts).  IBMiMake external tools definitions have been created and exported to export files, which need only to be imported back into RDi.  The exported files are included in the Client-tools directory.
-To import the tool definitions, choose `File→Import...` in RDi, select `Launch Configurations` from the `Run/Debug` tree item, and click `Next`:
-
+To import the tool definitions, choose `File → Import...` in RDi, select `Launch Configurations` from the `Run/Debug` tree item, and click `Next`:  
 ![](https://cloud.githubusercontent.com/assets/5559959/25734359/c2c0acfe-3116-11e7-92be-5e2fd9c4ddd7.PNG)
 
-From the `Import Launch Configurations` window, click the `Browse` button and navigate to the `Client-tools/RDi external tools` directory, then click `OK`:
-
+From the `Import Launch Configurations` window, click the `Browse` button and navigate to the `Client-tools/RDi external tools` directory, then click `OK`:  
 ![](https://cloud.githubusercontent.com/assets/5559959/25728703/9b7a296c-30e5-11e7-8400-d2af0aaf82ff.png)
 
-Make sure the `RDi external tools` checkbox is selected, and click `Finish`:
-
+Make sure the `RDi external tools` checkbox is selected, and click `Finish`:  
 ![](https://cloud.githubusercontent.com/assets/5559959/25728714/9e347bf8-30e5-11e7-8d40-c46887461078.png)
 
-The imported definitions will now appear in the `Run→External Tools` menu option and the External Tools toolbar menu.  You may wish to reorder them, via `Run→External Tools→Organize Favorites...`:
+The imported definitions will now appear in the `Run → External Tools` menu option and the External Tools toolbar menu.  You may wish to reorder them, via `Run → External Tools → Organize Favorites...`:  
+<img src="https://cloud.githubusercontent.com/assets/5559959/25728716/a14af542-30e5-11e7-8251-180e99a8cac1.png" height="40%" width="40%">
 
-<img src="https://cloud.githubusercontent.com/assets/5559959/25728716/a14af542-30e5-11e7-8251-180e99a8cac1.png" height="50%" width="50%">
-
-# Define external tools variables
+## Define external tools variables
 Instead of hard-coding path names, the external tools definitions use Eclipse variables to give the developer greater flexibility.  These variables cannot be exported, so they need to be manually entered.
-Choose `Run→External Tools→External Tools Configurations...`, and then select one of the external tool definitions that was just imported:
+
+Choose `Run → External Tools → External Tools Configurations...`, and then select one of the external tool definitions that was just imported:  
+![](https://cloud.githubusercontent.com/assets/5559959/25728717/a510f406-30e5-11e7-91e2-dfd37153fffe.png)
+
+Click one of the `Variables...` buttons.  It doesn't matter which one; they all lead to the same screen.  From the `Select Variable` window, click the `Edit Variables...` button.  This will bring up the String Substitution window:  
+![](https://cloud.githubusercontent.com/assets/5559959/25728718/a8605d2c-30e5-11e7-8760-f676f75589f0.png)
+
+Click `New`, populate the fields, then click `OK`.  Repeat this process for all of the variables:
+
+| Variable Name | Value | Description |
+|:--------------|:------|:------------|
+| `ibmimake_bash` | The location of your bash executable. <br /> Mac: `/bin/bash` <br /> Windows: `c:\cygwin64\bin\bash.exe` | Location of the Bash shell on this system. |
+| `ibmimake_client_tools` | The location of the ibm-i-make/Client-tools directory, such as: <br /> Mac: `/Users/your_name/Develop/Source/ibm-i-make/Client-tools` <br /> Windows: `/cygdrive/c/Users/your_name/Develop/Source/ibm-i-make/Client-tools` | Location of the ibm-i-make client build scripts, from a Bash context. |
+
+When everything has been entered, it should look similar to this:  
+![](https://cloud.githubusercontent.com/assets/5559959/25728722/ab009b5a-30e5-11e7-805f-b40100f2a40c.png)
+
+Now exit out of the various External Tools windows, but make sure to exit the `Select Variable` window by clicking **`Cancel`**, or else it will insert an unwanted variable into the external tool definition.
+
+## Create and configure project build settings
+Once a project has been defined to RDi, a build settings file should be created to specify values specific to the project.  The values set in the build settings file will be used by the external tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
+
+Create the build settings file by selecting the project in RDi's Project Explorer view and choosing `Run → External Tools → Edit build settings`.  If no `.buildsettings` file exists in the project directory, one will be created and populated with some default values, and the file will open in a text editor:  
+<img src="https://cloud.githubusercontent.com/assets/5559959/25728724/ae1fa18c-30e5-11e7-81e4-09f5f5e2bf1f.png" height="75%" width="75%">
+
+Change the default values to fit your environment.  If you're using Windows, all paths should be from the context of the Bash shell.  For example, if using Cygwin then the path to your develop directory might be `/cygdrive/c/Users/username/Develop` instead of `C:\Users\username\Develop`.  When all values have been set, exit and save by typing control-x, 'y', Enter.
+
+If at any time these settings need to change, simply choose `Run → External Tools → Edit build settings` again, change the values, and save the file.
+
+## Define, on the i, IBMiMake's location
+The project-specific makefile `include`s the IBMiMake makefile, which it finds at build time by referencing the `IBMIMAKE` environment variable.  Thus, this environment variable must be defined on the i.  A convenient place to define it is in a [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) file that many shells load in when they start up.  As long as the environment variable is defined before Make starts, things will work, but the client scripts expect it in – and in fact `source` it from -- `/QOpenSys/etc/profile`.  An example of what could be added to `/QOpenSys/etc/profile`:
+
+```bash
+# Set environment variables for IBMiMake build system
+IBMIMAKE='/Build/ibm-i-make/IBMiMake' # Location of IBMiMake makefile
+export IBMIMAKE
+```
+
+Note that this only needs to be done once _**per system**_.
+
+## Align your PC's clock with the IBM i's clock
+For this distributed edit and remote build system to work, source file time stamps need to be in sync.  Take steps to insuring that both clocks are accurate, such as by configuring both machines to use a timeserver.  The PC or Mac's time can be adjusted in its respective system preferences panel.  A time server can be defined for use on IBM i by using the `CHGNTPA` command (https://www.itjungle.com/2009/10/21/fhg102109-story03/).
+
+***
+_Technical note about external tool commands: If Cygwin is used, it resets the working directory to a default value when bash.exe starts up, which prevents us from using Eclipse's "Working Directory" field.  To work around this, the Bash command that is executed must start with `cd ${ibmimake_client_tools} && ...` to set the current directory before calling the script, and variable ibmimake_client_tools must be from a Bash context ("/cygdrive/c/Users/...").  For Macs and for other Windows Bash implementations that behave differently, the external tool "Working Directory" field in Eclipse can be set to the ibmimake_client_tools variable and the `cd` command can be omitted from the Bash command.  In this case, ibmimake_client_tools would be from a native-OS context ("c:\Users\your_name\...").  When configured this way, Eclipse will set the working directory before invoking Bash – the end result is the same, but the external tool definition will be cleaner._
