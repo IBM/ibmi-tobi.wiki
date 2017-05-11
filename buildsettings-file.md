@@ -76,4 +76,4 @@ makefile=Makefile
 #### privateKey
 The location of the private key file that will be used to authenticate connections to the IBM i.  The file can be located anywhere, but it is customary for it to reside in a directory called `.ssh` in a user directory (e.g., `C:\Users\jberman\.ssh`).
 
-Instructions for creating a private key are [here](Integrate-RDi.md#generate-and-install-rsa-keys).
+Instructions for creating a private key are [here](Integrate-RDi#generate-and-install-rsa-keys).
