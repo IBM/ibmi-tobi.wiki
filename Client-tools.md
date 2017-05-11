@@ -16,10 +16,10 @@ The IBMiMake client tools are a set of shell scripts that allow source code to b
 
 In a nutshell, the client tools provide the following functionality:
 
-* Configure the client tools.
-* Clean recently-imported source code to allow it to become a standard source file.
-* Push source code to a build directory on the IBM i.
-* Kick off an IBMiMake build on the IBM i.
+* Configuring the client tools.
+* Cleaning recently-imported source code to allow it to become a standard source file.
+* Pushing source code to a build directory on the IBM i.
+* Kicking off an IBMiMake build on the IBM i.
 
 ## The client tools scripts
 Following is a high-level description of each user-callable script that exists in the Client-tools directory and instructions for use.  For more details, see the actual code.  All are Bash scripts.
