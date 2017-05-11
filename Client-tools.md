@@ -17,7 +17,7 @@ The IBMiMake client tools are a set of shell scripts that allow source code to b
 In a nutshell, the client tools provide the following functionality:
 
 * Configuring the client tools.
-* Cleaning recently-imported source code to allow it to become a standard source file.
+* Cleaning recently-imported source code to allow it to become a standard source text file that works with the build system.
 * Pushing source code to a build directory on the IBM i.
 * Kicking off an IBMiMake build on the IBM i.
 
@@ -25,7 +25,7 @@ In a nutshell, the client tools provide the following functionality:
 Following is a high-level description of each user-callable script that exists in the Client-tools directory and instructions for use.  For more details, see the actual code.  All are Bash scripts.
 
 ### Edit build settings.sh
-When called, this script opens the project's `.buildsettings` file in the `nano` text editor so client tools settings can be configured.  The individual settings are actually shell variables, so they are in the format `setting="some value"`.
+When called, this script opens the project's [`.buildsettings` file](buildsettings-file) in the `nano` text editor so client tools settings can be configured.  The individual settings are actually shell variables, so they are in the format `setting="some value"`.
 
 Nano is a popular \*nix command-line editor.  Use the arrow keys (not the mouse) to move the cursor.  Type control-x, then Enter to save your changes.
 
