@@ -26,9 +26,9 @@ RSA private/public key authentication is used by the scripts to connect to the I
 
 1. If you already have a pair of RSA keys and want to use them to connect to the i, skip ahead to step 4.
 1. Launch a Bash shell ("Terminal.app" on macOS or "Cygwin64 Terminal" on Windows).
-1. Type `ssh-keygen -t rsa -C "your_email@s4isystems.com"`. Press Enter to accept all the defaults (do not create a passphrase or you'll have to enter it each time the key is used).
-1. The command will tell you where your new keys have been stored (e.g., `/home/jberman/.ssh/`).  The public key needs to be copied to the i and you may wish to move the private key to somewhere more convenient, if, for example, it currently resides inside the Cygwin drive or if you already have a personal private key in the `.ssh` directory and you want this one to live elsewhere.
-   1. If you wish to relocate your _private_ key, simply move the `id_rsa` file that was just created to the desired location, via Windows Explorer or equivalent.  If you created a key solely to connect to the i, you may wish to place it in a directory called `.ssh` in your development folder on your PC (for example, `\Users\your_name\Develop\.ssh\id_rsa`).
+1. Type `ssh-keygen -t rsa -C "your_email@domain.com"`. Press Enter to accept all the defaults (do not create a passphrase or you'll have to enter it each time the key is used).
+1. The command will tell you where your new keys have been stored (e.g., `/home/jberman/.ssh/`).  The public key needs to be copied to the i and you may wish to move the private key to somewhere more convenient, if, for example, it currently resides inside the Cygwin "container" drive or if you already have a personal private key in the `.ssh` directory and you want this one to live elsewhere.
+   1. If you wish to relocate your _private_ key, simply move the `id_rsa` file that was just created to the desired location, via Windows Explorer or equivalent.  If you created a key solely to connect to the i, you may wish to place it in a directory called `.ssh` in your development folder on your PC (for example, `C:\Users\your_name\Develop\.ssh\id_rsa`).
    1. The _public key_, `id_rsa.pub`, needs to be copied into a file on the i called `authorized_keys`.  If this is your only public key then it is as simple as placing the `id_rsa.pub` file onto the i in directory `/home/your_userid/.ssh`, and then renaming it to `authorized_keys`.  If an `authorized_keys` file already exists at that location, simply copy the `id_rsa.pub` file to the i, start Qshell, and issue a command like the following to append the contents of the public key to the authorized_keys file:
 
       `cat /home/your_userid/.ssh/id_rsa.pub >> /home/your_userid/.ssh/authorized_keys`
@@ -40,36 +40,36 @@ RSA private/public key authentication is used by the scripts to connect to the I
       chmod go-rwx /home/jberman/.ssh/authorized_keys
       ```
 1. Restart the SSH server: `ENDTCPSVR SERVER(*SSHD)`, `STRTCPSVR SERVER(*SSHD)`
-1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.
+1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username, name of the IBM i, and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.  (Once connected, type `exit` to disconnect from the i.)
 
 ## Install IBMiMake client scripts
 The ibm-i-make project (https://github.com/s4isystems/ibm-i-make) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\ibm-i-make\Client-tools` [PC] or `~/Develop/ibm-i-make/Client-tools` [Mac]).
 
 ## Import the external tools definitions into RDi
 The mechanism we use in RDi to interface with the build system is an Eclipse feature called External Tools.  It looks like this:  
-![](https://cloud.githubusercontent.com/assets/5559959/25728689/8933bb10-30e5-11e7-80f2-db5aa033f961.png)
+![](images/eclipse-external tools.png)
 
 External tools allow us to create RDi menu items that call our own programs (the Client-tools scripts).  IBMiMake external tools definitions have been created and exported to export files, which need only to be imported back into RDi.  The exported files are included in the Client-tools directory.
 To import the tool definitions, choose `File → Import...` in RDi, select `Launch Configurations` from the `Run/Debug` tree item, and click `Next`:  
-![](https://cloud.githubusercontent.com/assets/5559959/25734359/c2c0acfe-3116-11e7-92be-5e2fd9c4ddd7.PNG)
+![](images/eclipse-import external tools 1.png)
 
 From the `Import Launch Configurations` window, click the `Browse` button and navigate to the `Client-tools/RDi external tools` directory, then click `OK`:  
-![](https://cloud.githubusercontent.com/assets/5559959/25728703/9b7a296c-30e5-11e7-8400-d2af0aaf82ff.png)
+![](images/eclipse-import external tools 2.png)
 
 Make sure the `RDi external tools` checkbox is selected, and click `Finish`:  
-![](https://cloud.githubusercontent.com/assets/5559959/25728714/9e347bf8-30e5-11e7-8d40-c46887461078.png)
+![](images/eclipse-import external tools 3.png)
 
 The imported definitions will now appear in the `Run → External Tools` menu option and the External Tools toolbar menu.  You may wish to reorder them, via `Run → External Tools → Organize Favorites...`:  
-<img src="https://cloud.githubusercontent.com/assets/5559959/25728716/a14af542-30e5-11e7-8251-180e99a8cac1.png" height="60%" width="60%">
+<img src="images/eclipse-organize external tools.png" height="60%" width="60%">
 
 ## Define external tools variables
 Instead of hard-coding path names, the external tools definitions use Eclipse variables to give the developer greater flexibility.  These variables cannot be exported, so they need to be manually entered.
 
 Choose `Run → External Tools → External Tools Configurations...`, and then select one of the external tool definitions that was just imported:  
-![](https://cloud.githubusercontent.com/assets/5559959/25728717/a510f406-30e5-11e7-91e2-dfd37153fffe.png)
+![](images/eclipse-external tools variables 1.png)
 
 Click one of the `Variables...` buttons.  It doesn't matter which one; they all lead to the same screen.  From the `Select Variable` window, click the `Edit Variables...` button.  This will bring up the String Substitution window:  
-![](https://cloud.githubusercontent.com/assets/5559959/25728718/a8605d2c-30e5-11e7-8760-f676f75589f0.png)
+![](images/eclipse-external tools variables 2.png)
 
 Click `New`, populate the fields, then click `OK`.  Repeat this process for all of the variables:
 
@@ -79,7 +79,7 @@ Click `New`, populate the fields, then click `OK`.  Repeat this process for all 
 | `ibmimake_client_tools` | The location of the ibm-i-make/Client-tools directory, such as: <br /> Mac: `/Users/your_name/Develop/Source/ibm-i-make/Client-tools` <br /> Windows: `/cygdrive/c/Users/your_name/Develop/Source/ibm-i-make/Client-tools` | Location of the ibm-i-make client build scripts, from a Bash context. |
 
 When everything has been entered, it should look similar to this:  
-![](https://cloud.githubusercontent.com/assets/5559959/25728722/ab009b5a-30e5-11e7-805f-b40100f2a40c.png)
+![](images/eclipse-external tools variables 3.png)
 
 Now exit out of the various External Tools windows, but make sure to exit the `Select Variable` window by clicking **`Cancel`**, or else it will insert an unwanted variable into the external tool definition.
 
@@ -87,7 +87,7 @@ Now exit out of the various External Tools windows, but make sure to exit the `S
 Once a project has been defined to RDi, a build settings file should be created to specify values specific to the project.  The values set in the build settings file will be used by the external tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
 
 Create the build settings file by selecting the project in RDi's Project Explorer view and choosing `Run → External Tools → Edit build settings`.  If no `.buildsettings` file exists in the project directory, one will be created and populated with some default values, and the file will open in a text editor:  
-![](https://cloud.githubusercontent.com/assets/5559959/25728724/ae1fa18c-30e5-11e7-81e4-09f5f5e2bf1f.png)
+![](images/nano-edit build settings.png)
 
 Change the default values to fit your environment.  If you're using Windows, all paths should be from the context of the Bash shell.  For example, if using Cygwin then the path to your develop directory might be `/cygdrive/c/Users/username/Develop` instead of `C:\Users\username\Develop`.  When all values have been set, exit and save by typing control-x, 'y', Enter.
 
