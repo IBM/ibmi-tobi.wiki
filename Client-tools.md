@@ -29,24 +29,37 @@ When called, this script opens the project's [`.buildsettings` file](Build-setti
 
 Nano is a popular \*nix command-line editor.  Use the arrow keys (not the mouse) to move the cursor.  Type control-x, then Enter to save your changes.
 
+#### Using in RDi
+1. From the Project Explorer view, select the project name.
+2. Access either the `Run -> External Tools -> Edit build settings` menu bar item or select `Edit build settings` from the `Run external tools` toolbar button.
+3. Configure the settings file.
+4. Type control-x, Enter to save your changes.
+
 ### Clean source files.sh
 When source code is converted from source physical file members to text files, they may not be in a proper state, depending on the tool used to do the conversion.  Lines may be padded with spaces (a holdover from fixed-width source files), prefixed with SEU sequence numbers and date fields, and terminated with Windows-style CRLF line endings.
 
 The `Clean source files.sh` script cleans either a single file or directory of files by doing the following:
 
-* Removing the SEU sequence numbers and date fields from the beginning of each line, if they exist.
-* Converting Windows-style CRLF line endings to PASE-appropriate LF endings.
-* Removing trailing spaces from each line.
+* Remove the SEU sequence numbers and date fields from the beginning of each line, if they exist.
+* Convert Windows-style CRLF line endings to PASE-appropriate LF endings.
+* Remove trailing spaces from each line.
 
 #### Using in RDi
-1. Switch to the Project Explorer view
-2. Select either a single file or the project name (to clean all files in the project).
-3. Acces either the `Run -> External Tools -> 'Clean' source file(s)` menu bar item or select `'Clean' source file(s)` from the `Run external tools` toolbar button.
+1. From the Project Explorer view, select either a single file or subdirectory, or the project name (to clean all files in the project).
+2. Access either the `Run -> External Tools -> 'Clean' source file(s)` menu bar item or select `'Clean' source file(s)` from the `Run external tools` toolbar button.
 
 Status information will appear in the Console view as files are cleaned, and statistics will be presented when cleaning is complete.
 
 ### Push to i.sh
+With this development model, source code is edited and saved locally on a developer's PC.  To be compiled, it must first be sent to the IBM i.  The `Push to i.sh` script determines which source code has changed in the local source code directory and sends the changed files to the build directory on the i.  The underlying technology used is `rsync`, which is extremely fast and efficient.
 
+`rsync` has been recorded pushing over 4,500 source files from PC to i over the Internet in 14 seconds.  Compare that to 290 seconds for the Remote System Explorer view to simply refresh the listing of the same directory in the IFS -- not copy the actual files, just list the directory.  Subsequent source code pushes can complete in a split second, if only a few files have changed.
+
+#### Using in RDi
+1. From the Project Explorer view, select the project name.
+2. Access either the `Run -> External Tools -> Push to IBM i` menu bar item or select `Push to IBM i` from the `Run external tools` toolbar button.
+
+Status information will appear in the Console view as files are sent, and statistics will be presented when the process is complete.
 
 ### Make all.sh
 
