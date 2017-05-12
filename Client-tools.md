@@ -6,8 +6,8 @@ This page describes the contents of the Client-tools directory.
     - [Edit build settings.sh](#edit-build-settingssh)
     - [Clean source files.sh](#clean-source-filessh)
     - [Push to i.sh](#push-to-ish)
-    - [Make all.sh](#make-allsh)
-    - [Push to i and Make all.sh](#push-to-i-and-make-allsh)
+    - [Build all.sh](#build-allsh)
+    - [Push to i and Build all.sh](#push-to-i-and-build-allsh)
 
 <!-- TOC END -->
 
@@ -36,7 +36,7 @@ Nano is a popular \*nix command-line editor.  Use the arrow keys (not the mouse)
 4. Type control-x, Enter to save your changes.
 
 ### Clean source files.sh
-When source code is converted from source physical file members to text files, they may not be in a proper state, depending on the tool used to do the conversion.  Lines may be padded with spaces (a holdover from fixed-width source files), prefixed with SEU sequence numbers and date fields, and terminated with Windows-style CRLF line endings.
+When source code is converted from source physical file members to text files, it may not be in a proper state to be used with IBMiMake, depending on the tool used to do the conversion.  Lines may be padded with spaces (a holdover from fixed-width source files), prefixed with SEU sequence numbers and date fields, and terminated with Windows-style CRLF line endings.
 
 The `Clean source files.sh` script cleans either a single file or directory of files by doing the following:
 
@@ -59,9 +59,30 @@ With this development model, source code is edited and saved locally on a develo
 1. From the Project Explorer view, select the project name.
 2. Access either the `Run -> External Tools -> Push to IBM i` menu bar item or select `Push to IBM i` from the `Run external tools` toolbar button.
 
+Source files in the project directory on your PC will be pushed to the [IBM i directory](Build-settings-file#remotesourcedir) specified for that project.
+
 Status information will appear in the Console view as files are sent, and statistics will be presented when the process is complete.
 
-### Make all.sh
+### Build all.sh
+Source code has been pushed to a build directory on the IBM i, and now it is time to initiate a build!  The `Build all.sh` script starts a process on the i that compiles all source code in the [build directory](Build-settings-file#remotesourcedir) to the [build library](Build-settings-file#buildlib).  In reality, only new or changed source files will be compiled, as well as anything depending on them -- but the end result is as if the entire project was built.
 
+When the build process completes, successfully or otherwise, compile listings are transferred back to the `Logs` directory in the project directory on your PC.
 
-### Push to i and Make all.sh
+If compile errors occur, the build process will stop so that the error can be fixed and the build retried.  When this happens, examine the failing compile listing and the `IBMiMake.log` in the `Logs` directory for an idea of what went wrong.
+
+#### Using in RDi
+1. From the Project Explorer view, select the project name.
+2. Access either the `Run -> External Tools -> Build all` menu bar item or select `Build all` from the `Run external tools` toolbar button.
+
+Status information will appear in the Console view as source files are compiled, and either a "Build Successful!" or an error message will be presented when the process is complete.
+
+### Push to i and Build all.sh
+The `Push to i and Build all.sh` script is a convenience, and does exactly as it sounds:  it pushes source code to a build directory on the IBM i and then builds it.  Under the covers, it merely calls the `Push to i.sh` and `Build all.sh` scripts in succession.
+
+#### Using in RDi
+1. From the Project Explorer view, select the project name.
+2. Access either the `Run -> External Tools -> Build all` menu bar item or select `Build all` from the `Run external tools` toolbar button.
+
+Source files in the project directory on your PC will be pushed to the [IBM i directory](Build-settings-file#remotesourcedir) specified for that project.
+
+Status information will appear in the Console view as files are sent and compiled, and either a "Build Successful!" or an error message will be presented when the process is complete.
