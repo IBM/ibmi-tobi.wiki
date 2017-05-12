@@ -51,25 +51,25 @@ The mechanism we use in RDi to interface with the build system is an Eclipse fea
 
 External tools allow us to create RDi menu items that call our own programs (the Client-tools scripts).  IBMiMake external tools definitions have been created and exported to export files, which need only to be imported back into RDi.  The exported files are included in the Client-tools directory.
 To import the tool definitions, choose `File → Import...` in RDi, select `Launch Configurations` from the `Run/Debug` tree item, and click `Next`:  
-![](images/eclipse-import external tools 1.png)
+![](images/eclipse-import-external-tools-1.png)
 
 From the `Import Launch Configurations` window, click the `Browse` button and navigate to the `Client-tools/RDi external tools` directory, then click `OK`:  
-![](images/eclipse-import external tools 2.png)
+![](images/eclipse-import-external-tools-2.png)
 
 Make sure the `RDi external tools` checkbox is selected, and click `Finish`:  
-![](images/eclipse-import external tools 3.png)
+![](images/eclipse-import-external-tools-3.png)
 
 The imported definitions will now appear in the `Run → External Tools` menu option and the External Tools toolbar menu.  You may wish to reorder them, via `Run → External Tools → Organize Favorites...`:  
-<img src="images/eclipse-organize external tools.png" height="60%" width="60%">
+<img src="images/eclipse-organize-external-tools.png" height="60%" width="60%">
 
 ## Define external tools variables
 Instead of hard-coding path names, the external tools definitions use Eclipse variables to give the developer greater flexibility.  These variables cannot be exported, so they need to be manually entered.
 
 Choose `Run → External Tools → External Tools Configurations...`, and then select one of the external tool definitions that was just imported:  
-![](images/eclipse-external tools variables 1.png)
+![](images/eclipse-external-tools-variables-1.png)
 
 Click one of the `Variables...` buttons.  It doesn't matter which one; they all lead to the same screen.  From the `Select Variable` window, click the `Edit Variables...` button.  This will bring up the String Substitution window:  
-![](images/eclipse-external tools variables 2.png)
+![](images/eclipse-external-tools-variables-2.png)
 
 Click `New`, populate the fields, then click `OK`.  Repeat this process for all of the variables:
 
@@ -79,7 +79,7 @@ Click `New`, populate the fields, then click `OK`.  Repeat this process for all 
 | `ibmimake_client_tools` | The location of the ibm-i-make/Client-tools directory, such as: <br /> Mac: `/Users/your_name/Develop/Source/ibm-i-make/Client-tools` <br /> Windows: `/cygdrive/c/Users/your_name/Develop/Source/ibm-i-make/Client-tools` | Location of the ibm-i-make client build scripts, from a Bash context. |
 
 When everything has been entered, it should look similar to this:  
-![](images/eclipse-external tools variables 3.png)
+![](images/eclipse-external-tools-variables-3.png)
 
 Now exit out of the various External Tools windows, but make sure to exit the `Select Variable` window by clicking **`Cancel`**, or else it will insert an unwanted variable into the external tool definition.
 
@@ -87,7 +87,7 @@ Now exit out of the various External Tools windows, but make sure to exit the `S
 Once a project has been defined to RDi, a build settings file should be created to specify values specific to the project.  The values set in the build settings file will be used by the external tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
 
 Create the build settings file by selecting the project in RDi's Project Explorer view and choosing `Run → External Tools → Edit build settings`.  If no `.buildsettings` file exists in the project directory, one will be created and populated with some default values, and the file will open in a text editor:  
-![](images/nano-edit build settings.png)
+![](images/nano-edit-build-settings.png)
 
 Change the default values to fit your environment.  If you're using Windows, all paths should be from the context of the Bash shell.  For example, if using Cygwin then the path to your develop directory might be `/cygdrive/c/Users/username/Develop` instead of `C:\Users\username\Develop`.  When all values have been set, exit and save by typing control-x, 'y', Enter.
 
