@@ -59,12 +59,12 @@ With this development model, source code is edited and saved locally on a develo
 1. From the Project Explorer view, select the project name.
 2. Access either the `Run -> External Tools -> Push to IBM i` menu bar item or select `Push to IBM i` from the `Run external tools` toolbar button.
 
-Source files in the project directory on your PC will be pushed to the [IBM i directory](Build-settings-file#remotesourcedir) specified for that project.
+Source files in the project directory on your PC will be pushed to the [IBM i build directory](Build-settings-file#remotesourcedir) specified for that project.
 
 Status information will appear in the Console view as files are sent, and statistics will be presented when the process is complete.
 
 ### Build all.sh
-Source code has been pushed to a build directory on the IBM i, and now it is time to initiate a build!  The `Build all.sh` script starts a process on the i that compiles all source code in the [build directory](Build-settings-file#remotesourcedir) to the [build library](Build-settings-file#buildlib).  In reality, only new or changed source files will be compiled, as well as anything depending on them -- but the end result is as if the entire project was built.
+Source code has been pushed to a build directory on the IBM i, and now it is time to initiate a build!  The `Build all.sh` script starts a process on the IBM i that compiles all source code in the [build directory](Build-settings-file#remotesourcedir) to the [build library](Build-settings-file#buildlib).  In reality, only new or changed source files will be compiled, as well as anything depending on them -- but the end result is as if the entire project was built.
 
 When the build process completes, successfully or otherwise, compile listings are transferred back to the `Logs` directory in the project directory on your PC.
 
@@ -83,6 +83,6 @@ The `Push to i and Build all.sh` script is a convenience, and does exactly as it
 1. From the Project Explorer view, select the project name.
 2. Access either the `Run -> External Tools -> Build all` menu bar item or select `Build all` from the `Run external tools` toolbar button.
 
-Source files in the project directory on your PC will be pushed to the [IBM i directory](Build-settings-file#remotesourcedir) specified for that project.
+Source files in the project directory on your PC will be pushed to the [IBM i build directory](Build-settings-file#remotesourcedir) specified for that project.
 
 Status information will appear in the Console view as files are sent and compiled, and either a "Build Successful!" or an error message will be presented when the process is complete.
