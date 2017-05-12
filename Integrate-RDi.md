@@ -47,7 +47,7 @@ The ibm-i-make project (https://github.com/s4isystems/ibm-i-make) contains a `Cl
 
 ## Import the external tools definitions into RDi
 The mechanism we use in RDi to interface with the build system is an Eclipse feature called External Tools.  It looks like this:  
-![]("images/eclipse-external tools.png")
+![](/images/eclipse-external tools.png)
 
 External tools allow us to create RDi menu items that call our own programs (the Client-tools scripts).  IBMiMake external tools definitions have been created and exported to export files, which need only to be imported back into RDi.  The exported files are included in the Client-tools directory.
 To import the tool definitions, choose `File → Import...` in RDi, select `Launch Configurations` from the `Run/Debug` tree item, and click `Next`:  
