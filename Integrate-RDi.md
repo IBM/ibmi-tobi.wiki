@@ -14,7 +14,9 @@ This page documents how to configure RDi to work with IBMiMake.  When configured
 <!-- TOC END -->
 
 ## Overview
-By itself, the IBMiMake build system runs on the IBM i as a PASE command line tool, to build standard QSYS objects from source code residing in an IFS directory.  [[Client tools|Client-tools]] are provided, however, to allow source code to be edited on a local PC and pushed to the i for building.
+By itself, the IBMiMake build system runs on the IBM i as a PASE command line tool, to build standard QSYS objects from source code residing in an IFS directory.  [Client tools](Client-tools) are provided, however, to allow source code to be edited on a local PC and pushed to the i for building.
+
+These instructions are detailed, but completing these steps is not terribly difficult and only needs to be done one time.
 
 ## Install Cygwin (only if running Windows)
 The scripts that connect RDi with the build system are Bash shell scripts, so Windows users need to install something to give them Bash.  As of the time of this writing, Windows 10 does have a Linux subsystem, but it doesn't yet support running a Bash command from a background process.  We have had good results with Cygwin, which is a free Linux implementation that runs on Windows.
@@ -31,19 +33,33 @@ RSA private/public key authentication is used by the scripts to connect to the I
    1. If you wish to relocate your _private_ key, simply move the `id_rsa` file that was just created to the desired location, via Windows Explorer or equivalent.  If you created a key solely to connect to the i, you may wish to place it in a directory called `.ssh` in your development folder on your PC (for example, `C:\Users\your_name\Develop\.ssh\id_rsa`).
    1. The _public key_, `id_rsa.pub`, needs to be copied into a file on the i called `authorized_keys`.  If this is your only public key then it is as simple as placing the `id_rsa.pub` file onto the i in directory `/home/your_userid/.ssh`, and then renaming it to `authorized_keys`.  If an `authorized_keys` file already exists at that location, simply copy the `id_rsa.pub` file to the i, start Qshell, and issue a command like the following to append the contents of the public key to the authorized_keys file:
 
-      `cat /home/your_userid/.ssh/id_rsa.pub >> /home/your_userid/.ssh/authorized_keys`
+      ```shell
+      $ cat /home/your_userid/.ssh/id_rsa.pub >> /home/your_userid/.ssh/authorized_keys
+      ```
 
       Note: According to [this document](http://www-01.ibm.com/support/docview.wss?uid=nas8N1012709), certain permissions need to be set on the .ssh directory and the authorized_keys file.  These commands are known to have worked (of course, substitute in your user profile name):
-      ```
-      chmod go-w /home/jberman
-      chmod go-rwx /home/jberman/.ssh
-      chmod go-rwx /home/jberman/.ssh/authorized_keys
+      ```shell
+      $ chmod go-w /home/jberman
+      $ chmod go-rwx /home/jberman/.ssh
+      $ chmod go-rwx /home/jberman/.ssh/authorized_keys
       ```
 1. Restart the SSH server: `ENDTCPSVR SERVER(*SSHD)`, `STRTCPSVR SERVER(*SSHD)`
 1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username, name of the IBM i, and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.  (Once connected, type `exit` to disconnect from the i.)
 
 ## Install IBMiMake client scripts
-The ibm-i-make project (https://github.com/s4isystems/ibm-i-make) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\ibm-i-make\Client-tools` [PC] or `~/Develop/ibm-i-make/Client-tools` [Mac]).
+The ibm-i-make project (https://github.com/s4isystems/ibm-i-make) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\ibm-i-make\Client-tools` [PC] or `~/Develop/ibm-i-make/Client-tools` [Mac]).  The easiest way to do this is simply to use Git to clone the ibm-i-make project to that location on your PC, either with a GUI Git client or by command line:
+
+_Windows (via Cygwin64 Terminal):_
+```shell
+$ cd /cygdrive/c/Users/username/Develop
+$ git clone https://github.com/s4isystems/ibm-i-make.git
+```
+
+_macOS (via Terminal.app):_
+```shell
+$ cd ~/Develop
+$ git clone https://github.com/s4isystems/ibm-i-make.git
+```
 
 ## Import the external tools definitions into RDi
 The mechanism we use in RDi to interface with the build system is an Eclipse feature called External Tools.  It looks like this:  
@@ -84,7 +100,7 @@ When everything has been entered, it should look similar to this:
 Now exit out of the various External Tools windows, but make sure to exit the `Select Variable` window by clicking **`Cancel`**, or else it will insert an unwanted variable into the external tool definition.
 
 ## Create and configure project build settings
-Once a project has been defined to RDi, a build settings file should be created to specify values specific to the project.  The values set in the build settings file will be used by the external tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
+Once a project has been defined to RDi, a [build settings file](Build-settings-file) should be created to specify values specific to the project.  The values set in the build settings file will be used by the external tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
 
 Create the build settings file by selecting the project in RDi's Project Explorer view and choosing `Run → External Tools → Edit build settings`.  If no `.buildsettings` file exists in the project directory, one will be created and populated with some default values, and the file will open in a text editor:  
 ![](images/nano-edit-build-settings.png)
@@ -94,7 +110,7 @@ Change the default values to fit your environment.  If you're using Windows, all
 If at any time these settings need to change, simply choose `Run → External Tools → Edit build settings` again, change the values, and save the file.
 
 ## Define, on the i, IBMiMake's location
-The project-specific makefile `include`s the IBMiMake makefile, which it finds at build time by referencing the `IBMIMAKE` environment variable.  Thus, this environment variable must be defined on the i.  A convenient place to define it is in a [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) file that many shells load in when they start up.  As long as the environment variable is defined before Make starts, things will work, but the client scripts expect it in – and in fact `source` it from -- `/QOpenSys/etc/profile`.  An example of what could be added to `/QOpenSys/etc/profile`:
+The project-specific makefile uses the IBMiMake makefile, which it finds at build time by referencing the `IBMIMAKE` environment variable.  Thus, this environment variable must be defined on the i.  A convenient place to define it is in a [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) file that many shells load in when they start up.  As long as the environment variable is defined before Make starts, things will work, but the client scripts expect it in – and in fact `source` it from -- `/QOpenSys/etc/profile`.  An example of what could be added to `/QOpenSys/etc/profile`:
 
 ```bash
 # Set environment variables for IBMiMake build system
@@ -108,4 +124,4 @@ Note that this only needs to be done once _**per system**_.
 For this distributed edit and remote build system to work, source file time stamps need to be in sync among all users.  Take steps to insure that both clocks are accurate, such as by configuring both machines to use a time server.  The PC or Mac's time can be adjusted in its respective system preferences panel.  A time server can be defined for use on IBM i by using the [`CHGNTPA` command](https://www.itjungle.com/2009/10/21/fhg102109-story03/).
 
 ***
-_Technical note about external tool commands (for hardcore hacker types): If Cygwin is used, it resets the working directory to a default value when bash.exe starts up, which prevents us from using Eclipse's "Working Directory" field.  To work around this, the Bash command that is executed must start with `cd ${ibmimake_client_tools} && ...` to set the current directory before calling the script, and variable `ibmimake_client_tools` must be from a Bash context (`/cygdrive/c/Users/...`).  For Macs and for other Windows Bash implementations that behave differently, the external tool "Working Directory" field in Eclipse can instead be set to the `ibmimake_client_tools` variable and the `cd` command can be omitted from the Bash command.  In this case, `ibmimake_client_tools` would be from a native-OS context (`c:\Users\your_name\...`).  When configured this way, Eclipse will set the working directory before invoking Bash – the end result is the same, but the external tool definition will be cleaner._
+*Technical note about external tool commands (for hardcore hacker types): If Cygwin is used, it resets the working directory to a default value when bash.exe starts up, which prevents us from using Eclipse's "Working Directory" field.  To work around this, the Bash command that is executed must start with `cd ${ibmimake_client_tools} && ...` to set the current directory before calling the script, and variable `ibmimake_client_tools` must be from a Bash context (`/cygdrive/c/Users/...`).  For Macs and for other Windows Bash implementations that behave differently, the external tool "Working Directory" field in Eclipse can instead be set to the `ibmimake_client_tools` variable and the `cd` command can be omitted from the Bash command.  In this case, `ibmimake_client_tools` would be from a native-OS context (`c:\Users\your_name\...`).  When configured this way, Eclipse will set the working directory before invoking Bash – the end result is the same, but the external tool definition will be cleaner.*
