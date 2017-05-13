@@ -118,7 +118,7 @@ IBMIMAKE='/Build/ibm-i-make/IBMiMake' # Location of IBMiMake makefile
 export IBMIMAKE
 ```
 
-Note that this only needs to be done once _**per system**_.
+Note that this only needs to be done once _**per IBM i system**_.
 
 ## Align your PC's clock with the IBM i's clock
 For this distributed edit and remote build system to work, source file time stamps need to be in sync among all users.  Take steps to insure that both clocks are accurate, such as by configuring both machines to use a time server.  The PC or Mac's time can be adjusted in its respective system preferences panel.  A time server can be defined for use on IBM i by using the [`CHGNTPA` command](https://www.itjungle.com/2009/10/21/fhg102109-story03/).
