@@ -22,6 +22,6 @@ IBM provides [information and installation instructions](https://www-356.ibm.com
 
 After installing, start the server:
 
-```shel
+```shell
 ===> STRTCPSVR SERVER(*SSHD)
 ```
