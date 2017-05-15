@@ -21,6 +21,8 @@ In a nutshell, the client tools provide the following functionality:
 * Pushing source code to a build directory on the IBM i.
 * Kicking off an IBMiMake build on the IBM i.
 
+The client tools are located in an IBMiMake project subdirectory called `Client-tools`.
+
 ## The client tools scripts
 Following is a high-level description of each user-callable script that exists in the Client-tools directory and instructions for use.  For more details, see the actual code.  All are Bash scripts.
 
