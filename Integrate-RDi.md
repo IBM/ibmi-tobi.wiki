@@ -100,7 +100,7 @@ When everything has been entered, it should look similar to this:
 Now exit out of the various External Tools windows, but make sure to exit the `Select Variable` window by clicking **`Cancel`**, or else it will insert an unwanted variable into the external tool definition.
 
 ## Create and configure project build settings
-Once a project has been defined to RDi, a [build settings file](Build-settings-file) should be created to specify values specific to the project.  The values set in the build settings file will be used by the external tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
+Once a project has been defined to RDi, a [build settings file](Build-settings-file) should be created to specify values specific to the project.  The values set in the build settings file will be used by the client tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
 
 Create the build settings file by selecting the project in RDi's Project Explorer view and choosing `Run → External Tools → Edit build settings`.  If no `.buildsettings` file exists in the project directory, one will be created and populated with some default values, and the file will open in a text editor:  
 ![](images/nano-edit-build-settings.png)
@@ -121,7 +121,7 @@ export IBMIMAKE
 Note that this only needs to be done once _**per IBM i system**_.
 
 ## Align your PC's clock with the IBM i's clock
-For this distributed edit and remote build system to work, source file time stamps need to be in sync among all users.  Take steps to insure that both clocks are accurate, such as by configuring both machines to use a time server.  The PC or Mac's time can be adjusted in its respective system preferences panel.  A time server can be defined for use on IBM i by using the [`CHGNTPA` command](https://www.itjungle.com/2009/10/21/fhg102109-story03/).
+For this distributed edit and remote build system to work, source file time stamps need to be in sync among all users.  Take steps to insure that clocks on all systems are accurate, such as by configuring machines to use a time server.  The PC or Mac's time can be adjusted in its respective system preferences panel.  A time server can be defined for use on IBM i by using the [`CHGNTPA` command](https://www.itjungle.com/2009/10/21/fhg102109-story03/).
 
 ***
 *Technical note about external tool commands (for hardcore hacker types): If Cygwin is used, it resets the working directory to a default value when bash.exe starts up, which prevents us from using Eclipse's "Working Directory" field.  To work around this, the Bash command that is executed must start with `cd ${ibmimake_client_tools} && ...` to set the current directory before calling the script, and variable `ibmimake_client_tools` must be from a Bash context (`/cygdrive/c/Users/...`).  For Macs and for other Windows Bash implementations that behave differently, the external tool "Working Directory" field in Eclipse can instead be set to the `ibmimake_client_tools` variable and the `cd` command can be omitted from the Bash command.  In this case, `ibmimake_client_tools` would be from a native-OS context (`c:\Users\your_name\...`).  When configured this way, Eclipse will set the working directory before invoking Bash – the end result is the same, but the external tool definition will be cleaner.*
