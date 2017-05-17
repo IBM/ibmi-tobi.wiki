@@ -1,10 +1,10 @@
-This page documents how to configure RDi to work with IBMiMake.  When configured, an entire software product can be built by pressing one button in RDi.
+This page documents how to configure RDi to work with Bob.  When configured, an entire software product can be built by pressing one button in RDi.
 
 <!-- TOC START min:1 max:3 link:true update:true -->
   - [Overview](#overview)
   - [Install Cygwin (only if running Windows)](#install-cygwin-only-if-running-windows)
   - [Generate and install RSA keys](#generate-and-install-rsa-keys)
-  - [Install IBMiMake client scripts](#install-ibmimake-client-scripts)
+  - [Install Bob client scripts](#install-Bob-client-scripts)
   - [Import the external tools definitions into RDi](#import-the-external-tools-definitions-into-rdi)
   - [Define external tools variables](#define-external-tools-variables)
   - [Create and configure project build settings](#create-and-configure-project-build-settings)
@@ -14,7 +14,7 @@ This page documents how to configure RDi to work with IBMiMake.  When configured
 <!-- TOC END -->
 
 ## Overview
-By itself, the IBMiMake build system runs on the IBM i as a PASE command line tool, to build standard QSYS objects from source code residing in an IFS directory.  [Client tools](Client-tools) are provided, however, to allow source code to be edited on a local PC and pushed to the i for building.
+By itself, the Bob build system runs on the IBM i as a PASE command line tool, to build standard QSYS objects from source code residing in an IFS directory.  [Client tools](Client-tools) are provided, however, to allow source code to be edited on a local PC and pushed to the i for building.
 
 These instructions are detailed, but completing these steps is not terribly difficult and only needs to be done one time.
 
@@ -46,26 +46,26 @@ RSA private/public key authentication is used by the scripts to connect to the I
 1. Restart the SSH server: `ENDTCPSVR SERVER(*SSHD)`, `STRTCPSVR SERVER(*SSHD)`
 1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username, name of the IBM i, and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.  (Once connected, type `exit` to disconnect from the i.)
 
-## Install IBMiMake client scripts
-The ibm-i-make project (https://github.com/s4isystems/ibm-i-make) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\ibm-i-make\Client-tools` [PC] or `~/Develop/ibm-i-make/Client-tools` [Mac]).  The easiest way to do this is simply to use Git to clone the ibm-i-make project to that location on your PC, either with a GUI Git client or by command line:
+## Install Bob client scripts
+The Bob project (https://github.com/s4isystems/Bob) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\Bob\Client-tools` [PC] or `~/Develop/Bob/Client-tools` [Mac]).  The easiest way to do this is simply to use Git to clone the Bob project to that location on your PC, either with a GUI Git client or by command line:
 
 _Windows (via Cygwin64 Terminal):_
 ```shell
 $ cd /cygdrive/c/Users/username/Develop
-$ git clone https://github.com/s4isystems/ibm-i-make.git
+$ git clone https://github.com/s4isystems/Bob.git
 ```
 
 _macOS (via Terminal.app):_
 ```shell
 $ cd ~/Develop
-$ git clone https://github.com/s4isystems/ibm-i-make.git
+$ git clone https://github.com/s4isystems/Bob.git
 ```
 
 ## Import the external tools definitions into RDi
 The mechanism we use in RDi to interface with the build system is an Eclipse feature called External Tools.  It looks like this:  
 ![](images/eclipse-external-tools.png)
 
-External tools allow us to create RDi menu items that call our own programs (the Client-tools scripts).  IBMiMake external tools definitions have been created and exported to export files, which need only to be imported back into RDi.  The exported files are included in the Client-tools directory.
+External tools allow us to create RDi menu items that call our own programs (the Client-tools scripts).  Bob external tools definitions have been created and exported to export files, which need only to be imported back into RDi.  The exported files are included in the Client-tools directory.
 To import the tool definitions, choose `File → Import...` in RDi, select `Launch Configurations` from the `Run/Debug` tree item, and click `Next`:  
 ![](images/eclipse-import-external-tools-1.png)
 
@@ -91,8 +91,8 @@ Click `New`, populate the fields, then click `OK`.  Repeat this process for all 
 
 | Variable Name | Value | Description |
 |:--------------|:------|:------------|
-| `ibmimake_bash` | The location of your bash executable. <br /> Mac: `/bin/bash` <br /> Windows: `c:\cygwin64\bin\bash.exe` | Location of the Bash shell on this system. |
-| `ibmimake_client_tools` | The location of the ibm-i-make/Client-tools directory, such as: <br /> Mac: `/Users/your_name/Develop/Source/ibm-i-make/Client-tools` <br /> Windows: `/cygdrive/c/Users/your_name/Develop/Source/ibm-i-make/Client-tools` | Location of the ibm-i-make client build scripts, from a Bash context. |
+| `bob_bash` | The location of your bash executable. <br /> Mac: `/bin/bash` <br /> Windows: `c:\cygwin64\bin\bash.exe` | Location of the Bash shell on this system. |
+| `bob_client_tools` | The location of the Bob/Client-tools directory, such as: <br /> Mac: `/Users/your_name/Develop/Source/Bob/Client-tools` <br /> Windows: `/cygdrive/c/Users/your_name/Develop/Source/Bob/Client-tools` | Location of the Bob client tools scripts, from a Bash context. |
 
 When everything has been entered, it should look similar to this:  
 ![](images/eclipse-external-tools-variables-3.png)
@@ -113,8 +113,8 @@ If at any time these settings need to change, simply choose `Run → External To
 The project-specific makefile uses the IBMiMake makefile, which it finds at build time by referencing the `IBMIMAKE` environment variable.  Thus, this environment variable must be defined on the i.  A convenient place to define it is in a [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) file that many shells load in when they start up.  As long as the environment variable is defined before Make starts, things will work, but the client scripts expect it in – and in fact `source` it from -- `/QOpenSys/etc/profile`.  An example of what could be added to `/QOpenSys/etc/profile`:
 
 ```bash
-# Set environment variables for IBMiMake build system
-IBMIMAKE='/Build/ibm-i-make/IBMiMake' # Location of IBMiMake makefile
+# Set environment variables for Bob build system
+IBMIMAKE='/Build/Bob/IBMiMake' # Location of IBMiMake makefile
 export IBMIMAKE
 ```
 
@@ -124,4 +124,4 @@ Note that this only needs to be done once _**per IBM i system**_.
 For this distributed edit and remote build system to work, source file time stamps need to be in sync among all users.  Take steps to insure that clocks on all systems are accurate, such as by configuring machines to use a time server.  The PC or Mac's time can be adjusted in its respective system preferences panel.  A time server can be defined for use on IBM i by using the [`CHGNTPA` command](https://www.itjungle.com/2009/10/21/fhg102109-story03/).
 
 ***
-*Technical note about external tool commands (for hardcore hacker types): If Cygwin is used, it resets the working directory to a default value when bash.exe starts up, which prevents us from using Eclipse's "Working Directory" field.  To work around this, the Bash command that is executed must start with `cd ${ibmimake_client_tools} && ...` to set the current directory before calling the script, and variable `ibmimake_client_tools` must be from a Bash context (`/cygdrive/c/Users/...`).  For Macs and for other Windows Bash implementations that behave differently, the external tool "Working Directory" field in Eclipse can instead be set to the `ibmimake_client_tools` variable and the `cd` command can be omitted from the Bash command.  In this case, `ibmimake_client_tools` would be from a native-OS context (`c:\Users\your_name\...`).  When configured this way, Eclipse will set the working directory before invoking Bash – the end result is the same, but the external tool definition will be cleaner.*
+*Technical note about external tool commands (for hardcore hacker types): If Cygwin is used, it resets the working directory to a default value when bash.exe starts up, which prevents us from using Eclipse's "Working Directory" field.  To work around this, the Bash command that is executed must start with `cd ${bob_client_tools} && ...` to set the current directory before calling the script, and variable `bob_client_tools` must be from a Bash context (`/cygdrive/c/Users/...`).  For Macs and for other Windows Bash implementations that behave differently, the external tool "Working Directory" field in Eclipse can instead be set to the `bob_client_tools` variable and the `cd` command can be omitted from the Bash command.  In this case, `bob_client_tools` would be from a native-OS context (`c:\Users\your_name\...`).  When configured this way, Eclipse will set the working directory before invoking Bash – the end result is the same, but the external tool definition will be cleaner.*

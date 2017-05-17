@@ -16,7 +16,7 @@ This page describes the contents of the `.buildsettings` file.
 <!-- TOC END -->
 
 ## Overview
-A directory of related source code is considered a _project_ by Eclipse (and thus RDi).  IBMiMake's client tools create a `.buildsettings` file in each project directory to store its settings.  Individual settings are actually shell variables, so they are in the format `setting="some value"`.
+A directory of related source code is considered a _project_ by Eclipse (and thus RDi).  Bob's client tools create a `.buildsettings` file in each project directory to store its settings.  Individual settings are actually shell variables, so they are in the format `setting="some value"`.
 
 Build settings can be configured by running `Edit build settings.sh`, which is done in RDi via `Run -> External Tools -> Edit build settings`.  This will be done once per project on each development PC, but can also be done any time, such as when it is desired to build a product into a different library.
 
@@ -111,4 +111,4 @@ privateKey="~/.ssh/id_rsa"
 When build settings are edited for the very first time for a project, the `.buildsettings` file doesn't yet exist.  Therefore, a generic settings file is copied into the project directory so it can be customized.  This template file exists in the Client-tools directory and is called `buildsettings.sh.dist`.
 
 ## .gitignore
-`.gitignore` is a file used by Git to allow users to specify items that should be excluded from Git's source control.  When IBMiMake creates a project's `.buildsettings` file, it also defines that file to `.gitignore`.  `.gitignore` is created if it doesn't yet exist.
+`.gitignore` is a file used by Git to allow users to specify items that should be excluded from Git's source control.  When Bob creates a project's `.buildsettings` file, it also defines that file to `.gitignore`.  `.gitignore` is created if it doesn't yet exist.

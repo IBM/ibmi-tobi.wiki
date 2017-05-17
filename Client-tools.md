@@ -12,16 +12,16 @@ This page describes the contents of the Client-tools directory.
 <!-- TOC END -->
 
 ## Overview
-The IBMiMake client tools are a set of shell scripts that allow source code to be edited on a local PC or Mac and pushed to the i to be built, eliminating the need to sign onto the i to issue build commands.  They are primarily designed to be integrated with the Rational Developer for i (RDi) IDE, but as they are largely free standing it is likely that they could be called from other code editors as well.
+The Bob client tools are a set of shell scripts that allow source code to be edited on a local PC or Mac and pushed to the i to be built, eliminating the need to sign onto the i to issue build commands.  They are primarily designed to be integrated with the Rational Developer for i (RDi) IDE, but as they are largely free standing it is likely that they could be called from other code editors as well.
 
 In a nutshell, the client tools provide the following functionality:
 
 * Configuring the client tools.
 * Cleaning recently-imported source code to allow it to become standard source text files that work with the build system.
 * Pushing source code to a build directory on the IBM i.
-* Kicking off an IBMiMake build on the IBM i.
+* Kicking off a Bob build on the IBM i.
 
-The client tools are located in an IBMiMake project subdirectory called `Client-tools`.
+The client tools are located in a Bob project subdirectory called `Client-tools`.
 
 ## The client tools scripts
 Following is a high-level description of each user-callable script that exists in the Client-tools directory and instructions for use.  For more details, see the actual code.  All are Bash scripts.
@@ -38,7 +38,7 @@ Nano is a popular \*nix command-line editor.  Use the arrow keys (not the mouse)
 4. Type control-x, Enter to save your changes.
 
 ### Clean source files.sh
-When source code is converted from source physical file members to text files, it may not be in a proper state to be used with IBMiMake, depending on the tool used to do the conversion.  Lines may be padded with spaces (a holdover from fixed-width source files), prefixed with SEU sequence numbers and date fields, and terminated with Windows-style CRLF line endings.
+When source code is converted from source physical file members to text files, it may not be in a proper state to be used with Bob, depending on the tool used to do the conversion.  Lines may be padded with spaces (a holdover from fixed-width source files), prefixed with SEU sequence numbers and date fields, and terminated with Windows-style CRLF line endings.
 
 The `Clean source files.sh` script cleans either a single file or directory of files by doing the following:
 
