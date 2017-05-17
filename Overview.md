@@ -8,11 +8,11 @@ When work began on a new version of the product, the existing source files would
 
 It all worked, but it was sometimes a little cumbersome, good tools were often lacking, and the change management software could be expensive.
 
-## What problems does Bob try to solve
+## What problems does Bob solve
 These issues with the prior methodology were identified:
 * Proprietary source control and build systems meant they were something of a black box.
 * Bug fixes and new features were introduced on the vendor's timetable.
-* Developing code pretty much required a connection to the IBM i.
+* Developing code usually required a connection to the IBM i.
 * Comparing code between product versions or development levels was difficult.
 * Change management process questions sometimes required contacting Customer Support, often a slow process.
 * Change management software was expensive.
@@ -30,7 +30,7 @@ To manage IBM i source code with Git, code needs to be taken out of source physi
 Code could be located in the IFS and edited with an IDE like RDi, but it is faster and more advantageous for developers to keep a local code repository on their PCs, edit the code locally (in RDi or equivalent), and push their changes to the i to be built.  Changes are also pushed to a centralized repository so that they are merged with changes from other developers.
 
 ## Building with Make
-`Make` is a popular build tool that builds objects from source code.  Key to the process is a `Makefile`, which is simply a text file that lists out how each item is built.  Make understands object dependencies, so if, for example, two programs use the same module, then Make will recompile the module and rebuild the two programs when the module's source code changes.
+_Make_ is a popular build tool that builds objects from source code.  Key to the process is a _Makefile_, which is simply a text file that lists out how each item is built.  Make understands object dependencies, so if, for example, two programs use the same module, then Make will recompile the module and rebuild the two programs when the module's source code changes.
 
 On the i, Make runs in PASE and knows nothing of ILE, RPG, modules, or service programs.  Bob bridges the gap between the Linux/Unix environment with which Make is familiar and the QSYS file system in which most IBM i software lives.
 
