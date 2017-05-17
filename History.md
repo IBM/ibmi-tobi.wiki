@@ -1,0 +1,2 @@
+_This is temporary text, moved from another page.  It makes more sense here._
+The original authors of IBMiMake employed a development model much like the one just described.  At some point, their third-party source control product was end-of-lifed while still containing several unfixed bugs, with no available upgrade path.  This caused no small amount of development pain, and lessons were learned.  After that, they decided to stick to in-house and open source technologies.

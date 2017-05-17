@@ -16,7 +16,7 @@ Here's what makes IBMiMake different.
 
 ## Getting started
 * Philosophy and technical [overview](Overview)
-* Read about the [suggested software development workflow](Workflow)
+* Read about the [suggested software development workflows](Workflow)
 * How to [install IBMiMake](Installing-IBM-i-prerequisites)
 * How to [integrate IBMiMake with RDi](Integrate-RDi)
 
