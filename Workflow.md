@@ -11,7 +11,7 @@ Here is an example of the steps a developer would go through to make a code chan
 1. Pull the latest changes from the central repository, to get the developer's local repository up to date.
 1. Create a new branch in Git for the work about to be done, such as `issue-3464` or `capitalize-user-name`.
 1. Make code changes to local source files.
-1. Push changed code to the developer's personal build directory and build the relevant objects to a build library.
+1. Push changed code to the developer's personal build directory on the IBM i and build the relevant objects to a build library.
 1. Test changes.
-1. If doing code reviews, create a pull request so that teammates can review the changes and make comments.  When accepted, the branch is merged into the master branch.
+1. If doing code reviews, create a pull request so that teammates can review the changes and make comments.  When accepted, the branch is merged into the master branch on the central repository.
 1. If not doing code reviews, merge the branch into the master branch, and push the local copy of the master branch to the central repository.
