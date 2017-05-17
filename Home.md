@@ -1,4 +1,4 @@
-![](images/bob-logo-bw.png)
+![](../images/bob-logo-bw.png)
 
 # IBMiMake Wiki
 IBMiMake is a free and open source build system for the IBM i platform that is used to build native "QSYS" objects.
