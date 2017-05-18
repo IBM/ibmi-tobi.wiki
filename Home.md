@@ -1,7 +1,12 @@
 ![](https://github.com/s4isystems/ibm-i-make/wiki/images/bob-logo-bw.png)
 
 # Better Object Builder Wiki
-Better Object Builder, or _Bob_, is a free and open source build system for the IBM i platform that is used to build native "QSYS" objects.  It was developed by [S4i Systems](http://www.s4isystems.com), a leader in Electronic Document Management, to build their own software.  It has been released under the [Apache 2.0 license](../blob/master/LICENSE) to the open source community so that others could benefit.
+Better Object Builder, or _Bob_, is a free and open source build system for the IBM i platform that is used to build native "QSYS" objects.  It was developed by [S4i Systems](http://www.s4isystems.com), a leader in Electronic Document Management, to build their own software.  It has been released under the [Apache 2.0 license](../blob/master/LICENSE) to the open source community so that others can contribute and benefit.
+
+Copyright 2017 S4i Systems Inc.
+Licensed under the Apache License, Version 2.0 (the "License"); 
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at [Apache 2.0 license](../blob/master/LICENSE)
 
 ## Why Better Object Builder?
 Here's what makes Bob different.
@@ -10,7 +15,7 @@ Here's what makes Bob different.
 
 * **Reliability.**  Bob understands the relationships between your objects, so if an item changes then it and everything depending on it will be rebuilt.
 
-* **Industry standard.**  Object dependencies are specified using standard makefile syntax, and the actual build engine is GNU Make -- exactly like tens of thousands of Linux and Unix software projects.
+* **Industry standard.**  Object dependencies are specified using standard makefile syntax, and the actual build engine is [GNU Make](https://www.gnu.org/software/make/) -- exactly like tens of thousands of Linux and Unix software projects.
 
 * **Flexibility.**  Most objects defined to Bob typically build using default values.  Have a program that requires a custom activation group or a data area that needs to be created with a certain value?  No problem, overriding compile parameters is trivial, and writing custom recipes for special objects is very straightforward.  If you can code it, you can build it.
 
