@@ -11,7 +11,7 @@ IBM provides a licensed product and PTFs that install ported versions of some to
 IBM provides [information and installation instructions](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/IBM%20i%20Technology%20Updates/page/Open%20Source%20Technologies) for installing 5733-OPS.  It is simplest to follow IBM's recommendation and install all options, even if you don't plan to use everything.
 
 ## Install the OpenSSH daemon
-OpenSSH is an open source implementation of the SSH protocol, and is used by Bob to provide a secure connection between PC and IBM i so that source file can be transferred and remote commands issued.  From the [OpenSSH website](https://www.openssh.com):
+OpenSSH is an open source implementation of the SSH protocol, and is used by Bob to provide a secure connection between PC and IBM i so that source files can be transferred and remote commands issued.  From the [OpenSSH website](https://www.openssh.com):
 
 > OpenSSH is the premier connectivity tool for remote login with the SSH protocol. It encrypts all traffic to eliminate eavesdropping, connection hijacking, and other attacks.
 
