@@ -8,16 +8,16 @@ When work began on a new version of the product, the existing source files would
 
 It all worked, but it was sometimes a little cumbersome, good tools were often lacking, and the change management software could be expensive.
 
-## What problems does Bob solve
+## What problems does Bob solve?
 These issues with the prior methodology were identified:
 * Proprietary source control and build systems meant they were something of a black box.
 * Bug fixes and new features were introduced on the vendor's timetable.
 * Developing code usually required a connection to the IBM i.
 * Comparing code between product versions or development levels was difficult.
-* Change management process questions sometimes required contacting Customer Support, often a slow process.
+* Change management software/process questions sometimes required contacting Customer Support, often a slow process.
 * Change management software was expensive.
 
-The goal was to replace the proprietary source control and build system with something modern, open, industry-standard, and affordable.  It was decided to use Git for source control and GNU Make for building objects.
+The goal was to replace the proprietary source control and build system with something modern, open, industry-standard, and affordable.  It was decided to use Git for source control, GNU Make for building objects, and something like Trac or Jira for issue tracking.
 
 ## Git and the modern distributed development model
 Git is the most popular version control system in use today.  It is open and free to use.  It differs from standard IBM i source control systems in that instead of having a single, centralized source code location, each developer has their own full-fledged repository.  Code can be worked on locally with the full protection of version control, and then changes can be shared with other developers.  It is also extremely flexible, feature-rich, and help is easily obtained due to the sheer quantity of developers using it.
