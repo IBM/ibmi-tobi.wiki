@@ -26,7 +26,7 @@ After installing, start the server:
 ## Install GNU tools
 Sed, Gawk, Make, and Grep are required.  As of this writing, the standard IBM versions of these tools lack features, so the GNU versions that we want can be installed via a script on the [YIPS site](http://yips.idevcloud.com/wiki/index.php/PASE/OpenSourceBinaries#perzl).
 
-Go to the YIPS site, download the `download-2.0.tar.zip` file, and follow the instructions to unzip it, copy the .tar file to the IBM i, expand the tar archive, and install the list of packages.  The instructions on that site are a little vague, but there are two files (`setup2.sh` and `wwwperzl.sh`) outside of the .tar.zip file that should be copied into the `/QOpenSys/download` directory before running the installer.
+Go to the YIPS site, download the `download-2.0.tar.zip` file, and follow the instructions to unzip it, copy the .tar file to the IBM i, expand the tar archive, and install the list of packages.  The instructions on that site are a little vague, but there are two updated files (`setup2.sh` and `wwwperzl.sh`) outside of the .tar.zip file that should be copied into the `/QOpenSys/download` directory before running the installer.
 
 Once this is done, and `setup2.sh` has been run, the script can be used to install the GNU tools:
 
@@ -53,7 +53,7 @@ Perform the above steps to install Gawk, Grep, Sed, and Make.
 _Note:_ IBM has accepted our request to provide native ports of these tools, so this installation step will soon become much easier.  For the time being, however, the Perzl packages are the best way to get GNU tools working on the i.
 
 ## Set the system path
-The GNU tools have now been installed into a directory in the IFS, so that directory needs to be added to the shell's path so that the tools can be found.  The method to do this varies depending on the shell in use (IBM i offers Bourne, Korn, and Bash shells).  What we did is set the path in `/QOpenSys/etc/profile`, which gets loaded for all users by the default Korn shell and the Bash shell.
+The GNU tools have now been installed into a directory in the IFS, so that directory needs to be added to the shell's path so that the tools can be found.  The method to do this varies depending on the shell in use (IBM i offers Bourne, Korn, and Bash shells).  One option is to set the path in `/QOpenSys/etc/profile`, which gets loaded for all users by the default Korn shell and the Bash shell.
 
 1. First, create the `profile` file with the appropriate CCSID, if it doesn't exist:
     ```
