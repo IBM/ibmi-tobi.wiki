@@ -8,7 +8,7 @@ https://www.ibm.com/support/knowledgecenter/ssw_ibm_i_72/rzalf/rzalfinstall.htm
 ## Install IBM i Open Source Technologies
 IBM provides a licensed product and PTFs that install ported versions of some tools used by Bob, such as Bash, rsync, and (optionally) curl.  It's a little confusing, but in general the 5733-OPS licensed product is installed first to install product placeholders, and then 5733-OPS PTFs are applied to install the actual content.
 
-IBM provides [information and installation instructions](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/IBM%20i%20Technology%20Updates/page/Open%20Source%20Technologies) for installing 5733-OPS.  It is simplest to follow IBM's recommendation and install all options, even if you don't plan to use everything.
+IBM provides [information and installation instructions](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/IBM%20i%20Technology%20Updates/page/Open%20Source%20Technologies) for installing 5733-OPS.  It is simplest to follow IBM's recommendation and install all options, even if you don't plan to use everything, but at the very least install options 6 and 7.
 
 ## Install the OpenSSH daemon
 OpenSSH is an open source implementation of the SSH protocol, and is used by Bob to provide a secure connection between PC and IBM i so that source files can be transferred and remote commands issued.  From the [OpenSSH website](https://www.openssh.com):
@@ -24,8 +24,51 @@ After installing, start the server:
 ```
 
 ## Install GNU tools
-Sed, Gawk, Make, and Grep are required.  As of this writing, the standard IBM versions of these tools lack features, so the GNU versions can be installed from the Perzl site.  See: https://s4isystems.atlassian.net/wiki/display/~JBerman/PASE.
+Sed, Gawk, Make, and Grep are required.  As of this writing, the standard IBM versions of these tools lack features, so the GNU versions that we want can be installed via a script on the [YIPS site](http://yips.idevcloud.com/wiki/index.php/PASE/OpenSourceBinaries#perzl).
 
-_Note:_ IBM has accepted our request to provide native ports of these tools, so this installation step will soon become easier.  For the time being, however, the Perzl packages are the best way to get GNU tools working on the i.
+Go to the YIPS site, download the `download-2.0.tar.zip` file, and follow the instructions to unzip it, copy the .tar file to the IBM i, expand the tar archive, and install the list of packages.  The instructions on that site are a little vague, but there are two files (`setup2.sh` and `wwwperzl.sh`) outside of the .tar.zip file that should be copied into the `/QOpenSys/download` directory before running the installer.
 
-:exclamation: _This section needs work!_
+Once this is done, and `setup2.sh` has been run, the script can be used to install the GNU tools:
+
+1. Start a shell (`call qp2term` from the i or use `ssh` from PC).
+2. `cd /QOpenSys/download`
+3. Enter `./wwwperzl.sh` to see its help.
+4. Enter `./wwwperzl.sh aix61 list my_package` to see what versions exist of the desired package:
+    ```shell
+    $ ./wwwperzl.sh aix61 list gawk
+    gawk-4.0.1-1.aix5.1.ppc.deps
+    gawk-4.0.2-1.aix5.1.ppc.deps
+    ```
+5. `./wwwperzl.sh aix61 wget my_package` to download the package and its dependencies:
+    ```shell
+    ./wwwperzl.sh aix61 wget gawk-4.0.2-1
+    ```
+6. `./wwwperzl.sh aix61 rpm my_package` to install the package and its dependencies:
+    ```shell
+    ./wwwperzl.sh aix61 rpm gawk-4.0.2-1
+    ````
+
+Perform the above steps to install Gawk, Grep, Sed, and Make.
+
+_Note:_ IBM has accepted our request to provide native ports of these tools, so this installation step will soon become much easier.  For the time being, however, the Perzl packages are the best way to get GNU tools working on the i.
+
+## Set the system path
+The GNU tools have now been installed into a directory in the IFS, so that directory needs to be added to the shell's path so that the tools can be found.  The method to do this varies depending on the shell in use (IBM i offers Bourne, Korn, and Bash shells).  What we did is set the path in `/QOpenSys/etc/profile`, which gets loaded for all users by the default Korn shell and the Bash shell.
+
+1. First, create the `profile` file with the appropriate CCSID, if it doesn't exist:
+    ```
+    ===> qsh cmd('touch -C 819 /QOpenSys/etc/profile')
+    ```
+2. Copy the following into `/QOpenSys/etc/profile`:
+    ```shell
+    # Stop PASE core dumps
+    export PASE_SYSCALL_NOSIGILL=ALL:quotactl=EPERM:audit=0
+    
+    # Set environment variables for Bob build system
+    IBMIMAKE='/Build/Bob/IBMiMake' # Location of IBMiMake makefile
+    export IBMIMAKE
+    
+    # Set path to find Perzl AIX binaries as well as IBM open source ports
+    PATH="/QOpenSys/QIBM/ProdData/OPS/tools/bin:/opt/freeware/bin:${PATH}"
+    export PATH
+    ```
