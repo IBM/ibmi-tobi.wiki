@@ -1,5 +1,15 @@
 Some software needs to be installed on the IBM i before Bob can be used to compile software.
 
+<!-- TOC -->
+
+- [Install PASE](#install-pase)
+- [Install IBM i Open Source Technologies](#install-ibm-i-open-source-technologies)
+- [Install the OpenSSH daemon](#install-the-openssh-daemon)
+- [Install GNU tools](#install-gnu-tools)
+- [Set the system path](#set-the-system-path)
+
+<!-- /TOC -->
+
 ## Install PASE
 The build system uses \*nix and GNU tools which run inside of PASE, so PASE must be installed, if it already isn't.
 
@@ -64,11 +74,7 @@ The GNU tools have now been installed into a directory in the IFS, so that direc
     # Stop PASE core dumps
     export PASE_SYSCALL_NOSIGILL=ALL:quotactl=EPERM:audit=0
     
-    # Set environment variables for Bob build system
-    IBMIMAKE='/Build/Bob/IBMiMake' # Location of IBMiMake makefile
-    export IBMIMAKE
-    
-    # Set path to find Perzl AIX binaries as well as IBM open source ports
+    # Set path to find IBM open source ports as well as Perzl AIX binaries
     PATH="/QOpenSys/QIBM/ProdData/OPS/tools/bin:/opt/freeware/bin:${PATH}"
     export PATH
     ```

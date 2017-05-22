@@ -1,0 +1,58 @@
+# How to install Better Object Builder
+
+<!-- TOC depthFrom:2 -->
+
+- [IBM i prerequisites](#ibm-i-prerequisites)
+- [Install Better Object Builder](#install-better-object-builder)
+    - [Copy Bob to the IFS](#copy-bob-to-the-ifs)
+    - [Set the environment variable](#set-the-environment-variable)
+    - [Install helper tools](#install-helper-tools)
+
+<!-- /TOC -->
+
+## IBM i prerequisites
+Some software needs to be installed on the IBM i before Bob can be installed.  Please follow the [instructions to install prerequisites](IBM-i-prerequisites), first.
+
+## Install Better Object Builder
+
+Installation of Bob consists merely of copying the Bob folder into a directory in the IFS, and then setting an environment variable to point to its location.
+
+### Copy Bob to the IFS
+
+The Bob folder needs to be copied to a directory in the IFS.  It doesn't matter where, but a good option is to create directory `/Build` and place it in there, alongside all the other projects that will be built.  This results in a folder structure like this:
+
+```
+/Build
+/Build/Bob
+/Build/your-project-1
+/Build/your-project-2
+```
+
+Copy Bob to this directory either via Windows Explorer (PC) or Finder (Mac), or by cloning the project (if Git is installed):
+
+```shell
+$ mkdir /Build
+$ cd /Build
+$ git clone --recursive https://github.com/s4isystems/Bob.git
+```
+
+### Set the environment variable
+Bob looks for an environment variable named IBMIMAKE to tell it the location of its IBMiMake makefile, which resides in the Bob folder installed in the previous step.  When the prerequisites were installed, a `/QOpenSys/etc/profile` file was [created and populated](Installing-IBM-i-prerequisites#set-the-system-path).  Add the creation of the environment variable by copying the following into the `profile` file:
+
+```shell    
+# Set environment variable for Bob build system
+IBMIMAKE='/Build/Bob/IBMiMake' # Location of IBMiMake makefile
+export IBMIMAKE
+```
+
+### Install helper tools
+
+Included in the Bob folder is source code for CRTFRMSTMF, a tool to help compile source code in the IFS for objects that normally don't allow this; and ExecWthLib, a tool that executes a command after adding a library to the library list.  Compile them into library `BOBTOOLS`:
+
+```shell
+===> CRTLIB LIB(BOBTOOLS) TEXT('Bob helper tools')
+===> QSH CMD('cd /Build/Bob/crtfrmstmf && /Build/Bob/shelic BOBTOOLS')
+===> QSH CMD('cd /Build/Bob/ExecWthLib && /Build/Bob/shelic BOBTOOLS')
+```
+
+The Bob build system is now installed.

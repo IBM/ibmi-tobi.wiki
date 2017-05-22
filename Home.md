@@ -19,7 +19,7 @@ Here's what makes Bob different.
 ## Getting started
 * Philosophy and technical [overview](Overview)
 * Read about the [suggested software development workflows](Workflow)
-* How to [install Bob](Installing-IBM-i-prerequisites)
+* How to [install Bob](Installing-Bob)
 * How to [integrate Bob with RDi](Integrate-RDi)
 
 ## Using Better Object Builder
