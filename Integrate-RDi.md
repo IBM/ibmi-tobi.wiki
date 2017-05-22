@@ -110,13 +110,25 @@ Change the default values to fit your environment.  If you're using Windows, all
 If at any time these settings need to change, simply choose `Run → External Tools → Edit build settings` again, change the values, and save the file.
 
 ## Define, on the i, IBMiMake's location
-The project-specific makefile uses the IBMiMake makefile, which it finds at build time by referencing the `IBMIMAKE` environment variable.  Thus, this environment variable must be defined on the i.  A convenient place to define it is in a [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) file that many shells load in when they start up.  As long as the environment variable is defined before Make starts, things will work, but the client scripts expect it in – and in fact `source` it from -- `/QOpenSys/etc/profile`.  An example of what could be added to `/QOpenSys/etc/profile`:
+When installing Bob on the IBM i, the `IBMIMAKE` environment variable was set in one of the [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) files that are loaded when a shell starts up.  The exact profile file used depends on the shell used by that particular system.  As long as the environment variable is defined before a build starts, command line builds will work, but the client scripts expect it in – and in fact `source` it from – `/QOpenSys/etc/profile`.  Therefore, if `IBMIMAKE` is set in a different profile file because your shell doesn't load `/QOpenSys/etc/profile`, it will also need to be set in `/QOpenSys/etc/profile`, along with the other statements that were added to the other profile file:
 
-```bash
-# Set environment variables for Bob build system
-IBMIMAKE='/Build/Bob/IBMiMake' # Location of IBMiMake makefile
-export IBMIMAKE
-```
+1. First, create the `profile` file with the appropriate CCSID, if it doesn't exist:
+    ```
+    ===> qsh cmd('touch -C 819 /QOpenSys/etc/profile')
+    ```
+2. Copy the following into `/QOpenSys/etc/profile`:
+    ```shell
+    # Stop PASE core dumps
+    export PASE_SYSCALL_NOSIGILL=ALL:quotactl=EPERM:audit=0
+    
+    # Set environment variables for Bob build system
+    IBMIMAKE='/Build/Bob/IBMiMake' # Location of IBMiMake makefile
+    export IBMIMAKE
+    
+    # Set path to find IBM open source ports as well as Perzl AIX binaries
+    PATH="/QOpenSys/QIBM/ProdData/OPS/tools/bin:/opt/freeware/bin:${PATH}"
+    export PATH
+    ```
 
 Note that this only needs to be done once _**per IBM i system**_.
 
