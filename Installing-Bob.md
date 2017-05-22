@@ -11,7 +11,7 @@
 <!-- /TOC -->
 
 ## IBM i prerequisites
-Some software needs to be installed on the IBM i before Bob can be installed.  Please follow the [instructions to install prerequisites](IBM-i-prerequisites), first.
+Some software needs to be installed on the IBM i before Bob can be installed.  Please follow the [instructions to install prerequisites](Installing-IBM-i-prerequisites), first.
 
 ## Install Better Object Builder
 
