@@ -2,7 +2,7 @@
 
 <!-- TOC depthFrom:2 -->
 
-- [IBM i prerequisites](#ibm-i-prerequisites)
+- [Install IBM i prerequisites](#install-ibm-i-prerequisites)
 - [Install Better Object Builder](#install-better-object-builder)
     - [Copy Bob to the IFS](#copy-bob-to-the-ifs)
     - [Set the environment variable](#set-the-environment-variable)
@@ -10,12 +10,12 @@
 
 <!-- /TOC -->
 
-## IBM i prerequisites
+## Install IBM i prerequisites
 Some software needs to be installed on the IBM i before Bob can be installed.  Please follow the [instructions to install prerequisites](Installing-IBM-i-prerequisites) before continuing here.
 
 ## Install Better Object Builder
 
-Installation of Bob consists merely of copying the Bob folder into a directory in the IFS, and then setting an environment variable to point to its location.
+Installation of Bob consists merely of copying the Bob folder into a directory in the IFS, setting an environment variable to point to its location, and issuing some commands to install helper tools.
 
 ### Copy Bob to the IFS
 
