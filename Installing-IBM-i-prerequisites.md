@@ -63,7 +63,7 @@ Perform the above steps to install Gawk, Grep, Sed, and Make.
 _Note:_ IBM has accepted our request to provide native ports of these tools, so this installation step will soon become much easier.  For the time being, however, the Perzl packages are the best way to get GNU tools working on the i.
 
 ## Set the system path
-The GNU tools have now been installed into a directory in the IFS, so that directory needs to be added to the shell's path so that the tools can be found.  The method to do this varies depending on the shell in use (IBM i offers Bourne, Korn, and Bash shells).  One option is to set the path in `/QOpenSys/etc/profile`, which gets loaded for all users by the default Korn shell and the Bash shell.
+The GNU tools have now been installed into a directory in the IFS, so that directory needs to be added to the shell's path so that the tools can be found.  The method to do this varies depending on the shell in use (IBM i offers Bourne, Korn, and Bash shells).  One option is to set the path in `/QOpenSys/etc/profile`, which gets loaded for all users by the default Korn shell and the Bash shell:
 
 1. First, create the `profile` file with the appropriate CCSID, if it doesn't exist:
     ```
