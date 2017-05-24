@@ -25,7 +25,7 @@ Each of your projects will have its own makefile specific to that project's obje
 
 ## Makefile layout
 
-A Bob project makefile consists of three sections: a Header area that imports the generic `IBMiMake` makefile and defines some object type targets, an Object List area where you specify each object that should get built, and a Rules area that defines dependency information and custom compile settings for each object.
+A Bob project makefile consists of three sections: a _header_ area that imports the generic `IBMiMake` makefile and defines some object type targets, an _object list_ area where you specify each object that should get built, and a _rules_ area that defines dependency information and custom compile settings for each object.
 
 ## Creating a makefile
 
@@ -39,7 +39,7 @@ The makefile's header section should not be altered.  It contains code that impo
 
 ### Object List section
 
-The Object List section is where you list out each object Bob should build, grouped by object type and separated by spaces.  Object names are specified as they appear from the Integrated File System (IFS), so program names end in `.PGM`, files end in `.FILE`, etc.  All object names should be in upper case.  For ease of maintenance, it is recommended that the objects are listed alphabetically.  Here's an example of part of an Object List section:
+The object list section is where you list out each object Bob should build, grouped by object type and separated by spaces.  Object names are specified as they appear from the Integrated File System (IFS), so program names end in `.PGM`, files end in `.FILE`, etc.  All object names should be in upper case.  For ease of maintenance, it is recommended that the objects are listed alphabetically.  Here's an example of part of an object list section:
 
 ```make
 PFs: JB001.FILE JB010.FILE
@@ -57,7 +57,7 @@ In this example, Make is told that five files should be built (two PFs and three
 
 ### Rules section
 
-The Rules section specifies dependency information and custom compile settings.  This is where we tell Bob what source files and other objects are needed to build each object, as well as where we override default compile settings.
+The rules section specifies dependency information and custom compile settings.  This is where we tell Bob what source files and other objects are needed to build each object, as well as where we override default compile settings.
 
 To create a rule, first write the object name (with the IFS suffix), followed by a colon and a space.  Then write the name of the object's source file:
 
@@ -109,7 +109,7 @@ Service program `JB200` contains one module, `JB200`, and uses binder language i
 
 Just to drive the point home, when source file `JB001A.LF` changes, the following objects will automatically be rebuilt with the next build: logical file `JB001A`, module `JB100`, and program `JB100`.
 
-In summary, for the Rules section, simply specify each object, followed by its dependencies -- one object per line.
+In summary, for the rules section, simply specify each object, followed by its dependencies -- one object per line.
 
 #### A note about dependencies
 
