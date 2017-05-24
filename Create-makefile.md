@@ -10,7 +10,8 @@ This page documents how to create a _makefile_, which is a text file that tells 
     - [Header section](#header-section)
     - [Object List section](#object-list-section)
     - [Rules section](#rules-section)
-- [A note about dependencies](#a-note-about-dependencies)
+        - [A note about dependencies](#a-note-about-dependencies)
+        - [Overriding compile settings](#overriding-compile-settings)
 
 <!-- /TOC -->
 
@@ -24,7 +25,7 @@ Each of your projects will have its own makefile specific to that project's obje
 
 ## Makefile layout
 
-A Bob project makefile consists of three sections: a header area that imports the generic `IBMiMake` makefile and defines some object type targets, an object list area where you specify each object that should get built, and a rules area that defines dependency information and custom compile settings for each object.
+A Bob project makefile consists of three sections: a Header area that imports the generic `IBMiMake` makefile and defines some object type targets, an Object List area where you specify each object that should get built, and a Rules area that defines dependency information and custom compile settings for each object.
 
 ## Creating a makefile
 
@@ -34,7 +35,7 @@ Start a new makefile for your project by copying `Makefile.sample` from the Bob 
 
 ### Header section
 
-The header section should not be altered.  It contains code that imports the IBMiMake generic makefile, defines the `all` target to build all objects, and sets up some object type dependencies.
+The makefile's header section should not be altered.  It contains code that imports the IBMiMake generic makefile, defines the `all` target to build all objects, and sets up some object type dependencies.
 
 ### Object List section
 
@@ -52,7 +53,7 @@ SRVPGMs: JB200.SRVPGM
 PGMs: JB100.PGM JB110.PGM
 ```
 
-In this example, Make is told that seven files should be built (three PFs and four LFs), five modules, one service program, and three programs.  We haven't yet told it _how_ to build these objects, only that they exist and should be built.
+In this example, Make is told that five files should be built (two PFs and three LFs), four modules, one service program, and two programs.  We haven't yet told it _how_ to build these objects, only that they exist and should be built.
 
 ### Rules section
 
@@ -100,17 +101,17 @@ JB200.MODULE: JB200.RPGLE
 JB200.SRVPGM: JB200.BND JB200.MODULE
 ```
 
-Above, we see that module `JB100` is compiled from source file `JB100.RPGLE` and uses two files: `JB001A` and `JB001B`.  We would say that `JB100.MODULE` has three dependencies.  When any of its dependencies change (either logical file or the RPGLE source file), module `JB100` will be automatically recompiled.  Program `JB100` is built from module `JB100`.
+Above, we see that module `JB100` is compiled from source file `JB100.RPGLE` and uses two files: `JB001A` and `JB001B`.  We would say that `JB100.MODULE` has three dependencies.  When any of its dependencies change (either of the logical files or the RPGLE source file), module `JB100` will be automatically recompiled.  Program `JB100` is built from module `JB100`.
 
 Program `JB110` is built from two modules: `JB110` and `JB120`.
 
 Service program `JB200` contains one module, `JB200`, and uses binder language in source file `JB200.BND` to contol its exports and signatures.
 
-Just to drive the point home, when `JB001A.LF` (the source code for file `JB001A`) changes, the following objects will automatically be rebuilt with the next build: logical file `JB001A`, module `JB100`, and program `JB100`.
+Just to drive the point home, when source file `JB001A.LF` changes, the following objects will automatically be rebuilt with the next build: logical file `JB001A`, module `JB100`, and program `JB100`.
 
 In summary, for the Rules section, simply specify each object, followed by its dependencies -- one object per line.
 
-## A note about dependencies
+#### A note about dependencies
 
 In the example above, files were listed as dependencies of RPG modules.  In reality, however, Bob  automatically determines certain dependencies so that you don't need to manually maintain them.  Bob stores these automatically-generated dependencies in directory `.deps`, created in your project directory.  Each time a project is built, dependency definitions in `.deps` are updated for the built objects.
 
@@ -118,12 +119,55 @@ Currently, Bob detects these types of dependencies automatically:
 
 | Source Code Type | Detected Dependencies |
 |:-----------------|:-------------|
-|Fixed-format RPG | `/COPY` files |
+|Fixed-format RPGLE, SQLRPGLE | `/COPY` files |
 |                 | `/INCLUDE` files |
 |                 | F-spec files (Disk, Workstn, Printer) |
 |                 | D-spec externally-described files |
-| ILE C           | `#include` files |
+| ILE C, SQLC     | `#include` files |
 
 Detection for more types of source code are being continually added.  Currently on the roadmap are detections for physical files (REF, REFFLD), logical files (PFILE and JFILE), display files (REF, REFFLD, and MSGCON), and printer files (REF, MSGCON).
 
 In short, dependencies that Bob can automatically glean will be specified by Bob in the `.deps` directory.  All other dependencies should be listed by you in the project makefile.
+
+#### Overriding compile settings
+
+The generic `IBMiMake` makefile establishes what are hopefully sensible defaults for compile settings.  All of your projects will reference the same `IBMiMake` file, so you can change its defaults to those shared among your projects (for example, TGTRLS is by default set to `V6R1M0`).
+
+Let's say you have an object that needs to be specially compiled at `V7R1M0`.  This would be done by use of [target-specific variables](https://www.gnu.org/software/make/manual/make.html#Target_002dspecific), which would be added as a separate line in the object's rule:
+
+```make
+JB110.MODULE: private TGTRLS := V7R1M0
+JB110.MODULE: JB110.RPGLE
+```
+
+Above, module `JB110` will be compiled at a target release of `V7R1M0`.  The `private` modifier tells Make that the scope of the TGTRLS override is limited to `JB110.MODULE`.
+
+The current list of overrideable compile attributes is:
+
+* ACTGRP
+* AUT
+* BNDDIR
+* COMMIT
+* CURLIB
+* DBGVIEW
+* DETAIL
+* DFTACTGRP
+* HLPID
+* HLPPNLGRP
+* OBJTYPE
+* OPTION
+* PAGESIZE
+* PGM
+* PMTFILE
+* PRDLIB
+* RPGPPOPT
+* RSTDSP
+* SIZE
+* STGMDL
+* SYSIFCOPT
+* TERASPACE
+* TEXT
+* TYPE
+* TGTRLS
+* VLDCKR
+
