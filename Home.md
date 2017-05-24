@@ -24,7 +24,7 @@ Here's what makes Bob different.
 
 ## Using Better Object Builder
 * [Convert](Convert-source-code) your source code from physical file members to text files
-* [Create a makefile](Create-a-makefile) to build your project
+* [Create a makefile](Create-makefile) with which to build your project
 * [Perform a build](Perform-a-build) of your project
 
 ## About the project

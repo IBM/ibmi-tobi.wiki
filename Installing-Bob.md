@@ -55,4 +55,4 @@ Included in the Bob folder is source code for CRTFRMSTMF, a tool to help compile
 ===> QSH CMD('cd /Build/Bob/ExecWthLib && /Build/Bob/shelic BOBTOOLS')
 ```
 
-Hooray!  The Bob build system is now installed.
+Hooray!  The Bob build system is now installed.  It can now be used from a command line (QP2TERM or SSH) to compile software.

@@ -1,17 +1,18 @@
 This page documents how to configure RDi to work with Bob.  When configured, an entire software product can be built by pressing one button in RDi.
 
-<!-- TOC START min:1 max:3 link:true update:true -->
-  - [Overview](#overview)
-  - [Install Cygwin (only if running Windows)](#install-cygwin-only-if-running-windows)
-  - [Generate and install RSA keys](#generate-and-install-rsa-keys)
-  - [Install Bob client scripts](#install-Bob-client-scripts)
-  - [Import the external tools definitions into RDi](#import-the-external-tools-definitions-into-rdi)
-  - [Define external tools variables](#define-external-tools-variables)
-  - [Create and configure project build settings](#create-and-configure-project-build-settings)
-  - [Define, on the i, IBMiMake's location](#define-on-the-i-ibmimakes-location)
-  - [Align your PC's clock with the IBM i's clock](#align-your-pcs-clock-with-the-ibm-is-clock)
+<!-- TOC -->
 
-<!-- TOC END -->
+- [Overview](#overview)
+- [Install Cygwin (only if running Windows)](#install-cygwin-only-if-running-windows)
+- [Generate and install RSA keys](#generate-and-install-rsa-keys)
+- [Install Bob client scripts](#install-bob-client-scripts)
+- [Import the external tools definitions into RDi](#import-the-external-tools-definitions-into-rdi)
+- [Define external tools variables](#define-external-tools-variables)
+- [Create and configure project build settings](#create-and-configure-project-build-settings)
+- [Define, on the i, IBMiMake's location](#define-on-the-i-ibmimakes-location)
+- [Align your PC's clock with the IBM i's clock](#align-your-pcs-clock-with-the-ibm-is-clock)
+
+<!-- /TOC -->
 
 ## Overview
 By itself, the Bob build system runs on the IBM i as a PASE command line tool, to build standard QSYS objects from source code residing in an IFS directory.  [Client tools](Client-tools) are provided, however, to allow source code to be edited on a local PC and pushed to the i for building.
