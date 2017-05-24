@@ -112,7 +112,7 @@ Just to drive the point home, when source file `JB001A.LF` changes, the followin
 
 In summary, for the rules section, simply specify each object, followed by its dependencies -- one object per line.
 
-##### Tip
+##### :information_source: Tip
 
 The Bob developers like to add a comment before each object rule that specifies the object name and intended compile command.  We find the syntax coloring helps the eye quickly locate object rules, and the compile command helps clarify what Make should do.  Example:
 
