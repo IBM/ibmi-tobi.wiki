@@ -15,7 +15,7 @@ If RDi is used and the Bob RDi integrations are installed, then RDi can be used 
 1. In RDi, from the Remote System Explorer view, select the source members to convert, right click on them and choose `Copy`.
 1. Also in the Remote System Explorer view, navigate to a directory in the IFS (e.g., `/home/user_profile/temp`), right click on the directory and choose `Paste` (create the directory if necessary).
 1. Now that RDi has converted the source members to text files, copy them to a folder on your PC (e.g., `C:\Users\user_name\Develop\Source\my-project`).
-1. Switch to the Project Explorer view and add the new directory just copied to a new project (`File` -> `New` -> `Project...`) of type `General->Project`.
+1. Switch to the Project Explorer view in RDi and add the new directory just copied to a new project (`File` -> `New` -> `Project...`) of type `General->Project`.
 1. Select the newly-created project in the Project Explorer view, then select `Run` -> `External Tools` -> `'Clean' source file(s)`.
 
 RDi converts source members to properly-named ASCII source files, and may remove SEU fields.  The `Clean source file(s)` tool fixes line endings and removes the SEU fields and trailing spaces.  Please note that, quite bizarrely, RDi won't properly convert source members if they are pasted directly to a PC/Mac file system.  Using the IFS as an intermediary works around the limitation.

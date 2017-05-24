@@ -5,7 +5,7 @@
 - [Install IBM i prerequisites](#install-ibm-i-prerequisites)
 - [Install Better Object Builder](#install-better-object-builder)
     - [Copy Bob to the IFS](#copy-bob-to-the-ifs)
-    - [Set the environment variable](#set-the-environment-variable)
+    - [Set the IBMIMAKE environment variable](#set-the-ibmimake-environment-variable)
     - [Install helper tools](#install-helper-tools)
 
 <!-- /TOC -->
@@ -36,7 +36,7 @@ $ cd /Build
 $ git clone --recursive https://github.com/s4isystems/Bob.git
 ```
 
-### Set the environment variable
+### Set the IBMIMAKE environment variable
 Bob looks for an environment variable named IBMIMAKE to tell it the location of its IBMiMake makefile, which resides in the Bob folder installed in the previous step.  When the IBM i prerequisites were installed, a `/QOpenSys/etc/profile` file was [created and populated](Installing-IBM-i-prerequisites#set-the-system-path).  Add the creation of the environment variable by copying the following into the `profile` file:
 
 ```shell
