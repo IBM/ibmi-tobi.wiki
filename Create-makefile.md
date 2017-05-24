@@ -10,6 +10,7 @@ This page documents how to create a _makefile_, which is a text file that tells 
     - [Header section](#header-section)
     - [Object List section](#object-list-section)
     - [Rules section](#rules-section)
+            - [Tip](#tip)
         - [A note about dependencies](#a-note-about-dependencies)
         - [Overriding compile settings](#overriding-compile-settings)
 - [Further reading](#further-reading)
@@ -111,6 +112,12 @@ Service program `JB200` contains one module, `JB200`, and uses binder language i
 Just to drive the point home, when source file `JB001A.LF` changes, the following objects will automatically be rebuilt with the next build: logical file `JB001A`, module `JB100`, and program `JB100`.
 
 In summary, for the rules section, simply specify each object, followed by its dependencies -- one object per line.
+
+##### Tip
+
+The Bob developers like to add a comment before each object rule that specifies the object name and intended compile command.  We find the syntax coloring helps the eye quickly locate object rules, and the compile command helps clarify what Make should do.  Example:
+
+![](images/makefile-sample-with-comments.png)
 
 #### A note about dependencies
 
