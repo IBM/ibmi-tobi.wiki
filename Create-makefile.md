@@ -2,7 +2,7 @@
 
 This page documents how to create a _makefile_, which is a text file that tells Bob and GNU Make how to build your code.
 
-<!-- TOC depthFrom:2 -->
+<!-- TOC depthFrom:2 depthTo:4 -->
 
 - [Overview](#overview)
 - [Makefile layout](#makefile-layout)
@@ -10,7 +10,6 @@ This page documents how to create a _makefile_, which is a text file that tells 
     - [Header section](#header-section)
     - [Object List section](#object-list-section)
     - [Rules section](#rules-section)
-            - [Tip](#tip)
         - [A note about dependencies](#a-note-about-dependencies)
         - [Overriding compile settings](#overriding-compile-settings)
 - [Further reading](#further-reading)
