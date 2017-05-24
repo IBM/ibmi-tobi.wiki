@@ -12,6 +12,7 @@ This page documents how to create a _makefile_, which is a text file that tells 
     - [Rules section](#rules-section)
         - [A note about dependencies](#a-note-about-dependencies)
         - [Overriding compile settings](#overriding-compile-settings)
+- [Further reading](#further-reading)
 
 <!-- /TOC -->
 
@@ -57,7 +58,7 @@ In this example, Make is told that five files should be built (two PFs and three
 
 ### Rules section
 
-The rules section specifies dependency information and custom compile settings.  This is where we tell Bob what source files and other objects are needed to build each object, as well as where we override default compile settings.
+The rules section specifies dependency information and custom compile settings.  This is where Bob is told what source files and other objects are needed to build each object, as well as where compile settings are overridden.
 
 To create a rule, first write the object name (with the IFS suffix), followed by a colon and a space.  Then write the name of the object's source file:
 
@@ -133,7 +134,7 @@ In short, dependencies that Bob can automatically glean will be specified by Bob
 
 The generic `IBMiMake` makefile establishes what are hopefully sensible defaults for compile settings.  All of your projects will reference the same `IBMiMake` file, so you can change its defaults to those shared among your projects (for example, TGTRLS is by default set to `V6R1M0`).
 
-Let's say you have an object that needs to be specially compiled at `V7R1M0`.  This would be done by use of [target-specific variables](https://www.gnu.org/software/make/manual/make.html#Target_002dspecific), which would be added as a separate line in the object's rule:
+Let's say you have an object that needs to be specially compiled at `V7R1M0`.  This directive is implemented by use of [target-specific variables](https://www.gnu.org/software/make/manual/make.html#Target_002dspecific), which is added as a separate line in the object's rule:
 
 ```make
 JB110.MODULE: private TGTRLS := V7R1M0
@@ -171,3 +172,6 @@ The current list of overrideable compile attributes is:
 * TGTRLS
 * VLDCKR
 
+## Further reading
+
+To learn more about makefile syntax, see the official [GNU Make documentation](https://www.gnu.org/software/make/manual/make.html).  Just remember that every object referenced in a Bob makefile must have an IFS file suffix (`.PGM`, `.FILE`, etc.) and be written in upper case.
