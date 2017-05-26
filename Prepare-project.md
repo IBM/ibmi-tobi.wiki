@@ -68,3 +68,6 @@ To show invisible files (like `.buildsettings`) in RDi projects, click the trian
 ![](images/eclipse-project-explorer-show-invisibles-1.png)
 
 ![](images/eclipse-project-explorer-show-invisibles-2.png)
+
+
+Your project is now set up in RDi and Bob.  If a makefile hasn't yet been created, you can [create](create-makefile) one now if you wish.
