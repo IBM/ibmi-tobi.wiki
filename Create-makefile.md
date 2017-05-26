@@ -26,7 +26,10 @@ Each of your projects will have its own makefile specific to that project's obje
 
 ## Makefile layout
 
-A Bob project makefile consists of three sections: a _header_ area that imports the generic `IBMiMake` makefile and defines some object type targets, an _object list_ area where you specify each object that should get built, and a _rules_ area that defines dependency information and custom compile settings for each object.
+A Bob project makefile consists of three sections:
+* A _header_ area that imports the generic `IBMiMake` makefile and defines some object type targets
+* An _object list_ area where you specify each object that should get built
+* A _rules_ area that defines dependency information and custom compile settings for each object
 
 ## Creating a makefile
 
@@ -40,7 +43,7 @@ The makefile's header section should not be altered.  It contains code that impo
 
 ### Object List section
 
-The object list section is where you list out each object Bob should build, grouped by object type and separated by spaces.  Object names are specified as they appear from the Integrated File System (IFS), so program names end in `.PGM`, files end in `.FILE`, etc.  All object names should be in upper case.  For ease of maintenance, it is recommended that the objects are listed alphabetically.  Here's an example of part of an object list section:
+The object list section is where you list out each object Bob should build, grouped by object type and separated by spaces.  Object names should be specified as they appear in the Integrated File System (IFS), so program names end in `.PGM`, files end in `.FILE`, etc.  All object names should be in upper case.  For ease of maintenance, it is recommended that the objects are listed alphabetically.  Here's an example of part of an object list section:
 
 ```make
 PFs: JB001.FILE JB010.FILE
@@ -110,11 +113,11 @@ Service program `JB200` contains one module, `JB200`, and uses binder language i
 
 Just to drive the point home, when source file `JB001A.LF` changes, the following objects will automatically be rebuilt with the next build: logical file `JB001A`, module `JB100`, and program `JB100`.
 
-In summary, for the rules section, simply specify each object, followed by its dependencies -- one object per line.
+In summary, for the rules section, simply specify each object, followed by its source file (source-based objects) or primary object (non source-based objects),followed by any remaining dependencies.
 
 :zap: **Tip**
 
-The Bob developers like to add a comment before each object rule that specifies the object name and intended compile command.  We find the syntax coloring helps the eye quickly locate object rules, and the compile command helps clarify what Make should do.  Example:
+The Bob developers like to add a comment before each object rule that specifies the object name and intended compile command.  We find the syntax coloring helps the eye quickly locate object rules, and the compile command helps clarify what Make should do.  Makefile comments begin with a `#`.  Example:
 
 ![](images/makefile-sample-with-comments.png)
 
@@ -132,7 +135,7 @@ Currently, Bob detects these types of dependencies automatically:
 |                 | D-spec externally-described files |
 | ILE C, SQLC     | `#include` files |
 
-Detection for more types of source code are being continually added.  Currently on the roadmap are detections for physical files (REF, REFFLD), logical files (PFILE and JFILE), display files (REF, REFFLD, and MSGCON), and printer files (REF, MSGCON).
+Detection for more types of source code is being continually added.  Currently on the roadmap are detections for free-format RPG, physical file DDS (REF, REFFLD), logical file DDS (PFILE and JFILE), display file DDS (REF, REFFLD, and MSGCON), and printer file DDS (REF, MSGCON).
 
 In short, dependencies that Bob can automatically glean will be specified by Bob in the `.deps` directory.  All other dependencies should be listed by you in the project makefile.
 
@@ -140,7 +143,7 @@ In short, dependencies that Bob can automatically glean will be specified by Bob
 
 The generic `IBMiMake` makefile establishes what are hopefully sensible defaults for compile settings.  All of your projects will reference the same `IBMiMake` file, so you can change its defaults to those shared among your projects (for example, TGTRLS is by default set to `V6R1M0`).
 
-Let's say you have an object that needs to be specially compiled at `V7R1M0`.  This directive is implemented by use of [target-specific variables](https://www.gnu.org/software/make/manual/make.html#Target_002dspecific), which is added as a separate line in the object's rule:
+On the other hand, let's say you have an object that needs to be specially compiled at `V7R1M0`.  This directive is implemented by use of [target-specific variables](https://www.gnu.org/software/make/manual/make.html#Target_002dspecific), which is added as a separate line in the object's rule:
 
 ```make
 JB110.MODULE: private TGTRLS := V7R1M0
