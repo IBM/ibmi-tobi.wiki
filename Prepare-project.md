@@ -17,18 +17,18 @@ When using RDi and Bob to edit and build your code, your code is brought into RD
 
 ## Get source code onto your PC
 
-If this is a new project with no source code yet, simply create a directory to hold the future source files.
+* If this is a new project with no source code yet, simply create a directory to hold the future source files.
 
-If your source code already exists on the IBM i in source physical file members, they need to be [converted](convert-source-code) into ASCII text files and brought to a directory on your PC.
+* If your source code already exists on the IBM i in source physical file members, they need to be [converted](convert-source-code) into ASCII text files and brought to a directory on your PC.
 
-If your project exists in a Git repository and you want to work on it for the first time, clone the repository to a directory on your PC, either by using a graphical Git client or by command line.  As an example, let's clone the Better Object Builder repository into a source code folder via command line.
+* If your project exists in a Git repository and you want to work on it for the first time, clone the repository to a directory on your PC, either by using a graphical Git client or by command line.  As an example, let's clone the Better Object Builder repository into a source code folder via command line.
 
-```shell
-$ cd Source
-$ git clone https://github.com/s4isystems/Bob.git
-```
-
-The Bob project contains a sample project in a subdirectory named `sample-project`.  For demonstration purposes, let's use that for our project.
+    ```shell
+    $ cd Source
+    $ git clone https://github.com/s4isystems/Bob.git
+    ```
+    
+    The Bob project contains a sample project in a subdirectory named `sample-project`.  For demonstration purposes, let's use that for our project.
 
 ## Define an RDi project
 
