@@ -17,6 +17,8 @@ Here's what makes Bob different.
 * **Ease of use.**  Invoking a build of an entire codebase is done with just a single command.  Or, if the [Rational Developer for i](http://www-03.ibm.com/software/products/en/dev-ibm-i) integration pieces are installed, a single button click.
 
 ## Getting started
+
+* Learn Bob's [main features](Features)
 * Philosophy and technical [overview](Overview)
 * Read about the [suggested software development workflows](Workflow)
 * How to [install Bob](Installing-Bob)
