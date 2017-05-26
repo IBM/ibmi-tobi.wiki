@@ -44,7 +44,7 @@ The `-f` option tells Make the location of the makefile it should use to perform
 
 When this command is run over the included sample project, the following output is produced:
 
-```shell
+```
 $ make all OBJPATH:=/QSYS.LIB/BOBTEST.LIB -f '/Build/Bobtest/Jeff/Makefile'
 Using IBMiMake file: /Build/Bob/IBMiMake
 IBMiMake log directory: /Build/Bobtest/Jeff/Logs/2017-05-25_14.26.39-Thu
