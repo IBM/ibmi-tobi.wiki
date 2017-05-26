@@ -5,23 +5,23 @@ This page describes the steps you take to get source code onto your PC, define i
 <!-- TOC depthFrom:2 -->
 
 - [Overview](#overview)
-- [Get source code onto your PC](#get-source-code-onto-your-pc)
-- [Define an RDi project](#define-an-rdi-project)
-- [Create and configure project build settings](#create-and-configure-project-build-settings)
+- [Step 1: Get source code onto your PC](#step-1-get-source-code-onto-your-pc)
+- [Step 2: Define an RDi project](#step-2-define-an-rdi-project)
+- [Step 3: Create and configure project build settings](#step-3-create-and-configure-project-build-settings)
 
 <!-- /TOC -->
 
 ## Overview
 
-When using RDi and Bob to edit and build your code, your code is brought into RDi as a _project_.  A project is basically a directory of source files, plus some RDi and Bob metadata.  Before Bob can build your project, it needs to be told where the project's source code should be pushed to on the IBM i, and what library should receive the compiled objects.
+When using RDi and Bob to edit and build your code, your code is brought into RDi as a _project_.  A project is basically a directory of source files, plus some RDi and Bob metadata.  Before Bob can build your project, it needs to be told where the project's source code should be pushed to on the IBM i and what library should receive the compiled objects.
 
-## Get source code onto your PC
+## Step 1: Get source code onto your PC
 
 * If this is a new project with no source code yet, simply create a directory to hold the future source files.
 
 * If your source code already exists on the IBM i in source physical file members, they need to be [converted](convert-source-code) into ASCII text files and brought to a directory on your PC.
 
-* If your project exists in a Git repository and you want to work on it for the first time, clone the repository to a directory on your PC, either by using a graphical Git client or by command line.  As an example, let's clone the Better Object Builder repository into a source code folder via command line.
+* If your project already exists in a Git repository and you want to work on it for the first time, clone the repository to a directory on your PC, either by using a graphical Git client or by command line.  As an example, let's clone the Better Object Builder repository via command line.
 
     ```shell
     $ cd Source
@@ -30,7 +30,7 @@ When using RDi and Bob to edit and build your code, your code is brought into RD
     
     The Bob project contains a sample project in a subdirectory named `sample-project`.  For demonstration purposes, let's use that for our project.
 
-## Define an RDi project
+## Step 2: Define an RDi project
 
 Now that you have a directory of source code on your PC, add it to RDi as a project.
 
@@ -50,7 +50,7 @@ Now that you have a directory of source code on your PC, add it to RDi as a proj
 
     ![](images/eclipse-project-explorer-2.png)
 
-## Create and configure project build settings
+## Step 3: Create and configure project build settings
 
 Once a project has been defined to RDi, a [build settings file](Build-settings-file) is created to specify values specific to the project.  The values set in the build settings file are used by the client tools, and are how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project contains its own build settings file.
 
