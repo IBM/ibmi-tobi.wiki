@@ -32,4 +32,4 @@ Here's what makes Bob different.
 
 ## About the project
 * [History](History)
-* Contributing
+* [Contributing](https://github.com/s4isystems/Bob/blob/master/CONTRIBUTING.md)
