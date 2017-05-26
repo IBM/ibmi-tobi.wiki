@@ -1,6 +1,6 @@
 # Convert source code for use with Better Object Builder
 
-Bob expects source code to reside on a PC/Mac as standard text files.  This enables it to be version controlled with Git and edited with standard PC code editors.
+Bob expects source code to reside on a PC/Mac as standard text files.  This enables it to be version controlled with Git and edited with standard PC code editors.  If your source code currently resides on an IBM i in source physical files, use the following information to get your code ready for use with Bob.
 
 Copy your code to a directory on your computer in whatever fashion you'd like, as long as the code:
 
