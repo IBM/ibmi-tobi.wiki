@@ -115,11 +115,15 @@ Just to drive the point home, when source file `JB001A.LF` changes, the followin
 
 In summary, for the rules section, simply specify each object, followed by its source file (source-based objects) or primary object (non source-based objects),followed by any remaining dependencies.
 
+---
+
 :zap: **Tip**
 
 The Bob developers like to add a comment before each object rule that specifies the object name and intended compile command.  We find the syntax coloring helps the eye quickly locate object rules, and the compile command helps clarify what Make should do.  Makefile comments begin with a `#`.  Example:
 
 ![](images/makefile-sample-with-comments.png)
+
+---
 
 #### A note about dependencies
 
