@@ -21,7 +21,7 @@ When using RDi and Bob to edit and build your code, your code is brought into RD
 
 * If your source code already exists on the IBM i in source physical file members, they need to be [converted](convert-source-code) into ASCII text files and brought to a directory on your PC.
 
-* If your project already exists in a Git repository and you want to work on it for the first time, clone the repository to a directory on your PC, either by using a graphical Git client or by command line.  As an example, let's clone the Better Object Builder repository via command line.
+* If a project already exists in a Git repository and you want to work on it for the first time, clone the repository to a directory on your PC, either by using a graphical Git client or by command line.  As an example, let's clone the Better Object Builder repository via command line.
 
     ```shell
     $ cd Source
@@ -61,7 +61,7 @@ If at any time these settings need to change, simply choose `Run → External To
 
 :zap: **Tip**
 
-To show invisible files (like `.buildsettings`) in RDi projects, click the triangle button in the Project Explorer toolbar, then select `Customize View...`.  On the subsequent window, uncheck the `.* resources` item.
+To show invisible items (like the `.deps` directory) in RDi projects, click the triangle button in the Project Explorer toolbar, then select `Customize View...`.  On the subsequent window, uncheck the `.* resources` item.
 
 ![](images/eclipse-project-explorer-show-invisibles-1.png)
 
