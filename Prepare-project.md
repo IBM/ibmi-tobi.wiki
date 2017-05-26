@@ -61,6 +61,8 @@ Change the default values to fit your environment.  If you're using Windows, all
 
 If at any time these settings need to change, simply choose `Run → External Tools → Edit build settings` again, change the values, and save the file.
 
+---
+
 :zap: **Tip**
 
 To show invisible files (like `.buildsettings`) in RDi projects, click the triangle button in the Project Explorer toolbar, then select `Customize View...`.  On the subsequent window, uncheck the `.* resources` item.
@@ -69,5 +71,6 @@ To show invisible files (like `.buildsettings`) in RDi projects, click the trian
 
 ![](images/eclipse-project-explorer-show-invisibles-2.png)
 
+----
 
 Your project is now set up in RDi and Bob.  If a makefile hasn't yet been created, you can [create](create-makefile) one now if you wish.
