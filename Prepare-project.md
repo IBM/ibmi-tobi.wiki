@@ -1,6 +1,6 @@
 # Preparing and updating a project for use
 
-This page describes the steps you take to get source code onto your PC, define it to RDi as a project, and configure Bob build settings.
+This page describes the steps you take to get source code onto your PC, define it to RDi as a project, and configure Bob build settings.  It only applies if Bob is being used with RDi.
 
 <!-- TOC depthFrom:2 -->
 
