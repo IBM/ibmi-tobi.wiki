@@ -33,13 +33,16 @@ make all OBJPATH:=/QSYS.LIB/BUILDLIB.LIB -f '/Build/project1/Jeff/Makefile'
 
 Let's deconstruct that command.
 
-`make all`  
+`make all`
+
 Invoke the `make` command and tell it to build the entire project, by using a build goal of `all`.
 
-`OBJPATH:=/QSYS.LIB/BUILDLIB.LIB`  
+`OBJPATH:=/QSYS.LIB/BUILDLIB.LIB`
+
 Set the path of the target build library to variable `OBJPATH`, and pass that into Make.  This is where objects will be built.
 
-`-f '/Build/project1/Jeff/Makefile'`  
+`-f '/Build/project1/Jeff/Makefile'`
+
 The `-f` option tells Make the location of the makefile it should use to perform the build.  The Bob build system expects the makefile to be located in a project directory, alongside the source code.  The path is enclosed in single quotation marks in the event it contains special characters or spaces.
 
 When this command is run over the included sample project, all objects are created and the following output is produced:
