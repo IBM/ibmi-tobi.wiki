@@ -35,7 +35,7 @@ When using RDi and Bob to edit and build your code, your code is brought into RD
 Now that you have a directory of source code on your PC, add it to RDi as a project.
 
 1. In RDi, select the Project Explorer view.  
-    [![](images/eclipse-project-explorer.png)](images/eclipse-project-explorer.png)
+    ![](images/eclipse-project-explorer.png)
 
 1. Select `File` -> `New` -> `Project...`, choose type `General` -> `Project`, and click `Next`.  
     ![](images/eclipse-new-project-1.png)
