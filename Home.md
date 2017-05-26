@@ -18,7 +18,7 @@ Here's what makes Bob different.
 
 ## Getting started
 
-* Learn Bob's [main features](Features)
+* See Bob's [main features](Features)
 * Philosophy and technical [overview](Overview)
 * Read about the [suggested software development workflows](Workflow)
 * How to [install Bob](Installing-Bob)

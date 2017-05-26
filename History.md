@@ -4,4 +4,4 @@ Bob's creators originally employed a classic IBM i development model.  At some p
 
 Different third-party change management products were evaluated, but many had a steep price and seemed to require more change management red tape than was preferred.  It was felt that using something like Jira or Trac for issue management, Git for source control, and Bob + Make for builds would give the desired simplicity while staying powerful and flexible.
 
-We at S4i Systems are firm believers in both open source and giving back to the community, so we are pleased to release Better Object Builder as an open source project.  We welcome your feedback and contributions, and can be reached at <Bob@s4isystems.com>.
+We at S4i Systems are firm believers in both open source and giving back to the community, and are pleased to release Better Object Builder as an open source project.  We welcome your feedback and contributions, and can be reached at `Bob -at- s4isystems -dot- com`.
