@@ -7,6 +7,7 @@ This page describes the steps you take to get source code onto your PC, define i
 - [Overview](#overview)
 - [Get source code onto your PC](#get-source-code-onto-your-pc)
 - [Define an RDi project](#define-an-rdi-project)
+- [Create and configure project build settings](#create-and-configure-project-build-settings)
 
 <!-- /TOC -->
 
@@ -40,3 +41,30 @@ Now that you have a directory of source code on your PC, add it to RDi as a proj
 1. Select `File` -> `New` -> `Project...`, choose type `General` -> `Project`, and click `Next`.
 
     ![](images/eclipse-new-project-1.png)
+
+1. Enter a name for your project and set the location to that of your new source code directory.  You will likely need to uncheck the "Use default location" checkbox.  Click `Finish`.
+
+    ![](images/eclipse-new-project-2.png)
+
+1. Expanding your new project in the Project Explorer view reveals the source files.
+
+    ![](images/eclipse-project-explorer-2.png)
+
+## Create and configure project build settings
+
+Once a project has been defined to RDi, a [build settings file](Build-settings-file) is created to specify values specific to the project.  The values set in the build settings file are used by the client tools, and are how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project contains its own build settings file.
+
+Create the build settings file by selecting the project in RDi's Project Explorer view and choosing `Run` → `External Tools` → `Edit build settings`.  If no `.buildsettings` file exists in the project directory, one will be created and populated with some default values, and the file will open in a text editor:  
+![](images/nano-edit-build-settings-mac.png)
+
+Change the default values to fit your environment.  If you're using Windows, all paths should be from the context of the Bash shell.  For example, if using Cygwin then the path to your develop directory might be `/cygdrive/c/Users/username/Develop` instead of `C:\Users\username\Develop`.  When all values have been set, exit and save by typing `control-x`, `y`, `Enter`.
+
+If at any time these settings need to change, simply choose `Run → External Tools → Edit build settings` again, change the values, and save the file.
+
+:zap: **Tip**
+
+To show invisible files (like `.buildsettings`) in RDi projects, click the triangle button in the Project Explorer toolbar, then select `Customize View...`.  On the subsequent window, uncheck the `.* resources` item.
+
+![](images/eclipse-project-explorer-show-invisibles-1.png)
+
+![](images/eclipse-project-explorer-show-invisibles-2.png)

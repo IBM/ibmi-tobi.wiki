@@ -8,7 +8,6 @@ This page documents how to configure RDi to work with Bob.  When configured, an 
 - [Install Bob client scripts](#install-bob-client-scripts)
 - [Import the external tools definitions into RDi](#import-the-external-tools-definitions-into-rdi)
 - [Define external tools variables](#define-external-tools-variables)
-- [Create and configure project build settings](#create-and-configure-project-build-settings)
 - [Define, on the i, IBMiMake's location](#define-on-the-i-ibmimakes-location)
 - [Align your PC's clock with the IBM i's clock](#align-your-pcs-clock-with-the-ibm-is-clock)
 
@@ -99,16 +98,6 @@ When everything has been entered, it should look similar to this:
 ![](images/eclipse-external-tools-variables-3.png)
 
 Now exit out of the various External Tools windows, but make sure to exit the `Select Variable` window by clicking **`Cancel`**, or else it will insert an unwanted variable into the external tool definition.
-
-## Create and configure project build settings
-Once a project has been defined to RDi, a [build settings file](Build-settings-file) should be created to specify values specific to the project.  The values set in the build settings file will be used by the client tools, and is how the tools know, for example, what directory on the i will contain a copy of the source code when compiling.  Every project will contain its own build settings file.
-
-Create the build settings file by selecting the project in RDi's Project Explorer view and choosing `Run → External Tools → Edit build settings`.  If no `.buildsettings` file exists in the project directory, one will be created and populated with some default values, and the file will open in a text editor:  
-![](images/nano-edit-build-settings.png)
-
-Change the default values to fit your environment.  If you're using Windows, all paths should be from the context of the Bash shell.  For example, if using Cygwin then the path to your develop directory might be `/cygdrive/c/Users/username/Develop` instead of `C:\Users\username\Develop`.  When all values have been set, exit and save by typing control-x, 'y', Enter.
-
-If at any time these settings need to change, simply choose `Run → External Tools → Edit build settings` again, change the values, and save the file.
 
 ## Define, on the i, IBMiMake's location
 When installing Bob on the IBM i, the `IBMIMAKE` environment variable was set in one of the [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) files that are loaded when a shell starts up.  The exact profile file used depends on the shell used by that particular system.  As long as the environment variable is defined before a build starts, command line builds will work, but the client scripts expect it in – and in fact `source` it from – `/QOpenSys/etc/profile`.  Therefore, if `IBMIMAKE` is set in a different profile file because your shell doesn't load `/QOpenSys/etc/profile`, it will also need to be set in `/QOpenSys/etc/profile`, along with the other statements that were added to the other profile file:
