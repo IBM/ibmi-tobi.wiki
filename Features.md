@@ -22,7 +22,7 @@ Obviously, we think Bob is pretty great.  But, in fairness, there are some chall
 * PASE -- Since Git (if installed on the IBM i) and Make run in PASE, some familiarity with a Unix-like shell is helpful.  It may be a little outside your comfort zone, but it is a tremendous skill to have.  We have performed search-and-replace instructions on thousands of source files using Sed and regular expressions in mere seconds, and used Grep to discover every source file using a specific physical file almost instantly.
 * At its current stage in development, changes to service programs result in rebuilds of everything using them.  This is to avoid signature violations.  This will be addressed in a future version of Bob.
 
-These IBM i object types are currently supported:
+## Supported object types
 
 | Object Type | Object Attribute |
 |:------------|:-----------------|
