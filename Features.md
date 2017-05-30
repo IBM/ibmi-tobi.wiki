@@ -28,12 +28,12 @@ These IBM i object types are currently supported.
 
 | Object Type | Object Attribute |
 |:------------|:-----------------|
-| *CMD        | |
+| *CMD        | - |
 | *FILE       | DSPF, LF, PF, PRTF |
-| *MENU       | |
+| *MENU       | UIM |
 | *MODULE     | C, CLLE, RPGLE, SQLC, SQLRPGLE |
-| *PGM        | |
-| *PNLGRP     | |
-| *QMQRY      | |
+| *PGM        | - |
+| *PNLGRP     | - |
+| *QMQRY      | - |
 | *SRVPGM     | - |
-| *WSCST      | |
+| *WSCST      | - |
