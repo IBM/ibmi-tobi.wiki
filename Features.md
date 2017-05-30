@@ -21,3 +21,17 @@ Obviously, we think Bob is pretty great.  But, in fairness, there are some chall
 * Installation -- Installing the IBM i prerequisites currently consists of many manual steps.  IBM is working on reducing this, so installation will be easier in the near future.
 * PASE -- Since Git (if installed on the IBM i) and Make run in PASE, some familiarity with a Unix-like shell is helpful.  It may be a little outside your comfort zone, but it is a tremendous skill to have.  We have performed search-and-replace instructions on thousands of source files using Sed and regular expressions in mere seconds, and used Grep to discover every source file using a specific physical file almost instantly.
 * At its current stage in development, changes to service programs result in rebuilds of everything using them.  This is to avoid signature violations.  This will be addressed in a future version of Bob.
+
+These IBM i object types are currently supported:
+
+| Object Type | Object Attribute |
+|:------------|:-----------------|
+| *CMD        | |
+| *FILE       | DSPF, LF, PF, PRTF |
+| *MENU       | |
+| *MODULE     | C, CLLE, RPGLE, SQLC, SQLRPGLE |
+| *PGM        | |
+| *PNLGRP     | |
+| *QMQRY      | |
+| *SRVPGM     | - |
+| *WSCST      | |
