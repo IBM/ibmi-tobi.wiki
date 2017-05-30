@@ -24,6 +24,8 @@ Obviously, we think Bob is pretty great.  But, in fairness, there are some chall
 
 ## Supported object types
 
+These IBM i object types are currently supported.
+
 | Object Type | Object Attribute |
 |:------------|:-----------------|
 | *CMD        | |
