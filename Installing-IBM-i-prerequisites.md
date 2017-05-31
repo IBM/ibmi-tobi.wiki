@@ -34,7 +34,7 @@ After installing, start the server:
 ```
 
 ## Install GNU tools
-Sed, Gawk, Make, and Grep are required.  As of this writing, the standard IBM versions of these tools lack features, so the GNU versions that we want can be installed via a script on the [YIPS site](http://yips.idevcloud.com/wiki/index.php/PASE/OpenSourceBinaries#perzl).
+Sed, Gawk, Make, and Grep are required.  As of this writing, the standard IBM versions of these tools lack features, so the GNU versions that Bob uses can be installed via a script on the [YIPS site](http://yips.idevcloud.com/wiki/index.php/PASE/OpenSourceBinaries#perzl).
 
 Go to the YIPS site, download the `download-2.0.tar.zip` file, and follow the instructions to unzip it, copy the .tar file to the IBM i, expand the tar archive, and install the list of packages.  The instructions on that site are a little vague, but there are two updated files (`setup2.sh` and `wwwperzl.sh`) outside of the .tar.zip file that should be copied into the `/QOpenSys/download` directory before running the installer.
 

@@ -38,7 +38,7 @@ _[What is Git](https://www.atlassian.com/git/tutorials/what-is-git)_ is an easil
 ## Modern source control with IBM i code
 To manage IBM i source code with Git, code needs to be taken out of source physical files and turned into standard text files, so that it becomes no different than source files from any other platform.  This unlocks a huge treasure trove of available PC/Linux tools, like code editors, source compare and merge tools, code review tools, etc.
 
-Code could be located in the IFS and edited with an IDE like RDi, but it is faster and more advantageous for developers to keep a local code repository on their PCs, edit the code locally (in RDi or equivalent), and push their changes to the i to be built.  Changes are also pushed to a centralized repository so that they are merged with changes from other developers.
+Code _could_ be located in the IFS and edited with an IDE like RDi, but it is faster and more advantageous for developers to keep a local code repository on their PCs, edit the code locally (in RDi or equivalent), and push their changes to the i to be built.  Changes are also pushed to a centralized repository so that they are merged with changes from other developers.
 
 ## Building with Make
 _Make_ is a popular build tool that builds objects from source code.  Key to the process is a _Makefile_, which is simply a text file that lists out how each item is built.  Make understands object dependencies, so if, for example, two programs use the same module, then Make will recompile the module and rebuild the two programs when the module's source code changes.
