@@ -8,6 +8,7 @@ This page documents how to configure RDi to work with Bob.  When configured, an 
 - [Install Bob client scripts](#install-bob-client-scripts)
 - [Import the external tools definitions into RDi](#import-the-external-tools-definitions-into-rdi)
 - [Define external tools variables](#define-external-tools-variables)
+- [Map RDi file and parser associations](#map-rdi-file-and-parser-associations)
 - [Define, on the i, IBMiMake's location](#define-on-the-i-ibmimakes-location)
 - [Align your PC's clock with the IBM i's clock](#align-your-pcs-clock-with-the-ibm-is-clock)
 
@@ -98,6 +99,27 @@ When everything has been entered, it should look similar to this:
 ![](images/eclipse-external-tools-variables-3.png)
 
 Now exit out of the various External Tools windows, but make sure to exit the `Select Variable` window by clicking **`Cancel`**, or else it will insert an unwanted variable into the external tool definition.
+
+## Map RDi file and parser associations
+
+For Make to work properly, source and object files need to have different filenames.  Most IBM i source member types do differ from their compiled object types in name, but for those that don't, Bob differentiates source from object by expecting the filename to end in `SRC`: `.CMDSRC`, `.MENUSRC`, and `.PNLGRPSRC`.  These file suffixes should be defined to RDi so that these file types open in the correct editor with proper syntax coloring.
+
+1. In RDi Preferences, navigate to `LPEX Editor` -> `Parsers` -> `Parser Associations`, then select the `CMD` document type:  
+   ![](images/eclipse-parser-1.png)
+
+1. Add a new definition by changing the `Document type` from `CMD` to `CMDSRC`, then clicking `Set`:  
+   ![](images/eclipse-parser-2.png)
+
+1. Do the same for the lower case version:  
+   ![](images/eclipse-parser-3.png)
+
+1. Repeat the previous three steps for `PNLGRPSRC` and `MENUSRC` (Set `MENUSRC` to use document parser `uim`).
+
+1. Next, navigate to `General` -> `Editors` -> `File Associations`, then select the `*.cmd` file type.
+1. Add a definition for `*.cmdsrc` that is the same as the existing one for `*.cmd`, by clicking the top `Add...` button, entering a file type of `*.cmdsrc`, then clicking the bottom `Add...` button and selecting the same editors that `*.cmd` has:  
+   ![](images/eclipse-file-associations-1.png)
+
+1. Repeat the previous step for `*.menusrc` and `*.pnlgrpsrc`.
 
 ## Define, on the i, IBMiMake's location
 When installing Bob on the IBM i, the `IBMIMAKE` environment variable was set in one of the [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) files that are loaded when a shell starts up.  The exact profile file used depends on the shell used by that particular system.  As long as the environment variable is defined before a build starts, command line builds will work, but the client scripts expect it in – and in fact `source` it from – `/QOpenSys/etc/profile`.  Therefore, if `IBMIMAKE` is set in a different profile file because your shell doesn't load `/QOpenSys/etc/profile`, it will also need to be set in `/QOpenSys/etc/profile`, along with the other statements that were added to the other profile file:
