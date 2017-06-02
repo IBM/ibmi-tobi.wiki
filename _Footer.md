@@ -1,1 +1,1 @@
-Copyright 2017 S4i Systems, Inc., and licensed under the Apache license, Version 2.0; you may not use this product except in compliance with this license.
+Copyright 2017 S4i Systems, Inc., and licensed under the [Apache license](http://www.apache.org/licenses/LICENSE-2.0.txt), Version 2.0; you may not use this product except in compliance with this license.
