@@ -5,6 +5,7 @@ Some software needs to be installed on the IBM i before Bob can be used to compi
 - [Install PASE](#install-pase)
 - [Install IBM i Open Source Technologies](#install-ibm-i-open-source-technologies)
 - [Install the OpenSSH daemon](#install-the-openssh-daemon)
+    - [Make Bash the default shell](#make-bash-the-default-shell)
 - [Install GNU tools](#install-gnu-tools)
 - [Set the system path](#set-the-system-path)
 
@@ -20,6 +21,8 @@ IBM provides a licensed product and PTFs that install ported versions of some to
 
 IBM provides [information and installation instructions](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/IBM%20i%20Technology%20Updates/page/Open%20Source%20Technologies) for installing 5733-OPS.  It is simplest to follow IBM's recommendation and install all options, even if you don't plan to use everything, but at the very least install options 6 and 7.
 
+When installing the 5733-OPS PTFs, also install PTF [SI64092](http://www-01.ibm.com/support/docview.wss?uid=nas3SI64092), which applies a pertinent fix to the Bash shell.
+
 ## Install the OpenSSH daemon
 OpenSSH is an open source implementation of the SSH protocol, and is used by Bob to provide a secure connection between PC and IBM i so that source files can be transferred and remote commands issued.  From the [OpenSSH website](https://www.openssh.com):
 
@@ -30,6 +33,24 @@ It is very secure and is included in virtually every Linux distribution worldwid
 After installing, start the server:
 
 ```
+===> STRTCPSVR SERVER(*SSHD)
+```
+
+### Make Bash the default shell
+
+SSH's default shell on the IBM i is the Bourne shell.  We recommend changing this to the Bash shell, because Bash is more user friendly and feature rich.  Add these lines to the `sshd_config` file:
+
+```shell
+# ibm pase for IBM i shell
+ibmpaseforishell /QOpenSys/QIBM/ProdData/OPS/tools/bin/bash
+```
+
+The location of `sshd_config` varies by OS version.  On V7R2 and higher it is in directory `/QOpenSys/QIBM/UserData/SC1/OpenSSH/etc`.  See [this IBM document](http://www-01.ibm.com/support/docview.wss?uid=nas8N1011555) for details.
+
+The SSH server must be restarted for changes to take effect:
+
+```
+===> ENDTCPSVR SERVER(*SSHD)
 ===> STRTCPSVR SERVER(*SSHD)
 ```
 
@@ -63,13 +84,13 @@ Perform the above steps to install Gawk, Grep, Sed, and Make.
 _Note:_ IBM has accepted our request to provide native ports of these tools, so this installation step will soon become much easier.  For the time being, however, the Perzl packages are the best way to get GNU tools working on the i.
 
 ## Set the system path
-The GNU tools have now been installed into a directory in the IFS, so that directory needs to be added to the shell's path so that the tools can be found.  The method to do this varies depending on the shell in use (IBM i offers Bourne, Korn, and Bash shells).  One option is to set the path in `/QOpenSys/etc/profile`, which gets loaded for all users by the default Korn shell and the Bash shell:
+The IBM open source and GNU tools have now been installed into directories in the IFS, so those directories need to be added to the shell's path so that the tools can be found.  The method to do this varies depending on the shell in use (IBM i offers Bourne, Korn, and Bash shells).  Following are instructions to set the path in `/QOpenSys/etc/profile`, which gets loaded for all users by the Korn and Bash shells.  Adjust as necessary to work with your default shell.
 
 1. First, create the `profile` file with the appropriate CCSID, if it doesn't exist:
     ```
     ===> qsh cmd('touch -C 819 /QOpenSys/etc/profile')
     ```
-2. Copy the following into `/QOpenSys/etc/profile`:
+2. Copy the following into `/QOpenSys/etc/profile` (using Unix EOL linefeeds, not Windows' CRLF):
     ```shell
     # Stop PASE core dumps
     export PASE_SYSCALL_NOSIGILL=ALL:quotactl=EPERM:audit=0
