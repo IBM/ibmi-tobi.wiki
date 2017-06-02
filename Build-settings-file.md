@@ -45,7 +45,7 @@ user=JBERMAN
 The location of the project's source code on your PC.  Put another way, the location of the RDi project directory.  The path must end with a slash.
 
 **Special note for Windows:**  
-Because the client tools are Bash scripts, this path needs to be from a Bash point of view.  If using Cygwin, this means specifying the path to get to your source code from inside the Cygwin "container", meaning the path will likely start with `/cygdrive/c/`, which is how Cygwin references the `C:` drive.  As an example, `/cygdrive/c/Users/jberman/Documents` is the Cygwin equivalent to Windows' `C:\Users\jberman\Documents`.  Note that \*nix paths use forward slashes.
+Because the client tools are Bash scripts, this path needs to be from a Bash point of view.  If using Cygwin, this means specifying the path to get to your source code from inside the Cygwin "container", meaning the path will likely start with `/cygdrive/c/`, which is how Cygwin references the `C:` drive.  As an example, `/cygdrive/c/Users/jberman/Documents` is the Cygwin equivalent to Windows' `C:\Users\jberman\Documents`.  Note that Bash paths use forward slashes.
 
 _Windows example:_
 

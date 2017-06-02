@@ -29,7 +29,7 @@ Following is a high-level description of each user-callable script that exists i
 ### Edit build settings.sh
 When called, this script opens the project's [`.buildsettings` file](Build-settings-file) in the `nano` text editor so client tools settings can be configured.  The individual settings are actually shell variables, so they are in the format `setting="some value"`.
 
-Nano is a popular \*nix command-line editor.  Use the arrow keys (not the mouse) to move the cursor.  Type control-x, then Enter to save your changes.
+Nano is a popular Unix command-line editor.  Use the arrow keys (not the mouse) to move the cursor.  Type control-x, then Enter to save your changes.
 
 #### Using in RDi
 1. From the Project Explorer view, select the project name.
