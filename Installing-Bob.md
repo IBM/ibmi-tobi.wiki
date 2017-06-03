@@ -94,3 +94,31 @@ Now that everything is installed and configured, let's build the included sample
    ***
    ***           * * * * *   B u i l d   S u c c e s s f u l !   * * * * *
    ```
+
+   ```
+   ===> DSPLIB BOBTEST
+   
+                                   Display Library
+
+    Library  . . . . . . :   BOBTEST         Number of objects  . :   6
+    Type . . . . . . . . :   PROD            Library ASP number . :   1
+    Create authority . . :   *SYSVAL         Library ASP device . :   *SYSBAS
+                                            Library ASP group  . :   *SYSBAS
+    
+    Type options, press Enter.
+    5=Display full attributes   8=Display service attributes
+   
+    Opt  Object      Type      Attribute               Size  Text                 
+        TEST010     *PGM      RPGLE                 126976                       
+        TEST010     *MODULE   RPGLE                 106496                       
+        EVFEVENT    *FILE     PF                     77824                       
+        TEST01      *FILE     PF                     61440                       
+        TEST01A     *FILE     LF                     61440                       
+        BOBTEST     *CMD                              8192                       
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                            Bottom
+    F3=Exit   F12=Cancel   F17=Top   F18=Bottom                                   
+   ```
