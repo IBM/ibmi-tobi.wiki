@@ -1,11 +1,14 @@
 Some software needs to be installed on the IBM i before Bob can be used to compile software.
 
+_Note: Some of these steps are currently somewhat intricate.  We expect installation will become easier with time -- in part due to improvements IBM is making in installing PASE programs, and also because some of these steps can be automated._
+
 <!-- TOC -->
 
 - [Install PASE](#install-pase)
 - [Install IBM i Open Source Technologies](#install-ibm-i-open-source-technologies)
 - [Install the OpenSSH daemon](#install-the-openssh-daemon)
     - [Make Bash the default shell](#make-bash-the-default-shell)
+    - [Work around Git certificate verification](#work-around-git-certificate-verification)
 - [Install GNU tools](#install-gnu-tools)
 - [Set the system path](#set-the-system-path)
 
@@ -17,7 +20,7 @@ The build system uses Unix and GNU tools which run inside of PASE, so PASE must 
 https://www.ibm.com/support/knowledgecenter/ssw_ibm_i_72/rzalf/rzalfinstall.htm
 
 ## Install IBM i Open Source Technologies
-IBM provides a licensed product and PTFs that install ported versions of some tools used by Bob, such as Bash, rsync, and (optionally) curl.  It's a little confusing, but in general the 5733-OPS licensed product is installed first to install product placeholders, and then 5733-OPS PTFs are applied to install the actual content.
+IBM provides a licensed product and PTFs that install ported versions of some tools used by Bob, such as Bash, rsync, and (optionally) curl.  The installation process is a little confusing, but in general the 5733-OPS licensed product is installed first to install product placeholders, and then 5733-OPS PTFs are applied to install the actual content.
 
 IBM provides [information and installation instructions](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/IBM%20i%20Technology%20Updates/page/Open%20Source%20Technologies) for installing 5733-OPS.  It is simplest to follow IBM's recommendation and install all options, even if you don't plan to use everything, but at the very least install options 6 and 7.
 
@@ -38,7 +41,7 @@ After installing, start the server:
 
 ### Make Bash the default shell
 
-SSH's default shell on the IBM i is the Bourne shell.  We recommend changing this to the Bash shell, because Bash is more user friendly and feature rich.  Add these lines to the `sshd_config` file:
+SSH's default shell on the IBM i is the Bourne shell.  We recommend changing this to the [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell, because Bash is more user friendly and feature rich.  To do this, add these lines to the `sshd_config` file:
 
 ```shell
 # ibm pase for IBM i shell
@@ -52,6 +55,14 @@ The SSH server must be restarted for changes to take effect:
 ```
 ===> ENDTCPSVR SERVER(*SSHD)
 ===> STRTCPSVR SERVER(*SSHD)
+```
+
+### Work around Git certificate verification
+
+OpenSSH on the IBM i doesn't ship with SSL certificates, which mean that out of the box, Git is unable to get repositories via HTTPS.  Either certificates must be installed to `/QOpenSys/QIBM/ProdData/SC1/OpenSSL/certs`, which is beyond the scope of this document, or Git can be told not to verify certificates:
+
+```shell
+git config --global http.sslVerify false
 ```
 
 ## Install GNU tools
@@ -79,7 +90,7 @@ Once this is done, and `setup2.sh` has been run, the script can be used to insta
     ./wwwperzl.sh aix61 rpm gawk-4.0.2-1
     ````
 
-Perform the above steps to install Gawk, Grep, Sed, and Make.
+Perform the above steps to install Gawk, Grep, Sed, and Make.  We have been unable to get the 64 bit version of Make (`Make_64`) to work, but the 32 bit version runs perfectly.
 
 _Note:_ IBM has accepted our request to provide native ports of these tools, so this installation step will soon become much easier.  For the time being, however, the Perzl packages are the best way to get GNU tools working on the i.
 
@@ -100,3 +111,5 @@ The IBM open source and GNU tools have now been installed into directories in th
     PATH="/QOpenSys/QIBM/ProdData/OPS/tools/bin:/opt/freeware/bin:${PATH}"
     export PATH
     ```
+
+Installation of IBM i prerequisites are now complete. :-)

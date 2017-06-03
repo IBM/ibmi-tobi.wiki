@@ -7,6 +7,7 @@
     - [Copy Bob to the IFS](#copy-bob-to-the-ifs)
     - [Set the IBMIMAKE environment variable](#set-the-ibmimake-environment-variable)
     - [Install helper tools](#install-helper-tools)
+- [Build the sample project](#build-the-sample-project)
 
 <!-- /TOC -->
 
@@ -56,3 +57,40 @@ Included in the Bob folder is source code for CRTFRMSTMF, a tool to help compile
 ```
 
 Hooray!  The Bob build system is now installed.  It can now be used from a command line (QP2TERM or SSH) to compile software.
+
+## Build the sample project
+
+Now that everything is installed and configured, let's build the included sample project.
+
+1. First create a library to build to.
+
+   ```
+   ===> CRTLIB LIB(BOBTEST) TEXT('Better Object Builder test project')
+   ```
+
+1. Switch to a shell and issue the command to build the sample project.
+
+   ```shell
+   $ ssh ibmi01
+   $ make all OBJPATH:=/QSYS.LIB/BOBTEST.LIB -f '/Build/Bob/sample-project/Makefile'
+   ```
+
+1. You should see output similar to this.
+
+   ```shell
+   Using IBMiMake file: /Build/Bob/IBMiMake
+   IBMiMake log directory: /Build/Bob/sample-project/Logs/2017-06-02_16.33.17-Fri
+   *** Creating PF [TEST01]
+   *** Creating LF [TEST01A]
+   *** Creating command [BOBTEST]
+   *** Creating RPG module [TEST010]
+   *** Creating program [TEST010] from modules [TEST010] and service programs []
+   
+   
+   ***
+   *** Source directory:   /Build/Bob/sample-project
+   *** Target library:     BOBTEST
+   *** Compile listings:   /Build/Bob/sample-project/Logs/2017-06-02_16.33.17-Fri
+   ***
+   ***           * * * * *   B u i l d   S u c c e s s f u l !   * * * * *
+   ```
