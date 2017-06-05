@@ -21,6 +21,7 @@ Here's what makes Bob different.
 * See Bob's [main features](Features)
 * Philosophy and technical [overview](Overview)
 * Read about the [suggested software development workflows](Workflow)
+* [Download](https://github.com/s4isystems/Bob) Bob
 * How to [install Bob](Installing-Bob)
 * How to [integrate Bob with RDi](Integrate-RDi)
 
@@ -29,7 +30,12 @@ Here's what makes Bob different.
 * [Import your code as a project](prepare-project) to RDi, if applicable
 * [Create a makefile](Create-makefile) with which to build your project
 * [Perform a build](Perform-build) of your project
+* Watch some [demonstration videos](https://www.youtube.com/playlist?list=PL0jQu_jAJFfaRnirk0vEU9YvbnweQRxZv)
 
 ## About the project
 * [History](History)
 * [Contributing](https://github.com/s4isystems/Bob/blob/master/CONTRIBUTING.md)
+* [Authors](https://github.com/s4isystems/Bob/blob/master/AUTHORS.md)
+* [Support](Support)
+
+![](https://github.com/s4isystems/Bob/wiki/images/Bob-quick RDi build.mov.gif)
