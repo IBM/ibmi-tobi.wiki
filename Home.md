@@ -38,4 +38,6 @@ Here's what makes Bob different.
 * [Authors](https://github.com/s4isystems/Bob/blob/master/AUTHORS.md)
 * [Support](Support)
 
+---
+
 ![](https://github.com/s4isystems/Bob/wiki/images/Bob-quick-RDi-build.mov.gif)
