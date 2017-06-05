@@ -40,4 +40,5 @@ Here's what makes Bob different.
 
 ---
 
+_Sending source code to the i and building:_  
 ![](https://github.com/s4isystems/Bob/wiki/images/Bob-quick-RDi-build.mov.gif)
