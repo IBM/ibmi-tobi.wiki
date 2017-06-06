@@ -23,7 +23,7 @@ It all worked, but it was sometimes a little cumbersome, good tools were often l
 These issues with the prior methodology were identified:
 * Proprietary source control and build systems meant they were something of a black box.
 * Bug fixes and new features were introduced on the vendor's timetable.
-* Developing code usually required a connection to the IBM i.
+* Developing code usually required a persistent connection to the IBM i.
 * Comparing code between product versions or development levels was difficult.
 * Change management software/process questions sometimes required contacting Customer Support, often a slow process.
 * Change management software was expensive.
@@ -46,4 +46,4 @@ _Make_ is a popular build tool that builds objects from source code.  Key to the
 On the i, Make runs in PASE and knows nothing of ILE, RPG, modules, or service programs.  Bob bridges the gap between the Linux/Unix environment with which Make is familiar and the QSYS file system in which most IBM i software lives.
 
 ## Putting it all together
-Let's walk through a simple life cycle example.  A developer is asked to investigate a bug that manifested after a recent code change.  After making sure her local code repository contains the latest code, she gets to work.  She uses her Git client to see which lines of code have changed within the past several weeks, figures out the problem, and fixes the code.  She doesn't need to first check any code out, because her local repository is a complete mirror of the entire project.  She pushes the changed code to her personal build directory on the development IBM i system, kicks off a build, tests the change, and sees that the issue is now resolved.  She merges her changes into the main codeline and syncs them with the central repository so her teammates benefit from her fixes.
+Let's walk through a simple life cycle example.  A developer is asked to investigate a bug that manifested after a recent code change.  After making sure her local code repository contains the latest code, she gets to work.  She uses her Git client to see which lines of code have changed within the past several weeks, figures out the problem, and fixes the code.  She doesn't need to first check any code out, because her local repository is a complete mirror of the entire project.  Using Bob, she pushes the changed code to her personal build directory on the development IBM i system, kicks off a build, tests the change, and sees that the issue is now resolved.  She merges her changes into the main codeline and syncs them with the central repository so her teammates benefit from her fixes.

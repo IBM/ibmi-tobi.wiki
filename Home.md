@@ -10,7 +10,7 @@ Here's what makes Bob different.
 
 * **Speed.**  Bob only compiles objects that need recompiling, like from new or changed source code.
 
-* **Reliability.**  Bob understands the relationships between your objects, so if an item changes then it and everything depending on it will be rebuilt.
+* **Reliability.**  Bob understands the relationships between your objects, so if an item changes, then it and everything depending on it will be rebuilt.
 
 * **Industry standard.**  Object dependencies are specified using standard makefile syntax, and the actual build engine is [GNU Make](https://www.gnu.org/software/make/) -- exactly like tens of thousands of Linux and Unix software projects.
 

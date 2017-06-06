@@ -35,7 +35,7 @@ A Bob project makefile consists of three sections:
 
 You are about to create a makefile to describe the objects Bob should build.  If a project directory doesn't yet exist, [create one](prepare-project) now.
 
-Start a new makefile for your project by copying `Makefile.sample` from the Bob folder into your project directory, then rename it `Makefile`.  Open it in any text editor.  (For a better experience, use an editor that can syntax-color makefiles, such as [Notepad++](https://notepad-plus-plus.org) (Windows), [BBEdit](https://www.barebones.com/products/bbedit) (Mac), or [Visual Studio Code](https://code.visualstudio.com) (both).  All are free to use or have unlimited trial periods.)
+Start a new makefile for your project by copying `Makefile.sample` from the Bob folder into your project directory, then rename it `Makefile`.  Open it in any text editor that supports Unix-style LF line endings.  (For a better experience, use an editor that can syntax-color makefiles, such as [Notepad++](https://notepad-plus-plus.org) (Windows), [BBEdit](https://www.barebones.com/products/bbedit) (Mac), or [Visual Studio Code](https://code.visualstudio.com) (both).  All are free to use or have unlimited trial periods.)
 
 ### Header section
 
