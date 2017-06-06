@@ -1,6 +1,8 @@
-This page documents how to configure RDi to work with Bob.  When configured, an entire software product can be built by pressing one button in RDi.
+# Integrating Bob and RDi
 
-<!-- TOC -->
+This page documents how to configure the [Rational Developer for i](http://www-03.ibm.com/software/products/en/dev-ibm-i) IDE (RDi) to work with Bob.  When configured, an entire software product can be built by pressing one button in RDi.
+
+<!-- TOC depthFrom:2 -->
 
 - [Overview](#overview)
 - [Install Cygwin (only if running Windows)](#install-cygwin-only-if-running-windows)
