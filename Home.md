@@ -23,7 +23,7 @@ Here's what makes Bob different.
 * See Bob's [main features](Features)
 * Philosophy and technical [overview](Overview)
 * Read about the [suggested software development workflows](Workflow)
-* Watch some [demonstration videos](https://www.youtube.com/playlist?list=PL0jQu_jAJFfaRnirk0vEU9YvbnweQRxZv) :boom:
+* Watch some [demonstration videos](https://www.youtube.com/playlist?list=PL0jQu_jAJFfaRnirk0vEU9YvbnweQRxZv) :mega:
 * [Download](https://github.com/s4isystems/Bob) Bob
 * How to [install Bob](Installing-Bob)
 * How to [integrate Bob with RDi](Integrate-RDi)
