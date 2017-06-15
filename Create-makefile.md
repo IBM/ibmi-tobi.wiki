@@ -12,6 +12,8 @@ This page documents how to create a _makefile_, which is a text file that tells 
     - [Rules section](#rules-section)
         - [A note about dependencies](#a-note-about-dependencies)
         - [Overriding compile settings](#overriding-compile-settings)
+        - [Switches and options](#switches-and-options)
+            - [CREATE_TYPEDEF](#create_typedef)
 - [Further reading](#further-reading)
 
 <!-- /TOC -->
@@ -61,7 +63,7 @@ In this example, Make is told that five files should be built (two PFs and three
 
 ### Rules section
 
-The rules section specifies dependency information and custom compile settings.  This is where Bob is told what source files and other objects are needed to build each object, as well as where compile settings are overridden.
+The rules section specifies dependency information and custom compile settings.  This is where Bob is told which source files and other objects are needed to build each object, and is where object-specific compile settings are overridden.
 
 To create a rule, first write the object name (with the IFS suffix), followed by a colon and a space.  Then write the name of the object's source file:
 
@@ -184,6 +186,24 @@ The current list of overrideable compile attributes is:
 * TYPE
 * TGTRLS
 * VLDCKR
+
+#### Switches and options
+
+Bob's functionality and behavior can be adjusted by setting the values of certain options in the makefile.  Syntactically, setting an option is identical to overriding a compile attribute (as detailed above); the format is _`object_name: private option := value`_.
+
+Following are the available makefile options.
+
+##### CREATE_TYPEDEF
+Setting `CREATE_TYPEDEF` to `YES` for a *FILE object (LF, PF, PRTF) results in a separate include-ready source file being generated that contains a typedef structure for the file object's record formats.  This feature is useful for C code that can no longer rely on `#pragma mapinc`, which doesn't work with IFS source code.  The generated file is named after the original source file, but with `.H` appended (source file `JB001.PF` results in include file `JB001.PF.H`)  Under the covers, the GENCSRC command is called.  Note that in the resulting struct, Bob changes `int` to `long int` to work with the SQL C compiler.
+
+_Example:_
+
+```
+# JB001.FILE -- CRTPF
+JB001.FILE: private TEXT = Jumbo test file
+JB001.FILE: private CREATE_TYPEDEF = YES
+JB001.FILE: JB001.PF
+```
 
 ## Further reading
 
