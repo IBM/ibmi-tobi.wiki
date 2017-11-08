@@ -43,7 +43,7 @@ Now that you have a directory of source code on your PC, add it to RDi as a proj
 1. Enter a name for your project and set the location to that of your new source code directory.  You will likely need to uncheck the "Use default location" checkbox.  Click `Finish`.  
     ![](images/eclipse-new-project-2.png)
 
-1. Verify the project has correct settings for text file encodings and Unix-style (LF) end-of-line characters, by right clicking on the project name and selecting `Properties`.
+1. Verify the project has correct settings for text file encodings (e.g., UTF-8) and Unix-style (LF) end-of-line characters, by right clicking on the project name and selecting `Properties`.
     ![](images/eclipse-project-explorer-properties.png)
 
 1. Expanding your new project in the Project Explorer view reveals the source files.  
