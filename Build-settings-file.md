@@ -111,4 +111,4 @@ privateKey="~/.ssh/id_rsa"
 When build settings are edited for the very first time for a project, the `.buildsettings` file doesn't yet exist.  Therefore, a generic settings file is copied into the project directory so it can be customized.  This template file exists in the Client-tools directory and is called `buildsettings.sh.dist`.
 
 ## .gitignore
-`.gitignore` is a file used by Git to allow users to specify items that should be excluded from Git's source control.  When Bob creates a project's `.buildsettings` file, it also defines that file to `.gitignore`.  `.gitignore` is created if it doesn't yet exist.
+`.gitignore` is a file used by Git to allow users to specify items that should be excluded from Git's source control.  When Bob creates a project's `.buildsettings` file, it also defines that file to `.gitignore`.  `.gitignore` is created if it doesn't yet exist, if Bob detects that the project is under Git control.

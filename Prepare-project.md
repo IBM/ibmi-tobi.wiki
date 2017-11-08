@@ -19,7 +19,7 @@ When using RDi and Bob to edit and build your code, your code is brought into RD
 
 * If this is a new project with no source code yet, simply create a directory to hold the future source files.
 
-* If your source code already exists on the IBM i in source physical file members, they need to be [converted](convert-source-code) into ASCII text files and brought to a directory on your PC.
+* If your source code already exists on the IBM i in source physical file members, they need to be [converted](convert-source-code) into text files and brought to a directory on your PC.
 
 * If a project already exists in a Git repository and you want to work on it for the first time, clone the repository to a directory on your PC, either by using a graphical Git client or by command line.  As an example, let's clone the Better Object Builder repository via command line.
 
@@ -42,6 +42,9 @@ Now that you have a directory of source code on your PC, add it to RDi as a proj
 
 1. Enter a name for your project and set the location to that of your new source code directory.  You will likely need to uncheck the "Use default location" checkbox.  Click `Finish`.  
     ![](images/eclipse-new-project-2.png)
+
+1. Verify the project has correct settings for text file encodings and Unix-style (LF) end-of-line characters, by right clicking on the project name and selecting `Properties`.
+    ![](images/eclipse-project-explorer-properties.png)
 
 1. Expanding your new project in the Project Explorer view reveals the source files.  
     ![](images/eclipse-project-explorer-2.png)
