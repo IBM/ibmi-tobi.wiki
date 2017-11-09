@@ -11,6 +11,7 @@ This page documents how to configure the [Rational Developer for i](http://www-0
 - [Import the external tools definitions into RDi](#import-the-external-tools-definitions-into-rdi)
 - [Define external tools variables](#define-external-tools-variables)
 - [Map RDi file and parser associations](#map-rdi-file-and-parser-associations)
+- [Optional: Adjust workspace settings](#optional-adjust-workspace-settings)
 - [Define, on the i, IBMiMake's location](#define-on-the-i-ibmimakes-location)
 - [Align your PC's clock with the IBM i's clock](#align-your-pcs-clock-with-the-ibm-is-clock)
 
@@ -124,6 +125,21 @@ For Make to work properly, source and object files need to have different filena
 
 1. Repeat the previous step for `*.menusrc` and `*.pnlgrpsrc`.
 
+## Optional: Adjust workspace settings
+
+Character encoding must be consistent throughout the entire development workflow, from the CCSID used to initially convert source members to text files, to editing the files, to sending them to the i to be built. Problems can occur if, for example, source members were converted to one CCSID, then accessed by RDi and sent to the i using different CCSIDs. Characters existing in one encoding but not the other will result in source code corruption, often without warning. RDi by default will encode source files using values inherited from the client OS. For Windows, this often will be CP1252 (Windows Latin-1) with CRLF line endings. RDi running on macOS defaults to UTF-8 and Unix line endings, so no adjustment is likely needed.
+
+The easiest way to achieve consistent encoding is to change the RDi workspace default to use an appropriate encoding for your environment and Unix (LF) line endings. Once this is done, all source files created in the workspace will automatically use the correct encoding and line endings. If this step is omitted then the correct encoding value and line endings must be specified with each project, instead of once for the workspace.
+
+To adjust the workspace settings:
+
+1. In RDi Preferences, navigate to `General` -> `Workspace`.
+
+1. Set `Text file encoding` to an appropriate value (UTF-8 is recommended, as it will preserve all characters).
+
+1. Set `New text file line delimiter` to `Unix`.
+   ![](images/eclipse-workspace-prefs.png)
+
 ## Define, on the i, IBMiMake's location
 When installing Bob on the IBM i, the `IBMIMAKE` environment variable was set in one of the [profile](http://www-01.ibm.com/support/docview.wss?uid=nas8N1010486) files that are loaded when a shell starts up.  The exact profile file used depends on the shell used by that particular system.  As long as the environment variable is defined before a build starts, command line builds will work, but the client scripts expect it in – and in fact `source` it from – `/QOpenSys/etc/profile`.  Therefore, if `IBMIMAKE` is set in a different profile file because your shell doesn't load `/QOpenSys/etc/profile`, it will also need to be set in `/QOpenSys/etc/profile`, along with the other statements that were added to the other profile file:
 
@@ -131,7 +147,7 @@ When installing Bob on the IBM i, the `IBMIMAKE` environment variable was set in
     ```
     ===> qsh cmd('touch -C 819 /QOpenSys/etc/profile')
     ```
-2. Copy the following into `/QOpenSys/etc/profile`:
+2. Copy the following into `/QOpenSys/etc/profile` (adjust the `LC_ALL` value as needed to match the character encoding specified on the previous step):
     ```shell
     # Stop PASE core dumps
     export PASE_SYSCALL_NOSIGILL=ALL:quotactl=EPERM:audit=0
@@ -139,6 +155,9 @@ When installing Bob on the IBM i, the `IBMIMAKE` environment variable was set in
     # Set environment variables for Bob build system
     IBMIMAKE='/Build/Bob/IBMiMake' # Location of IBMiMake makefile
     export IBMIMAKE
+
+    # Set locale to UTF-8
+    export LC_ALL='EN_US.UTF-8'
     
     # Set path to find IBM open source ports as well as Perzl AIX binaries
     PATH="/QOpenSys/QIBM/ProdData/OPS/tools/bin:/opt/freeware/bin:${PATH}"

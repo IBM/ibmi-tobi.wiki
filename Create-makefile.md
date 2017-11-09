@@ -169,6 +169,7 @@ The current list of overrideable compile attributes is:
 * DBGVIEW
 * DETAIL
 * DFTACTGRP
+* DLTPCT
 * HLPID
 * HLPPNLGRP
 * OBJTYPE
@@ -177,6 +178,7 @@ The current list of overrideable compile attributes is:
 * PGM
 * PMTFILE
 * PRDLIB
+* REUSEDLT
 * RPGPPOPT
 * RSTDSP
 * SIZE
@@ -185,6 +187,7 @@ The current list of overrideable compile attributes is:
 * TERASPACE
 * TEXT
 * TYPE
+* TGTCCSID
 * TGTRLS
 * VLDCKR
 
@@ -209,7 +212,7 @@ JB001.FILE: JB001.PF
 ##### LIBL
 The `LIBL` variable can be set to contain a set of libraries that Bob will add to the library list prior to issuing a compiler command (such as CRTRPGMOD).  It can be set at a global or object level.  This is useful if, for example, a CL program uses a command located in a different library, as the CL compiler requires the command to be available for a successful compile.
 
-Note that when a build first starts, `LIBL` is initialized to the build library, so you'll want to add to `LIBL`, not replace its contents.
+Note that when a build first starts, `LIBL` is initialized to the build library, so you'll want to _add_ to `LIBL`, not replace its contents.
 
 _Example of global makefile use -- every compile will contain these libraries in the library list:_
 
