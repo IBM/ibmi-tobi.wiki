@@ -41,7 +41,7 @@ After installing, start the server:
 
 ### Make Bash the default shell
 
-SSH's default shell on the IBM i is the Bourne shell (_see:- [_IBM PASE for i shells and utilities V7R2_](https://www.ibm.com/support/knowledgecenter/en/ssw_ibm_i_72/rzalf/rzalfpase.htm).  We recommend changing this to the [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell, because Bash is more user friendly and feature rich.  To do this, add these lines to the `sshd_config` file:
+SSH's default shell on the IBM i is the Bourne shell (_see:_ [_IBM PASE for i shells and utilities V7R2_](https://www.ibm.com/support/knowledgecenter/en/ssw_ibm_i_72/rzalf/rzalfpase.htm).  We recommend changing this to the [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell, because Bash is more user friendly and feature rich.  To do this, add these lines to the `sshd_config` file:
 
 ```shell
 # ibm pase for IBM i shell
