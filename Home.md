@@ -1,5 +1,3 @@
-![](https://github.com/s4isystems/Bob/wiki/images/bob-logo-bw.png)
-
 # Better Object Builder Wiki
 
 Better Object Builder, or _Bob_, is a free and open source build system for the IBM i platform that is used to build native "QSYS" objects.  It was created by [S4i Systems](http://www.s4isystems.com), a leader in Electronic Document Management, to build their own software, and is under active development.  It is released under the [Apache 2.0 license](../blob/master/LICENSE) to the open source community so that others can contribute and benefit.
@@ -45,4 +43,3 @@ Here's what makes Bob different.
 ---
 
 _Send source code to the i and build it with one button press:_  
-![](https://github.com/s4isystems/Bob/wiki/images/Bob-quick-RDi-build.mov.gif)
