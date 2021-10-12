@@ -2,6 +2,8 @@
 
 This page describes the steps you take to get source code onto your PC, define it to RDi as a project, and configure Bob build settings.  It only applies if Bob is being used with RDi.
 
+*Note* the latest support works better with an iproj.json file defining the project.  More information on the new metadata format will be added soon.
+
 <!-- TOC depthFrom:2 -->
 
 - [Overview](#overview)
@@ -25,7 +27,7 @@ When using RDi and Bob to edit and build your code, your code is brought into RD
 
     ```shell
     $ cd Source
-    $ git clone https://github.com/s4isystems/Bob.git
+    $ git clone git@github.com:IBM/ibmi-bob.git
     ```
     
     The Bob project contains a sample project in a subdirectory named `sample-project`.  For demonstration purposes, let's use that for our project.

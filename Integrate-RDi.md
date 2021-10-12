@@ -1,6 +1,7 @@
 # Integrating Bob and RDi
 
 This page documents how to configure the [Rational Developer for i](http://www-03.ibm.com/software/products/en/dev-ibm-i) IDE (RDi) to work with Bob.  When configured, an entire software product can be built by pressing one button in RDi.
+Note that this support is still actively being redesigned to take advantage of the new support added and so these instructions may be out of date.
 
 <!-- TOC depthFrom:2 -->
 
@@ -52,18 +53,18 @@ RSA private/public key authentication is used by the scripts to connect to the I
 1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username, name of the IBM i, and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.  (Once connected, type `exit` to disconnect from the i.)
 
 ## Install Bob client scripts
-The Bob project (https://github.com/s4isystems/Bob) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\Bob\Client-tools` [PC] or `~/Develop/Bob/Client-tools` [Mac]).  The easiest way to do this is simply to use Git to clone the Bob project to that location on your PC, either with a GUI Git client or by command line:
+The Bob project (git@github.com:IBM/ibmi-bob) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\Bob\Client-tools` [PC] or `~/Develop/Bob/Client-tools` [Mac]).  The easiest way to do this is simply to use Git to clone the Bob project to that location on your PC, either with a GUI Git client or by command line:
 
 _Windows (via Cygwin64 Terminal):_
 ```shell
 $ cd /cygdrive/c/Users/username/Develop
-$ git clone https://github.com/s4isystems/Bob.git
+$ git clone git@github.com:IBM/ibmi-bob.git
 ```
 
 _macOS (via Terminal.app):_
 ```shell
 $ cd ~/Develop
-$ git clone https://github.com/s4isystems/Bob.git
+$ git clone git@github.com:IBM/ibmi-bob.git
 ```
 
 ## Import the external tools definitions into RDi
