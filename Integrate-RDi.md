@@ -19,16 +19,19 @@ Note that this support is still actively being redesigned to take advantage of t
 <!-- /TOC -->
 
 ## Overview
+
 By itself, the Bob build system runs on the IBM i as a PASE command line tool, to build standard QSYS objects from source code residing in an IFS directory.  [Client tools](Client-tools) are provided, however, to allow source code to be edited on a local PC and pushed to the i for building.
 
 These instructions are detailed, but completing these steps is not terribly difficult and only needs to be done one time.
 
 ## Install Cygwin (only if running Windows)
+
 The scripts that connect RDi with the build system are Bash shell scripts, so Windows users need to install something to give them Bash.  As of the time of this writing, Windows 10 does have a Linux subsystem, but it doesn't yet support running a Bash command from a background process.  We have had good results with Cygwin, which is a free Linux implementation that runs on Windows.
 
 [Download Cygwin](https://cygwin.com/install.html) and perform just a basic install.  When selecting packages, add the _nano_, _openssh_, and _rsync_ packages.  There are several package options for each of these, but just select the actual package and not options that sound like "debug", "Devel", or "Libs".
 
 ## Generate and install RSA keys
+
 RSA private/public key authentication is used by the scripts to connect to the IBM i without requiring a password every time they connect.  The `ssh-keygen` command will be used to generate the pair of keys; the private key will be used by the client-tools scripts, while the public key will be copied to the i.
 
 1. If you already have a pair of RSA keys and want to use them to connect to the i, skip ahead to step 4.
@@ -53,6 +56,7 @@ RSA private/public key authentication is used by the scripts to connect to the I
 1. Test the keys.  From within a Bash shell (such as "Cygwin64 Terminal"), enter: `ssh user@hostname -i /cygdrive/c/Users/username/.ssh/id_rsa`.  Substitute your username, name of the IBM i, and the location of your id_rsa file, of course.  If you successfully connect to the i without needing to enter a password, everything is working correctly.  (Once connected, type `exit` to disconnect from the i.)
 
 ## Install Bob client scripts
+
 The Bob project (git@github.com:IBM/ibmi-bob) contains a `Client-tools` directory that contains scripts for running on a PC or Mac.  Copy the `Client-tools` directory to somewhere on your computer (e.g., `C:\Users\your_name\Develop\Bob\Client-tools` [PC] or `~/Develop/Bob/Client-tools` [Mac]).  The easiest way to do this is simply to use Git to clone the Bob project to that location on your PC, either with a GUI Git client or by command line:
 
 _Windows (via Cygwin64 Terminal):_
