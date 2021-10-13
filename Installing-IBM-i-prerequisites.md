@@ -2,8 +2,6 @@
 
 Some software needs to be installed on the IBM i before Bob can be used to compile software.
 
-_Note: Some of these steps are currently somewhat intricate.  We expect installation will become easier with time -- in part due to improvements IBM is making in installing PASE programs, and also because some of these steps can be automated._
-
 <!-- TOC -->
 
 - [Install PASE](#install-pase)
@@ -17,7 +15,7 @@ _Note: Some of these steps are currently somewhat intricate.  We expect installa
 
 The build system uses Unix and GNU tools which run inside of PASE, so PASE must be installed, if it already isn't.
 
-<https://www.ibm.com/docs/en/i/7.4?topic=i-installing-pasem>
+<https://www.ibm.com/docs/en/i/7.4?topic=i-installing-pase>
 
 ## Install IBM i Open Source Technologies
 
@@ -28,7 +26,7 @@ One of the easier ways to manage the set of open source tools is through ACS. He
 You can then use the ACS GUI or the command line to make sure that the following packages are installed.
 
 ```shell
-yum install bash chsh curl db2util gawk jq rsync sed-gnu make-gnu
+yum install bash chsh curl db2util gawk jq rsync sed-gnu make-gnu coreutils-gnu grep-gnu
 ```
 
 It is important that the directory '/QOpenSys/pkgs/bin' directory is on your path.  You can add this line to the .bash_profile file (or create it if it does not exist).
