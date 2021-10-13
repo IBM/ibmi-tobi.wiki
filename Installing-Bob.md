@@ -19,7 +19,7 @@ Some software needs to be installed on the IBM i before Bob can be installed.  P
 
 ## Install Better Object Builder
 
-Soon bob will be a simple yum install, but in the meantime, you can go to the https://github.com/IBM/ibmi-bob/releases/ page and download the latest release and ftp it as a binary file the IFS directory of your choice. 
+Soon Bob will be a simple yum install, but in the meantime, you can go to the https://github.com/IBM/ibmi-bob/releases/ page and download the latest release and ftp it as a binary file the IFS directory of your choice. 
 Then using ssh or QP2TERM just cd into that directory and run this command.  Of course, you should use the name of the rpm file that you uploaded to that directory.
 
 ```shell
