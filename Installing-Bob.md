@@ -4,25 +4,33 @@
 
 - [Install IBM i prerequisites](#install-ibm-i-prerequisites)
 - [Install Better Object Builder](#install-better-object-builder)
-    - [Copy Bob to the IFS](#copy-bob-to-the-ifs)
-    - [Set the character encoding parameters](#set-the-character-encoding-parameters)
-    - [Set the target CCSID for compiled objects](#set-the-target-ccsid-for-compiled-objects)
-    - [Set the IBMIMAKE environment variable](#set-the-ibmimake-environment-variable)
-    - [Install helper tools](#install-helper-tools)
+  - [Copy Bob to the IFS](#copy-bob-to-the-ifs)
+  - [Set the character encoding parameters](#set-the-character-encoding-parameters)
+  - [Set the target CCSID for compiled objects](#set-the-target-ccsid-for-compiled-objects)
+  - [Set the IBMIMAKE environment variable](#set-the-ibmimake-environment-variable)
+  - [Install helper tools](#install-helper-tools)
 - [Build the sample project](#build-the-sample-project)
 
 <!-- /TOC -->
 
 ## Install IBM i prerequisites
+
 Some software needs to be installed on the IBM i before Bob can be installed.  Please follow the [instructions to install prerequisites](Installing-IBM-i-prerequisites) before continuing here.
 
 ## Install Better Object Builder
 
 Installation of Bob consists merely of copying the Bob folder into a directory in the IFS, setting an environment variable to point to its location, and issuing some commands to install helper tools.
+*Note* these instructions are out of date
+The process is much simpler.  It will soon be a simple matter of:
+
+```shell
+yum install bob
+```
+
 
 ### Copy Bob to the IFS
 
-The [Bob folder](https://github.com/s4isystems/Bob) needs to be copied to a directory in the IFS.  It doesn't matter where, but a good option is to create directory `/Build` and place it in there, alongside all the other projects that will be built.  This results in a folder structure like this:
+The [Bob folder](https://github.com/IBM/ibmi-bob/) needs to be copied to a directory in the IFS.  It doesn't matter where, but a good option is to create directory `/Build` and place it in there, alongside all the other projects that will be built.  This results in a folder structure like this:
 
 ```
 /Build
@@ -36,7 +44,7 @@ Copy Bob to this directory either via Windows Explorer (PC) or Finder (Mac), or 
 ```shell
 $ mkdir /Build
 $ cd /Build
-$ git clone --recursive https://github.com/s4isystems/Bob.git
+$ git clone --recursive https://github.com/IBM/ibmi-bob/.git
 ```
 
 ### Set the character encoding parameters
