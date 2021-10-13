@@ -10,6 +10,9 @@ Copy your code to a directory on your computer in whatever fashion you'd like, a
 * has had trailing blanks removed
 * has filenames ending with appropriate file extensions (`.PF`, `.CLLE`, `.RPGLE`, etc.)
 
+## Convert to a Bob project
+Bob expects a special file called `iproj.json` at the root of the set of files you want to build.  This is fully described in [Project metadata](project-metadata.md)
+All you need is the presence of this file with 
 ## Converting with the CVTSRCF command
 
 When Bob was installed on the IBM i, a source code conversion tool was placed into the BOBTOOLS library: command CVTSRCF.  It will convert all members in a given source physical file to properly encoded, terminated, and named source files in an IFS directory.  By default the source files will be encoded as UTF-8, but pressing F10 on the command prompt will reveal a parameter to specify an alternate CCSID. Before running this tool, verify that the CCSID of the source physical file is set correctly; a value of 65535 can result in an improper conversion.
