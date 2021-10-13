@@ -11,7 +11,7 @@ Copy your code to a directory on your computer in whatever fashion you'd like, a
 * has filenames ending with appropriate file extensions (`.PF`, `.CLLE`, `.RPGLE`, etc.)
 
 ## Convert to a Bob project
-Bob expects a special file called `iproj.json` at the root of the set of files you want to build.  This is fully described in [Project metadata](project-metadata.md)
+Bob expects a special file called `iproj.json` at the root of the set of files you want to build.  This is fully described in [Project metadata](project-metadata)
 All you need is the presence of this file with 
 ## Converting with the CVTSRCF command
 
