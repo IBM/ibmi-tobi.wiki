@@ -21,11 +21,7 @@ Some software needs to be installed on the IBM i before Bob can be installed.  P
 
 Installation of Bob consists merely of copying the Bob folder into a directory in the IFS, setting an environment variable to point to its location, and issuing some commands to install helper tools.
 *Note* these instructions are out of date
-The process is much simpler.  It will soon be a simple matter of:
-
-```shell
-yum install bob
-```
+The process is much simpler.  
 
 
 ### Copy Bob to the IFS
