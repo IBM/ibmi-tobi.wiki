@@ -47,6 +47,7 @@ Information for a project that will vary per deployment and so should not be har
 * setIBMiEnvCmd – array of CL to run when the Rest Portal or Build job begins.  This can include ADDENVVAR, OVRxxx. SETASPGRP etc.
 * repository  - git repository
 * license – license for this project
+* extensions – any software vendor can extend the metadata with attributes that are useful to the functionality they provide 
 * uses – (not yet in use): prerequisite projects (note that 2 projects might use each other and infinite loops need to be avoided)
   * Include path will be appended to
   * Large companies may have multiple versions of the project at different levels (core, regional, country, district).  These versions can be at distinct levels (tag in  git)
@@ -55,8 +56,8 @@ Information for a project that will vary per deployment and so should not be har
   * I.e. acme/core$tag:1.53
 * installProjectScript – (not yet in use): shell script that will be run in synchronized buildDir to do one-time setup of the IBM i.  This could include creating libraries and compiling CL programs for setup and build.
 
-##### In this example we have
-
+##### Example iproj.json
+In this example we have a project with the description of Payroll application for ACME which has a variable named accounting whose value is used for the object library and the is set as CURLIB and which appears at the beginning of the USRLIBL followed by ACMEUTIL.  The library whose name is the value of the variable tax is at the end of the USER portion of the LIBL.  Include files are searched for in the the subdirectory prototypes.   To initialize the environment, the SETUP program in the &accounting library name is called.  ARCAD tooling is storing an additional attribute for the libraryPrefix which their tooling uses. 
 ```json
  {
     "version": "0.0.1",
@@ -68,7 +69,11 @@ Information for a project that will vary per deployment and so should not be har
     "postUsrlibl": "&tax",
     "setIBMiEnvCmd": ["CALL &accounting/SETUP"],
     "repository" : "https://github.com/acme/backoffice",
-    "dependencies" : "accounting/tax"
+    "extensions": {
+        "arcad": {
+            "libraryPrefix": "ARC"
+        }
+    }
 }
 ```
 
