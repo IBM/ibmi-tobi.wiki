@@ -136,11 +136,11 @@ In this example we have a project with the description of Payrollâ€¯applicationâ
                 "type": "string"
             }
         },
-        "queries": {
-            "type": "array",
-            "description": "list of queries on the QSYS and IFS files systems that are convenient for the developer of this project",
+        "extensions": {
+            "type": "object",
+            "description": "attributes used by external software vendors to provide additional functionality",
             "items": {
-                "type": "string"
+                "type": "object"
             }
         }
     }
