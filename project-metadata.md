@@ -26,35 +26,36 @@ Information for a project that will vary per deployment and so should not be har
 * Userid
 * (note that the password or private key is stored in a secure location depending on the development platform)
 * IFS build directory
-* Variables (can be used to name libraries for the object library or library list, or directories for the include path).  This allows the same project definition to target a different build library from one developer to another.  It would also allow Bob to be used in CI/CD pipelines.  Before invoke a Bob build, an environment variable should be set with the same name as the Bob variable and with the desired value for that build.  So if the iproj.json said to use &objlib1 for the OBJLIB for compiles within a directory and settings.json defined &objlib1 to be PROJ_QA  then the environment variable objlib1 would be set to “PROJ_QA” before invoking the build command.  Within the build shell script the value could be referenced via &objlib1.  Similarly the CI/CD mechanisms can set up  directories and object libraries using the exact same environment variable names. 
+* Variables (can be used to name libraries for the object library or library list, or directories for the include path).  This allows the same project definition to target a different build library from one developer to another.  It would also allow Bob to be used in CI/CD pipelines.  Before invoke a Bob build, an environment variable should be set with the same name as the Bob variable and with the desired value for that build.  So if the iproj.json said to use &objlib1 for the OBJLIB for compiles within a directory and the PASE command `export objlib1=PROJ_QA1` is run,  then the environment variable objlib1 would be set to “PROJ_QA” before invoking the build command.  Within the build shell script the value could be referenced via &objlib1.  Similarly the CI/CD mechanisms can set up  directories and object libraries using the exact same environment variable names. 
 * Tooling like RDi might provide a UI to edit these values.
 
 #### For a project
 
-* The project will be referred to by its relative path including the workspace root (which by convention should be the git repository name)
+* The project will be referred to by its relative path
 * This metadata is specified in a iproj.json file in the root directory of the project
 * Even an empty iproj.json file will mark a directory as a project.  
-* Projects cannot be nested, only the ancestor directory containing the iproj.json will be considered a project"{
-* version – version of this file format, used for migration purposes 
-* description - Description of project
-* includePath – array of include directories to search (can contain references to named directories)
-  * For build directories of other projects we could use some special syntax like ${project:payroll:buildDir} and ${project:payroll:includePath} which can also be included (Not yet in used)
-* objlib - Name of library for compiled object (if not specified defaults to *CURLIB)
-* tgtccsid - Target CCSID (if not specified defaults to JOB CCSID)
-* preUsrlibl - Libraries to add before USRLIBL (can contain references to named libraries)
-* postUsrlibl - Libraries to add after USRLIBL (can contain references to named libraries)
-* curlib - connection will have that set as its CURLIB in the LIBL.  Note that if objlib is not specified, then this will also serve as the objlib
-* setIBMiEnvCmd – array of CL to run when the Rest Portal or Build job begins.  This can include ADDENVVAR, OVRxxx. SETASPGRP etc.
-* repository  - git repository
-* license – license for this project
-* extensions – any software vendor can extend the metadata with attributes that are useful to the functionality they provide 
-* uses – (not yet in use): prerequisite projects (note that 2 projects might use each other and infinite loops need to be avoided)
+* Projects cannot be nested, only the ancestor directory containing the iproj.json will be considered a project
+* Attributes
+ * version – version of this file format, used for migration purposes 
+ * description - Description of project
+ * includePath – array of include directories to search (can contain references to named directories)
+   * For build directories of other projects we could use some special syntax like ${project:payroll:buildDir} and ${project:payroll:includePath} which can also be included (Not yet in used)
+ * objlib - Name of library for compiled object (if not specified defaults to *CURLIB)
+ * tgtccsid - Target CCSID (if not specified defaults to JOB CCSID)
+ * preUsrlibl - Libraries to add before USRLIBL (can contain references to named libraries)
+ * postUsrlibl - Libraries to add after USRLIBL (can contain references to named libraries)
+ * curlib - connection will have that set as its CURLIB in the LIBL.  Note that if objlib is not specified, then this will also serve as the objlib
+ * setIBMiEnvCmd – array of CL to run when the Rest Portal or Build job begins.  This can include ADDENVVAR, OVRxxx. SETASPGRP etc.
+ * repository  - git repository
+ * license – license for this project
+ * extensions – any software vendor can extend the metadata with attributes that are useful to the functionality they provide 
+ * uses – (not yet in use): prerequisite projects (note that 2 projects might use each other and infinite loops need to be avoided)
   * Include path will be appended to
   * Large companies may have multiple versions of the project at different levels (core, regional, country, district).  These versions can be at distinct levels (tag in  git)
   * library list adjusted from pre-requisite projects 
-* Project-name$tag:tag-value
-  * I.e. acme/core$tag:1.53
-* installProjectScript – (not yet in use): shell script that will be run in synchronized buildDir to do one-time setup of the IBM i.  This could include creating libraries and compiling CL programs for setup and build.
+ * Project-name$tag:tag-value
+   * I.e. acme/core$tag:1.53
+ * installProjectScript – (not yet in use): shell script that will be run in synchronized buildDir to do one-time setup of the IBM i.  This could include creating libraries and compiling CL programs for setup and build.
 
 ##### Example iproj.json
 In this example we have a project with the description of Payroll application for ACME which has a variable named accounting whose value is used for the object library and the is set as CURLIB and which appears at the beginning of the USRLIBL followed by ACMEUTIL.  The library whose name is the value of the variable tax is at the end of the USER portion of the LIBL.  Include files are searched for in the the subdirectory prototypes.   To initialize the environment, the SETUP program in the &accounting library name is called.  ARCAD tooling is storing an additional attribute for the libraryPrefix which their tooling uses. 
