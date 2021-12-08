@@ -36,26 +36,26 @@ Information for a project that will vary per deployment and so should not be har
 * Even an empty iproj.json file will mark a directory as a project.  
 * Projects cannot be nested, only the ancestor directory containing the iproj.json will be considered a project
 * Attributes
- * version – version of this file format, used for migration purposes 
- * description - Description of project
- * includePath – array of include directories to search (can contain references to named directories)
-   * For build directories of other projects we could use some special syntax like ${project:payroll:buildDir} and ${project:payroll:includePath} which can also be included (Not yet in used)
- * objlib - Name of library for compiled object (if not specified defaults to *CURLIB)
- * tgtccsid - Target CCSID (if not specified defaults to JOB CCSID)
- * preUsrlibl - Libraries to add before USRLIBL (can contain references to named libraries)
- * postUsrlibl - Libraries to add after USRLIBL (can contain references to named libraries)
- * curlib - connection will have that set as its CURLIB in the LIBL.  Note that if objlib is not specified, then this will also serve as the objlib
- * setIBMiEnvCmd – array of CL to run when the Rest Portal or Build job begins.  This can include ADDENVVAR, OVRxxx. SETASPGRP etc.
- * repository  - git repository
- * license – license for this project
- * extensions – any software vendor can extend the metadata with attributes that are useful to the functionality they provide 
- * uses – (not yet in use): prerequisite projects (note that 2 projects might use each other and infinite loops need to be avoided)
-  * Include path will be appended to
-  * Large companies may have multiple versions of the project at different levels (core, regional, country, district).  These versions can be at distinct levels (tag in  git)
-  * library list adjusted from pre-requisite projects 
- * Project-name$tag:tag-value
-   * I.e. acme/core$tag:1.53
- * installProjectScript – (not yet in use): shell script that will be run in synchronized buildDir to do one-time setup of the IBM i.  This could include creating libraries and compiling CL programs for setup and build.
+  * version – version of this file format, used for migration purposes 
+  * description - Description of project
+  * includePath – array of include directories to search (can contain references to named directories)
+    * For build directories of other projects we could use some special syntax like ${project:payroll:buildDir} and ${project:payroll:includePath} which can also be included (Not yet in used)
+  * objlib - Name of library for compiled object (if not specified defaults to *CURLIB)
+  * tgtccsid - Target CCSID (if not specified defaults to JOB CCSID)
+  * preUsrlibl - Libraries to add before USRLIBL (can contain references to named libraries)
+  * postUsrlibl - Libraries to add after USRLIBL (can contain references to named libraries)
+  * curlib - connection will have that set as its CURLIB in the LIBL.  Note that if objlib is not specified, then this will also serve as the objlib
+  * setIBMiEnvCmd – array of CL to run when the Rest Portal or Build job begins.  This can include ADDENVVAR, OVRxxx. SETASPGRP etc.
+  * repository  - git repository
+  * license – license for this project
+  * extensions – any software vendor can extend the metadata with attributes that are useful to the functionality they provide 
+  * uses – (not yet in use): prerequisite projects (note that 2 projects might use each other and infinite loops need to be avoided)
+    * Include path will be appended to
+    * Large companies may have multiple versions of the project at different levels (core, regional, country, district).  These versions can be at distinct levels (tag in  git)
+    * library list adjusted from pre-requisite projects 
+    * Project-name$tag:tag-value
+      * I.e. acme/core$tag:1.53
+  * installProjectScript – (not yet in use): shell script that will be run in synchronized buildDir to do one-time setup of the IBM i.  This could include creating libraries and compiling CL programs for setup and build.
 
 ##### Example iproj.json
 In this example we have a project with the description of Payroll application for ACME which has a variable named accounting whose value is used for the object library and the is set as CURLIB and which appears at the beginning of the USRLIBL followed by ACMEUTIL.  The library whose name is the value of the variable tax is at the end of the USER portion of the LIBL.  Include files are searched for in the the subdirectory prototypes.   To initialize the environment, the SETUP program in the &accounting library name is called.  ARCAD tooling is storing an additional attribute for the libraryPrefix which their tooling uses. 
@@ -153,15 +153,16 @@ In this example we have a project with the description of Payroll application�
 * The attributes specified in iproj.json hold true for all subdirectories by default
 * If a subdirectory wants to override the object library or target CCSID, they can use the .ibmi.json  file in that subdirectory
 * A .ibmi.json file can occur in any directory within a project including the root.  It specifies which OBJLIB and TGTCCSID should be used when compiling the source within this directory
-* objlib specifies the name of the environment variable containing the name of the target library in which to build objects.  
-* tgtCcsid specifies the target EBCDIC CCSID for compilers to use as TGTCCSID
-* For each source stream file we don’t need the following
-  * Member source type can be derived from file extension, i.e. name.rpgle
-  * Target object type can be derived from the extension prefix if it is not the default.  I.e. the default for RPGLE members is to be compiled to MODULES but if they are compiled to PGM then the name becomes name.pgm.rpgle
+  * objlib specifies the name of the environment variable containing the name of the target library in which to build objects.  This is optional and if not specified, the value of parent directory .ibmi.json are used. If none of those are specified, the iproj.json objlib attribute is used.  If no objlib is specified in the parent directories then the *CURLIB of the job is used.  If the *CURLIB is desired, then an explicity value of `*CURLIB` should be used.
+  * tgtCcsid specifies the target EBCDIC CCSID for compilers to use as TGTCCSID
+  * For each source stream file we don’t need the following
+    * Member source type can be derived from file extension, i.e. name.rpgle
+    * Target object type can be derived from the extension prefix if it is not the default.  I.e. the default for RPGLE members is to be compiled to MODULES but if they are compiled to PGM then the name becomes name.pgm.rpgle
 Or name.srvpgm.sqlrpgle
-* Member text can be specified on the IFS files as OBJATR – however they cannot be specified in the linux or Windows files systems nor can it be stored in git.  It can be specified within the sourceAttributes tag or as long names of the form `<objname> - <descriptive text>.<membertype>`  i.e. MYMOD- Module_containing_cool_stuff.rpgle
-* However this long name will affect include references in source and some customers may object to it in the name, so it can be stored in a special comment beginning with %TEXT in the first 20 lines of the source
+    * Member text can be specified on the IFS files as OBJATR – however they cannot be specified in the linux or Windows files systems nor can it be stored in git.  It can be specified in long names of the form `<objname> - <descriptive text>.<membertype>`  i.e. MYMOD-Module_containing_cool_stuff.rpgle
+    * However this long name will affect include references in source and some customers may object to it in the name, so it can be stored in a special comment beginning with %TEXT in the first 20 lines of the source
 
+Here is an example of the .ibmi.json file
 ```json
 {
     "version":"0.0.1",
@@ -172,7 +173,8 @@ Or name.srvpgm.sqlrpgle
 }
 ```
 
-The objlib is a variable L01 that can be set at build time and the EBCDIC CCSID that the source will be compiled in will be the CCSID of the current JOB.
+The objlib is a variable L01 that can be set at build time. This allows different directories to compile into different object libraries.
+The EBCDIC CCSID that the source will be compiled in will be the CCSID of the current JOB.
 
 Below is the schema for the .ibmi.json file.
 
