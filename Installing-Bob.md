@@ -23,7 +23,7 @@ Soon Bob will be a simple yum install, but in the meantime, you can go to the ht
 Then using ssh or QP2TERM just cd into that directory and run this command.  Of course, you should use the name of the rpm file that you uploaded to that directory.
 
 ```shell
-rpm -i bob-2.2.1-0.ibmi7.4.ppc64.rpm
+rpm -i bob-2.2.2-0.ibmi7.4.ppc64.rpm
 ```
 
 Bob will now be installed into the `/QOpenSys/pkgs/lib/bob` directory. Links will be created from the `/QOpenSys/pkgs/lib\bin` directory which is now in your path, to the necessary executables.  Most notably the `makei` script.
