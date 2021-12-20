@@ -59,7 +59,7 @@ Now that everything is installed and configured, let's build a sample project.
 
 1. You should see output similar to this.
 ```shell
-   makei all
+ $ makei all
    makei: Reading from iproj.json
 ......objlib: BOBTEST
 ......curlib: BOBTEST
