@@ -26,7 +26,7 @@ Then using ssh or QP2TERM just cd into that directory and run this command.  Of 
 rpm -i bob-2.2.2-0.ibmi7.4.ppc64.rpm
 ```
 
-Bob will now be installed into the `/QOpenSys/pkgs/lib/bob` directory. Links will be created from the `/QOpenSys/pkgs/lib\bin` directory which is now in your path, to the necessary executables.  Most notably the `makei` script.
+Bob will now be installed into the `/QOpenSys/pkgs/lib/bob` directory. Links will be created from the `/QOpenSys/pkgs/lib/bin` directory which is now in your path, to the necessary executables.  Most notably the `makei` script.
 
 
 ## Build the sample project
