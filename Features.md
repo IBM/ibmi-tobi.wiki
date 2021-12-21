@@ -37,3 +37,43 @@ These IBM i object types are currently supported.
 | *QMQRY      | - |
 | *SRVPGM     | - |
 | *WSCST      | - |
+
+## Support CL pseudo-source
+The following object types are supported as pseudo-source.  
+The CL command to create the object is stored in a file with the given extension.  
+
+| Object Type | Object Attribute |
+|:------------|:-----------------|
+| *CMD        | - |
+| *FILE       | DSPF, LF, PF, PRTF |
+| *MENU       | UIM |
+| *MODULE     | C, CLLE, RPGLE, SQLC, SQLRPGLE |
+| *PGM        | - |
+| *PNLGRP     | - |
+| *QMQRY      | - |
+| *SRVPGM     | - |
+| *WSCST      | - |
+
+
+## Support SQL pseudo-source
+
+The following SQL types are supported as pseudo-source.  
+The set of SQL commands to create the object is stored in a file
+with the given extension.  Typically it is just the CREATE OR REPLACE command, but for example 
+for TABLE, you would also want to include any ALTER TABLE commands as well.  Other ancillary 
+commands needed to complete creation like LABEL ON should also be in the same source file. 
+
+| SQL Type | QSYS Object | File Extension | SQL COMMAND |
+|:---------|:------------|:---------------|:------------|
+| TABLE    | *FILE   | .TABLE | CREATE OR REPLACE TABLE |
+| VIEW     | *FILE   | .VIEW  | CREATE OR REPLACE VIEW |
+| PROCEDURE| *PGM    | .SQLPRC | CREATE OR REPLACE PROCEDURE |
+| FUNCTION | *SRVPGM | .SQLUDF | CREATE OR REPLACE FUNCTION |
+| FUNCTION | *SRVPGM | .SQLUDT | CREATE OR REPLACE FUNCTION |
+| TRIGGER  | *PGM    | .SQLTRG | CREATE OR REPLACE TRIGGER |
+| ALIAS    | *FILE   | .SQLALIAS | CREATE OR REPLACE ALIAS |
+| SEQUENCE | *DTAARA | .SQLSEQ | CREATE OR REPLACE SEQUENCE | 
+|          |         | .SQLPERM | |
+|          |         | .SQLMASK | |
+
+
