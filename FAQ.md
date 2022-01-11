@@ -6,8 +6,30 @@
 find DIRECTORY -exec touch -d "2 days ago" {} +
 ```
 Where DIRECTORY is the IFS directory containing your source.
-If you know the oldest object, which you can find via 'ls -lt /QSYS.LIB/MYLIB.LIB' etc.
+If you know the oldest object, which you can find via 'ls -ltr /QSYS.LIB/MYLIB.LIB' etc.
 You could then do:
 ```
 find DIRECTORY -exec touch -d "$(date -R -r /QSYS.LIB/MYLIB.LIB/OLDESTOBJ.PGM)" {} +
+```
+so for example
+```
+-bash-5.1$ ls -ltr /QSYS.LIB/BOBBUILD1.LIB | head -n 2
+total 11920
+drwx---rwx 2 reinhard 0  20480 Oct  8 17:35 SAMREF.FILE
+```
+and then I go to my source directory and run
+```
+-bash-5.1$ find . -exec touch -d "$(date -R -r /QSYS.LIB/BOBBUILD1.LIB/SAMREF.FILE)" {} +
+-bash-5.1$ ls -l
+total 40
+-rwx------ 1 reinhard labusers  178 Oct  8 17:35 FVAT.BND
+-rwx------ 1 reinhard labusers  230 Oct  8 17:35 Rules.mk
+-rwx------ 1 reinhard labusers 1118 Oct  8 17:35 VAT.RPGLEINC
+-rwx------ 1 reinhard labusers 2170 Oct  8 17:35 VAT300.RPGLE
+-rwx------ 1 reinhard labusers  689 Oct  8 17:35 VATDEF.PF
+```
+Or to combine it into a single command
+```
+-bash-5.1$ find . -exec touch -d "$(date -R -r /QSYS.LIB/BOBBUILD1.LIB/$(ls -tr /QSYS.LIB/BOBBUILD1.LIB | head -n 1))" {
+} +
 ```
