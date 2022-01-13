@@ -37,6 +37,7 @@ These IBM i object types are currently supported.
 | *QMQRY      | - |
 | *SRVPGM     | - |
 | *WSCST      | - |
+A few notes of interest.  
 
 ## Support CL pseudo-source
 The following object types are supported as pseudo-source.  
