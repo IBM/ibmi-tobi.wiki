@@ -45,8 +45,16 @@ Information for a project that will vary per deployment and so should not be har
 * postUsrlibl - Libraries to add after USRLIBL (can contain references to named libraries)
 * curlib - connection will have that set as its CURLIB in the LIBL.  Note that if objlib is not specified, then this will also serve as the objlib
 * setIBMiEnvCmd – array of CL to run when the Rest Portal or Build job begins.  This can include ADDENVVAR, OVRxxx. SETASPGRP etc.
+* buildCommand- PASE command line used to build this entire project.  The following substitution variables are supported:
+  * {filename} resolves to the base file name being edited.
+  * {path} resolves to the full IFS path corresponding to the source in the editor.
+  * {host} resolves to the IBM i hostname.
+  * {usrprf} the user profile that the command will be executed under.
+  * {branch} resolves to the name of the current git branch if this project is managed by git.
+* compileCommand - PASE command line used to compile a specific source file in this project. The same substitution parameters as in the buildCommand are supported.
 * repository  - git repository
 * license – license for this project
+* extensions – any software vendor can extend the metadata with attributes that are useful to the functionality they provide
 * uses – (not yet in use): prerequisite projects (note that 2 projects might use each other and infinite loops need to be avoided)
   * Include path will be appended to
   * Large companies may have multiple versions of the project at different levels (core, regional, country, district).  These versions can be at distinct levels (tag in  git)
@@ -131,11 +139,19 @@ Information for a project that will vary per deployment and so should not be har
                 "type": "string"
             }
         },
-        "queries": {
-            "type": "array",
-            "description": "list of queries on the QSYS and IFS files systems that are convenient for the developer of this project",
+                "buildCommand": {
+            "type": "string",
+            "description": "PASE command line used to build this entire project.  The following substitution variables are supported:\n {filename} resolves to the base file name being edited.\n {path} resolves to the full IFS path corresponding to the source in the editor.\n {host} resolves to the IBM i hostname.\n {usrprf} the user profile that the command will be executed under.\n {branch} resolves to the name of the current git branch if this project is managed by git."
+        },
+        "compileCommand": {
+            "type": "string",
+            "description": "PASE command line used to compile a specific source file in this project. The following substitution variables are supported:\n {filename} resolves to the base file name being edited.\n {path} resolves to the full IFS path corresponding to the source in the editor.\n {host} resolves to the IBM i hostname.\n {usrprf} the user profile that the command will be executed under.\n {branch} resolves to the name of the current git branch if this project is managed by git."
+        },
+        "extensions": {
+            "type": "object",
+            "description": "attributes used by external software vendors to provide additional functionality",
             "items": {
-                "type": "string"
+                "type": "object"
             }
         }
     }
