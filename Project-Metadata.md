@@ -26,45 +26,46 @@ Information for a project that will vary per deployment and so should not be har
 * Userid
 * (note that the password or private key is stored in a secure location depending on the development platform)
 * IFS build directory
-* Variables (can be used to name libraries for the object library or library list, or directories for the include path).  This allows the same project definition to target a different build library from one developer to another.  It would also allow Bob to be used in CI/CD pipelines.  Before invoke a Bob build, an environment variable should be set with the same name as the Bob variable and with the desired value for that build.  So if the iproj.json said to use &objlib1 for the OBJLIB for compiles within a directory and settings.json defined &objlib1 to be PROJ_QA  then the environment variable objlib1 would be set to “PROJ_QA” before invoking the build command.  Within the build shell script the value could be referenced via &objlib1.  Similarly the CI/CD mechanisms can set up  directories and object libraries using the exact same environment variable names. 
+* Variables (can be used to name libraries for the object library or library list, or directories for the include path).  This allows the same project definition to target a different build library from one developer to another.  It would also allow Bob to be used in CI/CD pipelines.  Before invoke a Bob build, an environment variable should be set with the same name as the Bob variable and with the desired value for that build.  So if the iproj.json said to use &objlib1 for the OBJLIB for compiles within a directory and the PASE command `export objlib1=PROJ_QA1` is run,  then the environment variable objlib1 would be set to “PROJ_QA” before invoking the build command.  Within the build shell script the value could be referenced via &objlib1.  Similarly the CI/CD mechanisms can set up  directories and object libraries using the exact same environment variable names. 
 * Tooling like RDi might provide a UI to edit these values.
 
 #### For a project
 
-* The project will be referred to by its relative path including the workspace root (which by convention should be the git repository name)
+* The project will be referred to by its relative path
 * This metadata is specified in a iproj.json file in the root directory of the project
 * Even an empty iproj.json file will mark a directory as a project.  
-* Projects cannot be nested, only the ancestor directory containing the iproj.json will be considered a project"{
-* version – version of this file format, used for migration purposes 
-* description - Description of project
-* includePath – array of include directories to search (can contain references to named directories)
-  * For build directories of other projects we could use some special syntax like ${project:payroll:buildDir} and ${project:payroll:includePath} which can also be included (Not yet in used)
-* objlib - Name of library for compiled object (if not specified defaults to *CURLIB)
-* tgtccsid - Target CCSID (if not specified defaults to JOB CCSID)
-* preUsrlibl - Libraries to add before USRLIBL (can contain references to named libraries)
-* postUsrlibl - Libraries to add after USRLIBL (can contain references to named libraries)
-* curlib - connection will have that set as its CURLIB in the LIBL.  Note that if objlib is not specified, then this will also serve as the objlib
-* setIBMiEnvCmd – array of CL to run when the Rest Portal or Build job begins.  This can include ADDENVVAR, OVRxxx. SETASPGRP etc.
-* buildCommand- PASE command line used to build this entire project.  The following substitution variables are supported:
-  * {filename} resolves to the base file name being edited.
-  * {path} resolves to the full IFS path corresponding to the source in the editor.
-  * {host} resolves to the IBM i hostname.
-  * {usrprf} the user profile that the command will be executed under.
-  * {branch} resolves to the name of the current git branch if this project is managed by git.
-* compileCommand - PASE command line used to compile a specific source file in this project. The same substitution parameters as in the buildCommand are supported.
-* repository  - git repository
-* license – license for this project
-* extensions – any software vendor can extend the metadata with attributes that are useful to the functionality they provide
-* uses – (not yet in use): prerequisite projects (note that 2 projects might use each other and infinite loops need to be avoided)
-  * Include path will be appended to
-  * Large companies may have multiple versions of the project at different levels (core, regional, country, district).  These versions can be at distinct levels (tag in  git)
-  * library list adjusted from pre-requisite projects 
-* Project-name$tag:tag-value
-  * I.e. acme/core$tag:1.53
-* installProjectScript – (not yet in use): shell script that will be run in synchronized buildDir to do one-time setup of the IBM i.  This could include creating libraries and compiling CL programs for setup and build.
+* Projects cannot be nested, only the ancestor directory containing the iproj.json will be considered a project
+* Attributes
+  * version – version of this file format, used for migration purposes 
+  * description - Description of project
+  * includePath – array of include directories to search (can contain references to named directories)
+    * For build directories of other projects we could use some special syntax like ${project:payroll:buildDir} and ${project:payroll:includePath} which can also be included (Not yet in used)
+  * objlib - Name of library for compiled object (if not specified defaults to *CURLIB)
+  * tgtccsid - Target CCSID (if not specified defaults to JOB CCSID)
+  * preUsrlibl - Libraries to add before USRLIBL (can contain references to named libraries)
+  * postUsrlibl - Libraries to add after USRLIBL (can contain references to named libraries)
+  * curlib - connection will have that set as its CURLIB in the LIBL.  Note that if objlib is not specified, then this will also serve as the objlib
+  * setIBMiEnvCmd – array of CL to run when the Rest Portal or Build job begins.  This can include ADDENVVAR, OVRxxx. SETASPGRP etc.
+  * buildCommand- PASE command line used to build this entire project.  The following substitution variables are supported:
+    * {filename} resolves to the base file name being edited.
+    * {path} resolves to the full IFS path corresponding to the source in the editor.
+    * {host} resolves to the IBM i hostname.
+    * {usrprf} the user profile that the command will be executed under.
+    * {branch} resolves to the name of the current git branch if this project is managed by git.
+  * compileCommand - PASE command line used to compile a specific source file in this project. The same substitution parameters as in the buildCommand are supported.
+  * repository  - git repository
+  * license – license for this project
+  * extensions – any software vendor can extend the metadata with attributes that are useful to the functionality they provide 
+  * uses – (not yet in use): prerequisite projects (note that 2 projects might use each other and infinite loops need to be avoided)
+    * Include path will be appended to
+    * Large companies may have multiple versions of the project at different levels (core, regional, country, district).  These versions can be at distinct levels (tag in  git)
+    * library list adjusted from pre-requisite projects 
+    * Project-name$tag:tag-value
+      * I.e. acme/core$tag:1.53
+  * installProjectScript – (not yet in use): shell script that will be run in synchronized buildDir to do one-time setup of the IBM i.  This could include creating libraries and compiling CL programs for setup and build.
 
-##### In this example we have
-
+##### Example iproj.json
+In this example we have a project with the description of Payroll application for ACME which has a variable named accounting whose value is used for the object library and the is set as CURLIB and which appears at the beginning of the USRLIBL followed by ACMEUTIL.  The library whose name is the value of the variable tax is at the end of the USER portion of the LIBL.  Include files are searched for in the the subdirectory prototypes.   To initialize the environment, the SETUP program in the &accounting library name is called.  ARCAD tooling is storing an additional attribute for the libraryPrefix which their tooling uses. 
 ```json
  {
     "version": "0.0.1",
@@ -76,7 +77,11 @@ Information for a project that will vary per deployment and so should not be har
     "postUsrlibl": "&tax",
     "setIBMiEnvCmd": ["CALL &accounting/SETUP"],
     "repository" : "https://github.com/acme/backoffice",
-    "dependencies" : "accounting/tax"
+    "extensions": {
+        "arcad": {
+            "libraryPrefix": "ARC"
+        }
+    }
 }
 ```
 
@@ -139,7 +144,7 @@ Information for a project that will vary per deployment and so should not be har
                 "type": "string"
             }
         },
-                "buildCommand": {
+        "buildCommand": {
             "type": "string",
             "description": "PASE command line used to build this entire project.  The following substitution variables are supported:\n {filename} resolves to the base file name being edited.\n {path} resolves to the full IFS path corresponding to the source in the editor.\n {host} resolves to the IBM i hostname.\n {usrprf} the user profile that the command will be executed under.\n {branch} resolves to the name of the current git branch if this project is managed by git."
         },
@@ -147,6 +152,7 @@ Information for a project that will vary per deployment and so should not be har
             "type": "string",
             "description": "PASE command line used to compile a specific source file in this project. The following substitution variables are supported:\n {filename} resolves to the base file name being edited.\n {path} resolves to the full IFS path corresponding to the source in the editor.\n {host} resolves to the IBM i hostname.\n {usrprf} the user profile that the command will be executed under.\n {branch} resolves to the name of the current git branch if this project is managed by git."
         },
+
         "extensions": {
             "type": "object",
             "description": "attributes used by external software vendors to provide additional functionality",
@@ -163,15 +169,16 @@ Information for a project that will vary per deployment and so should not be har
 * The attributes specified in iproj.json hold true for all subdirectories by default
 * If a subdirectory wants to override the object library or target CCSID, they can use the .ibmi.json  file in that subdirectory
 * A .ibmi.json file can occur in any directory within a project including the root.  It specifies which OBJLIB and TGTCCSID should be used when compiling the source within this directory
-* objlib specifies the name of the environment variable containing the name of the target library in which to build objects.  
-* tgtCcsid specifies the target EBCDIC CCSID for compilers to use as TGTCCSID
-* For each source stream file we don’t need the following
-  * Member source type can be derived from file extension, i.e. name.rpgle
-  * Target object type can be derived from the extension prefix if it is not the default.  I.e. the default for RPGLE members is to be compiled to MODULES but if they are compiled to PGM then the name becomes name.pgm.rpgle
+  * objlib specifies the name of the environment variable containing the name of the target library in which to build objects.  This is optional and if not specified, the value of parent directory .ibmi.json are used. If none of those are specified, the iproj.json objlib attribute is used.  If no objlib is specified in the parent directories then the *CURLIB of the job is used.  If the *CURLIB is desired, then an explicity value of `*CURLIB` should be used.
+  * tgtCcsid specifies the target EBCDIC CCSID for compilers to use as TGTCCSID
+  * For each source stream file we don’t need the following
+    * Member source type can be derived from file extension, i.e. name.rpgle
+    * Target object type can be derived from the extension prefix if it is not the default.  I.e. the default for RPGLE members is to be compiled to MODULES but if they are compiled to PGM then the name becomes name.pgm.rpgle
 Or name.srvpgm.sqlrpgle
-* Member text can be specified on the IFS files as OBJATR – however they cannot be specified in the linux or Windows files systems nor can it be stored in git.  It can be specified within the sourceAttributes tag or as long names of the form `<objname> - <descriptive text>.<membertype>`  i.e. MYMOD- Module_containing_cool_stuff.rpgle
-* However this long name will affect include references in source and some customers may object to it in the name, so it can be stored in a special comment beginning with %TEXT in the first 20 lines of the source
+    * Member text can be specified on the IFS files as OBJATR – however they cannot be specified in the linux or Windows files systems nor can it be stored in git.  It can be specified in long names of the form `<objname> - <descriptive text>.<membertype>`  i.e. MYMOD-Module_containing_cool_stuff.rpgle
+    * However this long name will affect include references in source and some customers may object to it in the name, so it can be stored in a special comment beginning with %TEXT in the first 20 lines of the source
 
+Here is an example of the .ibmi.json file
 ```json
 {
     "version":"0.0.1",
@@ -182,7 +189,8 @@ Or name.srvpgm.sqlrpgle
 }
 ```
 
-The objlib is a variable L01 that can be set at build time and the EBCDIC CCSID that the source will be compiled in will be the CCSID of the current JOB.
+The objlib is a variable L01 that can be set at build time. This allows different directories to compile into different object libraries.
+The EBCDIC CCSID that the source will be compiled in will be the CCSID of the current JOB.
 
 Below is the schema for the .ibmi.json file.
 

@@ -61,5 +61,13 @@ alternatively you can use SQL
 ```SQL
 CALL QSYS2.SET_PASE_SHELL_INFO('*CURRENT', '/QOpenSys/pkgs/bin/bash')
 ```
+## Use internet time server to keep timestamps in sync
+Bob uses gmake which compares the timestamps of source and their compiled objects to determine exactly what needs to get compiled.  If you are synchronizing your source to IFS from your IDE or PC workspace, it is important that they agree on what time it is.  The following commands can be used to set up the NTP server to synchronize clocks to an internet server.
+
+```CL
+CHGNTPA RMTSYS('0.us.pool.ntp.org') POLLITV(1)
+STRTCPSVR SERVER(*NTP) NTPSRV(*CLIENT)
+```
+The first command says to synchronize with a specific server.  You can find a local server here https://www.ntppool.org/zone/@ if you don't have one in your shop.
 
 Installation of IBM i prerequisites are now complete. :-)

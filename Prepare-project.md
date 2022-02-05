@@ -2,7 +2,7 @@
 
 This page describes the steps you take to get source code onto your PC, define it to RDi as a project, and configure Bob build settings.  It only applies if Bob is being used with RDi.
 
-*Note* the latest support works better with an iproj.json file defining the project.  More information on the new metadata format will be added soon.
+*Note* the latest support works better with an iproj.json file defining the project.  More information on the new metadata format is [here](project-metadata).
 
 <!-- TOC depthFrom:2 -->
 

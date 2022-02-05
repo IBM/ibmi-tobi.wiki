@@ -23,10 +23,10 @@ Soon Bob will be a simple yum install, but in the meantime, you can go to the ht
 Then using ssh or QP2TERM just cd into that directory and run this command.  Of course, you should use the name of the rpm file that you uploaded to that directory.
 
 ```shell
-rpm -i bob-2.1.8-0.ibmi7.4.ppc64.rpm
+rpm -i bob-2.2.2-0.ibmi7.4.ppc64.rpm
 ```
 
-Bob will now be installed into the `/QOpenSys/pkgs/lib/bob` directory. Links will be created fromt he `/QOpenSys/pkgs/lib\bin` directory which is now in your path, to the necessary executables.  Most notably the `makei` script.
+Bob will now be installed into the `/QOpenSys/pkgs/lib/bob` directory. Links will be created from the `/QOpenSys/pkgs/lib/bin` directory which is now in your path, to the necessary executables.  Most notably the `makei` script.
 
 
 ## Build the sample project
@@ -58,9 +58,8 @@ Now that everything is installed and configured, let's build a sample project.
    ```
 
 1. You should see output similar to this.
-
-   ```shell
-   makei all
+```shell
+ $ makei all
    makei: Reading from iproj.json
 ......objlib: BOBTEST
 ......curlib: BOBTEST
@@ -72,10 +71,10 @@ Now that everything is installed and configured, let's build a sample project.
 Generating makefile for build variables at /tmp/tmp.BN1W6w3Vl8
 
 >> make -k BUILDVARSMKPATH=/tmp/tmp.BN1W6w3Vl8 COLOR_TTY=false -f /QOpenSys/pkgs/lib/bob/Makefile all
-=== Creating PF [SAMREF.PF]
-CRTFRMSTMF/crtfrmstmf obj(BOBBUILD2/SAMREF) cmd(CRTPF) srcstmf('/home/REINHARD/bob3/bob-recursive-example/common/SAMREF.PF') parms('AUT() DLTPCT(*NONE) OPTION(*EVENTF *SRC *LIST) REUSEDLT(*NO) SIZE() TEXT('''')')
+>> === Creating PF [SAMREF.PF]
+>> CRTFRMSTMF/crtfrmstmf obj(BOBBUILD2/SAMREF) cmd(CRTPF) srcstmf('/home/REINHARD/bob3/bob-recursive-example/common/SAMREF.PF') parms('AUT() DLTPCT(*NONE) OPTION(*EVENTF *SRC *LIST) REUSEDLT(*NO) SIZE() TEXT('''')')
+```
 
-   ```
-* all of the output is stored in `logs/output.log`
-* all of the job logs are gathered in 'logs/joblog.json` and can be viewed with any JSON viewer
+* all of the output is stored in `.logs/output.log`
+* all of the job logs are gathered in '.logs/joblog.json` and can be viewed with any JSON viewer
 * the event files for all compiles are gathered under the `.evfevent` directory
