@@ -20,7 +20,7 @@ Since Bob v2, we require additional packages to be installed on the IBM i as the
 
 In Bob v1, we install `Bob` by putting all the `Bob` files under `/Build/Bob` and point to it in the makefiles we create for the project.
 
-In Bob v2, we provide the `RPM` package to specify the dependencies and install `Bob` into the system Path automatically. 
+In Bob v2, we provide the `RPM` package to specify the dependencies and install `Bob` into the system path automatically. 
 
 [More on the install instructions](https://github.com/IBM/ibmi-bob/wiki/Installing-Bob)
 
@@ -36,7 +36,7 @@ Since Bob v2, we don't create the `Makefile` anymore and we can define a project
 
 - `Rules.mk`: in this file, we specifies the structure of the project (i.e. subdirectories) and the object to be created as well as their dependencies. `Bob` will load those files dynamically and create a single `Makefile` for the `make` program to deal with the dependency relations. [More on creating Rule.mk](https://github.com/IBM/ibmi-bob/wiki/%5BWIP%5D-Create-Rules.mk)
 
-- `.ibmi.json`: in this file, we allow developper to override configurations such as target CCSID and object library for the containing directory and its subdirectories.  [More on the directory level metadata .ibmi.json](https://github.com/IBM/ibmi-bob/wiki/Project-Metadata#directory-level-metadata)
+- `.ibmi.json`: in this file, we allow developer to override configurations such as target CCSID and object library for the containing directory and its subdirectories.  [More on the directory level metadata .ibmi.json](https://github.com/IBM/ibmi-bob/wiki/Project-Metadata#directory-level-metadata)
 
 A sample project for Bob v2 can be found at [edmundreinhardt/bob-recursive-example](https://github.com/edmundreinhardt/bob-recursive-example).
 
@@ -49,7 +49,7 @@ In Bob v2, we have the following logs:
 - all the make output goes to the `stdout`
 
 - all of the compiler output is stored in `.logs/output.log`
-- all of the job logs are gathered in '.logs/joblog.json` and can be viewed with any JSON viewer
+- all of the job logs are gathered in `.logs/joblog.json` and can be viewed with any JSON viewer
 - the event files for all compiles are gathered under the `.evfevent` directory
 
 
@@ -70,18 +70,36 @@ In Bob v1, we use the build settings file `.buildsettings` to setup the client t
 
 Since Bob v2, we support compiling a single file using `makei -z {filename}`.
 
+## Building the contents of single directory
 
+Since Bob v2, we support building everything within a directory using  `makei dir_{directoryname}`.
 
-## New Object Types [WIP]
+## New Object Types
 
-| Object Type | Object Attribute               |
-| ----------- | ------------------------------ |
-| *CMD        | -                              |
-| *FILE       | DSPF, LF, PF, PRTF             |
-| *MENU       | UIM                            |
-| *MODULE     | C, CLLE, RPGLE, SQLC, SQLRPGLE |
-| *PGM        | -                              |
-| *PNLGRP     | -                              |
-| *QMQRY      | -                              |
-| *SRVPGM     | -                              |
-| *WSCST      | -                              |
+The following object types are supported as pseudo-source.  
+The CL command to create the object is stored in a file with the given extension.  
+
+| Object Type | File Extension | CL Command |
+|:------------|:---------------|:-----------|
+| *MSGF       | .MSGF | CRTMSGF + ADDMSGD |
+| *BNDDIR     | .BNDDIR | CRTBNDDIR |
+| *SRVPGM     | .ILESRVPGM | CRTSRVPGM |
+
+## Support SQL pseudo-source
+
+The following SQL types are supported as pseudo-source.  
+The set of SQL commands to create the object is stored in a file
+with the given extension.  Typically it is just the CREATE OR REPLACE command, but for example 
+for TABLE, you would also want to include any ALTER TABLE commands as well.  Other ancillary 
+commands needed to complete creation like LABEL ON should also be in the same source file. 
+
+| SQL Type | QSYS Object | File Extension | SQL COMMAND |
+|:---------|:------------|:---------------|:------------|
+| TABLE    | *FILE   | .TABLE | CREATE OR REPLACE TABLE |
+| VIEW     | *FILE   | .VIEW  | CREATE OR REPLACE VIEW |
+| PROCEDURE| *PGM    | .SQLPRC | CREATE OR REPLACE PROCEDURE |
+| FUNCTION | *SRVPGM | .SQLUDF | CREATE OR REPLACE FUNCTION |
+| FUNCTION | *SRVPGM | .SQLUDT | CREATE OR REPLACE FUNCTION |
+| TRIGGER  | *PGM    | .SQLTRG | CREATE OR REPLACE TRIGGER |
+| ALIAS    | *FILE   | .SQLALIAS | CREATE OR REPLACE ALIAS |
+| SEQUENCE | *DTAARA | .SQLSEQ | CREATE OR REPLACE SEQUENCE |

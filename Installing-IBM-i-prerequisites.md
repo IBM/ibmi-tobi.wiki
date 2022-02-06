@@ -48,7 +48,7 @@ To start the server:
 
 ### Make Bash the default shell
 
-SSH's default shell on the IBM i is the Bourne shell (_see:_ [_IBM PASE for i shells and utilities V7R2_](https://www.ibm.com/support/knowledgecenter/en/ssw_ibm_i_72/rzalf/rzalfpase.htm)).  We recommend changing this to the [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell, because Bash is more user-friendly and feature rich.  Changing shells on IBM i is described [here](https://ibmi-oss-docs.readthedocs.io/en/latest/troubleshooting/SETTING_BASH.html).
+SSH's default shell on the IBM i is the Bourne shell (_see:_ [_IBM PASE for i shells and utilities V7R4_](https://www.ibm.com/support/knowledgecenter/en/ssw_ibm_i_74/rzalf/rzalfpase.htm)).  We recommend changing this to the [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell, because Bash is more user-friendly and feature rich.  Changing shells on IBM i is described [here](https://ibmi-oss-docs.readthedocs.io/en/latest/troubleshooting/SETTING_BASH.html).
 To do this, run the following command, the first line is only necessary if chsh is not already installed.
 
 ```shell

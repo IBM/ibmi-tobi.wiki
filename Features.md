@@ -40,6 +40,7 @@ These IBM i object types are currently supported.
 A few notes of interest.  
 
 ## Support CL pseudo-source
+
 The following object types are supported as pseudo-source.  
 The CL command to create the object is stored in a file with the given extension.  
 
@@ -48,9 +49,6 @@ The CL command to create the object is stored in a file with the given extension
 | *MSGF       | .MSGF | CRTMSGF + ADDMSGD |
 | *BNDDIR     | .BNDDIR | CRTBNDDIR |
 | *SRVPGM     | .ILESRVPGM | CRTSRVPGM |
-| *DTA     | .DTA | ? |
-| *TRG     | .SYSTRG | ? |
-
 
 ## Support SQL pseudo-source
 
@@ -69,8 +67,4 @@ commands needed to complete creation like LABEL ON should also be in the same so
 | FUNCTION | *SRVPGM | .SQLUDT | CREATE OR REPLACE FUNCTION |
 | TRIGGER  | *PGM    | .SQLTRG | CREATE OR REPLACE TRIGGER |
 | ALIAS    | *FILE   | .SQLALIAS | CREATE OR REPLACE ALIAS |
-| SEQUENCE | *DTAARA | .SQLSEQ | CREATE OR REPLACE SEQUENCE | 
-|          |         | .SQLPERM | ? |
-|          |         | .SQLMASK | ?  |
-
-
+| SEQUENCE | *DTAARA | .SQLSEQ | CREATE OR REPLACE SEQUENCE |
