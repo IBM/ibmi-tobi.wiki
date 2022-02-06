@@ -24,20 +24,39 @@ Obviously, we think Bob is pretty great.  But, in fairness, there are some chall
 
 ## Supported object types
 
-These IBM i object types are currently supported.
+These IBM i source types can be compiled directly from the IFS
 
-| Object Type | Object Attribute |
+| Object Type | File Extension |
 |:------------|:-----------------|
-| *CMD        | - |
-| *FILE       | DSPF, LF, PF, PRTF |
-| *MENU       | UIM |
+| *CMD        | .CMDSRC |
 | *MODULE     | C, CLLE, RPGLE, SQLC, SQLRPGLE |
-| *PGM        | - |
-| *PNLGRP     | - |
-| *QMQRY      | - |
-| *SRVPGM     | - |
-| *WSCST      | - |
-A few notes of interest.  
+| *PGM        | .PGM.RPGLE, .PGM.SQLRPGLE, PGM.C, .PGM.CLLE  |
+| *SRVPGM     | .BND |
+
+Note:
+
+* to make it unambiguous whether a source file is to be compiled into a PGM or MODULE, the PGM source has .PGM.<srctype> as its file extension
+* it is very easy to build SRVPGM using binder source.  Simply have a rule like
+  * CUSTOMER.SRVPGM: $(d)/CUSTOMER.BND A.MODULE B.MODULE
+
+
+These older IBM i source types are compiled directly from the IFS using the CRTFRMSTMF open source project that copies the source to QTEMP/QSOURCE before compiling and then fixes the EVENTF members to point to the original IFS source
+
+| Object Type | File Extension |
+|:------------|:-----------------|
+| *CMD        | .CMDSRC |
+| *FILE       | .DSPF, .LF, .PF, .PRTF |
+| *MENU       | .MENU |
+| *MODULE     | .C, .CLLE, .RPGLE, .SQLC, .SQLRPGLE |
+| *PGM        | .RPG |
+| *PNLGRP     | .PNLGRP |
+| *QMQRY      | .SQL |
+| *SRVPGM     | .BND |
+| *WSCST      | .WSCST |
+
+Note:
+
+* OPM COBOL .CBL cannot be supported because the OPM COBOL compiler calls RCLRSC which cannot be run from PASE
 
 ## Support CL pseudo-source
 
@@ -46,9 +65,14 @@ The CL command to create the object is stored in a file with the given extension
 
 | Object Type | File Extension | CL Command |
 |:------------|:---------------|:-----------|
-| *MSGF       | .MSGF | CRTMSGF + ADDMSGD |
-| *BNDDIR     | .BNDDIR | CRTBNDDIR |
+| *MSGF       | .MSGF      | CRTMSGF + ADDMSGD |
+| *BNDDIR     | .BNDDIR    | CRTBNDDIR |
+| *PGM        | .ILEPGM    | CRTPGM |
 | *SRVPGM     | .ILESRVPGM | CRTSRVPGM |
+
+Note:
+
+* this provides a second way of creating programs and service programs using the .ILEPGM and .ILESRVPGM file types.  This gives a high degree of customization in that you can specify any and all parameters on the command and even additional commands.  But it is more work than the simple dependency line needed when building from binder source.
 
 ## Support SQL pseudo-source
 
@@ -68,3 +92,5 @@ commands needed to complete creation like LABEL ON should also be in the same so
 | TRIGGER  | *PGM    | .SQLTRG | CREATE OR REPLACE TRIGGER |
 | ALIAS    | *FILE   | .SQLALIAS | CREATE OR REPLACE ALIAS |
 | SEQUENCE | *DTAARA | .SQLSEQ | CREATE OR REPLACE SEQUENCE |
+
+Generic SQL statements with file extension .SQL are executed using RUNSQLSTM
