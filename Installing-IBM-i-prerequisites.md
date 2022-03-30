@@ -8,6 +8,8 @@ Some software needs to be installed on the IBM i before Bob can be used to compi
 - [Install IBM i Open Source Technologies](#install-ibm-i-open-source-technologies)
 - [Ensure the SSH daemon is running](#ensure-the-ssh-daemon-is-running)
 - [Make Bash the default shell](#make-bash-the-default-shell)
+- [Used internet time server to keep timestamps in sync](#use-internet-time-server-to-keep-timestamps-in-sync)
+- [ILE RPG prerequisites](#ile-rpg-prerequisites)
 
 <!-- /TOC -->
 
@@ -61,7 +63,7 @@ alternatively you can use SQL
 ```SQL
 CALL QSYS2.SET_PASE_SHELL_INFO('*CURRENT', '/QOpenSys/pkgs/bin/bash')
 ```
-## Use internet time server to keep timestamps in sync
+### Use internet time server to keep timestamps in sync
 Bob uses gmake which compares the timestamps of source and their compiled objects to determine exactly what needs to get compiled.  If you are synchronizing your source to IFS from your IDE or PC workspace, it is important that they agree on what time it is.  The following commands can be used to set up the NTP server to synchronize clocks to an internet server.
 
 ```CL
@@ -70,4 +72,7 @@ STRTCPSVR SERVER(*NTP) NTPSRV(*CLIENT)
 ```
 The first command says to synchronize with a specific server.  You can find a local server here https://www.ntppool.org/zone/@ if you don't have one in your shop.
 
+
+### ILE RPG prerequisites
+Even though the ILE RPG source is now stored in stream files in the IFS that could be encoded in Unicode or ASCII, it will have to be compiled in EBCDIC.  The TGTCCSID parameter is used for this mapping and the IBM i OS and PTF levels for this support are documented [here](https://www.ibm.com/support/pages/node/1108071).
 Installation of IBM i prerequisites are now complete. :-)
