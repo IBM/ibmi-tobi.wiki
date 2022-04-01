@@ -75,4 +75,6 @@ The first command says to synchronize with a specific server.  You can find a lo
 
 ### ILE RPG prerequisites
 Even though the ILE RPG source is now stored in stream files in the IFS that could be encoded in Unicode or ASCII, it will have to be compiled in EBCDIC.  The TGTCCSID parameter is used for this mapping and the IBM i OS and PTF levels for this support are documented [here](https://www.ibm.com/support/pages/node/1108071).
+
+
 Installation of IBM i prerequisites are now complete. :-)
